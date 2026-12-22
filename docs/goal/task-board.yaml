@@ -1,7 +1,7 @@
 version: 2
 source_protocol: docs/goal/goal-prompt.md
 active_milestone: M14
-milestone_order: ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24", "M25", "M26", "M27", "M28", "M29", "M30", "M31", "M32"]
+milestone_order: ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24", "M25", "M26", "M27", "M28", "M29", "M30", "M31", "M32", "M33"]
 tasks:
   - id: M1-BOUNDARY-SORRY-CLOSURE
     priority: P0
@@ -9533,3 +9533,192 @@ tasks:
     required_gates:
       - "make -C c test"
       - "python3 scripts/goal_state.py validate"
+
+  - id: M33-ABSORPTION-SURVEY
+    priority: P1
+    status: DONE_STRONG
+    track: absorb/survey
+    title: "Survey openai/math (25d68c071) and anthropics/formal-math (6bb031d7e) for results this library can absorb"
+    terminal_statement: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md: every comparator statement of openai/math under Computability, Algorithms, Hierarchy, ModelTheory, SetTheory and Logic, and every formal-math project, classified as absorbed, a new M33 row, or out of scope with the reason; the seven M26 directories are unchanged upstream."
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: ""
+    milestone: M33
+    depends_on: []
+    rank: 3100
+    exit_criteria:
+      - "Every relevant upstream family is either absorbed, has an M33 row, or is listed as out of scope with a reason."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-OAI-SINGLEFOLD
+    priority: P1
+    status: DONE_STRONG
+    track: absorb/openai-math
+    title: "Absorb openai/math SingleFold (family 242): single-fold Diophantine representations, and Hilbert's tenth problem for the lambda calculus"
+    terminal_statement: "SingleFold.main : SingleFold.MainStatement (Start/SingleFoldMain.lean, 28 modules absorbed from openai/math 25d68c071, no proof changed). Bridge Start/SingleFoldBridge.lean: Lambda.Diophantine.rePred_singleFold {p : ℕ → Prop} (hp : REPred p) : ∃ m, 1 ≤ m ∧ ∃ P : MvPolynomial (Fin 1 ⊕ Fin m) ℤ, (∀ a, p a ↔ Solvable P a) ∧ SingleFoldAt P; rePred_diophantine (MRDP); hasNormalForm_diophantine : ∃ m P, (∀ t : Lambda, HasNormalForm t ↔ Solvable P (Lambda.encode t)) ∧ SingleFoldAt P; hilbert_tenth : ∃ m P, ¬ ComputablePred (Solvable P) ∧ SingleFoldAt P."
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: ""
+    milestone: M33
+    depends_on:
+      - M33-ABSORPTION-SURVEY
+    rank: 3110
+    exit_criteria:
+      - "SingleFold.main : SingleFold.MainStatement is proved in Start/SingleFoldMain.lean."
+      - "Start/SingleFoldBridge.lean proves Lambda.Diophantine.hasNormalForm_diophantine and Lambda.Diophantine.hilbert_tenth from Lambda.rePred_codeHasNormalForm and Lambda.not_computablePred_codeHasNormalForm."
+      - "NOTICE lists the directory; README lists the theorem."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-OAI-SPACESIM
+    priority: P1
+    status: TODO_READY
+    track: absorb/openai-math
+    title: "Absorb openai/math SpaceSimulation (family 137): one-tape time T in space T^(2/5) polylog T, and relate it to Complexity.Space"
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: "The 49 upstream modules (as Start/TwoFifths*.lean) compile unchanged at this pin: lake build Start.TwoFifthsMain passed on 2026-12-22. They were then taken out of Start/ (copy in ../church-turing-scratch/twofifths-absorbed) because the unification gate requires a bridge. Missing construction: a step-for-step simulation of Fifths.TM Bool Empty Bool by a host FiniteMultiTapeMachine (Start/DepthThreeModel.lean), with the endmarked read-only readers mapped to host tapes and every work alphabet encoded in one host alphabet, as Solenoidal.Machine.toHost does in Start/BridgeSolenoidal.lean."
+    milestone: M33
+    depends_on:
+      - M33-OAI-SINGLEFOLD
+    rank: 3120
+    exit_criteria:
+      - "Fifths.Single.capped and Fifths.Single.unknown are proved in Start/TwoFifths*.lean (49 upstream files)."
+      - "A bridge module relates the upstream TM model or its space measure to Complexity.Space (M31 unification gate)."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-OAI-TWOWAY
+    priority: P2
+    status: DONE_STRONG
+    track: absorb/openai-math
+    title: "Absorb openai/math TwoWayAutomata and Automata (family 129): exponential state lower bounds for two-way automata"
+    terminal_statement: "OneWayLiveness.main_theorem, TwoWayComplementation.complementation_lower_bound_finite and TwoWayComplementation.explicit_family_main, and the corollary TwoWayComplementation.no_polynomial_determinization (Start/OneWayLiveness*.lean, Start/TwoWay*.lean: 42 modules absorbed from openai/math 25d68c071, no proof changed). Bridge Start/BridgeTwoWay.lean: OneWayLiveness.owlDFA (states BRel (Fin h)), owl_isRegular : (OWL h : Language (Alphabet h)).IsRegular, owl_height_le_three (by GeneralizedStarHeight.main), owl_regular_but_two_way_expensive."
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: ""
+    milestone: M33
+    depends_on:
+      - M33-OAI-SINGLEFOLD
+    rank: 3130
+    exit_criteria:
+      - "TwoWayComplementation.complementation_lower_bound_finite, TwoWayComplementation.explicit_family_main and OneWayLiveness.main_theorem are proved (42 upstream files)."
+      - "A bridge relates the languages of the two-way automata to the regular languages of the star-height part."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-OAI-CHOICELESS
+    priority: P2
+    status: TODO_READY
+    track: absorb/openai-math
+    title: "Absorb openai/math Choiceless and WitnessedChoice (family 243): choiceless polynomial time with counting does not capture P"
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: "Not started."
+    milestone: M33
+    depends_on:
+      - M33-OAI-SINGLEFOLD
+    rank: 3140
+    exit_criteria:
+      - "CPTSeparation.main and WitnessedChoice.main are proved (53 upstream files, about 45000 lines)."
+      - "A bridge relates OrdinaryPolynomialTime upstream to InP of this library, or states precisely why the two models differ."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-AFM-ETH
+    priority: P2
+    status: TODO_READY
+    track: absorb/formal-math
+    title: "Absorb anthropics/formal-math eth: a deterministic Turing machine counts k-CNF solutions in subexponential time, refuting ETH"
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: "Not started."
+    milestone: M33
+    depends_on:
+      - M33-OAI-SINGLEFOLD
+    rank: 3150
+    exit_criteria:
+      - "MainResults.ethIsFalse and MainResults.mainTheorem are proved in Start (1052 upstream files, Lean v4.33.1 port to v4.34.0)."
+      - "A bridge relates the upstream k-CNF encoding to Complexity.Sat and its machine to the multi-tape model of Complexity.CobMT."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-AFM-VPVNP
+    priority: P2
+    status: TODO_READY
+    track: absorb/formal-math
+    title: "Absorb anthropics/formal-math vp-vnp: VP is not VNP over every field, and VNP is not in the closure of VP"
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: "Not started."
+    milestone: M33
+    depends_on:
+      - M33-OAI-SINGLEFOLD
+    rank: 3160
+    exit_criteria:
+      - "separation and separationClosure of formal-math vp-vnp are proved in Start (324 upstream files, Mathlib 0df444a port to v4.34.0)."
+      - "A bridge relates its algebraic circuits to the Boolean circuits of Start/ParityNotAC0.lean, or to Complexity.InP over a finite field."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-OAI-MULTITAPE-WETH
+    priority: P3
+    status: TODO_NEEDS_DESIGN
+    track: absorb/openai-math
+    title: "Decide whether openai/math MultitapeWeakETH (conditional on WeakETH) is worth absorbing after the ETH refutation"
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: "Needs design: whether WeakETH is refuted by M33-AFM-ETH, which would make the theorem vacuous."
+    milestone: M33
+    depends_on:
+      - M33-AFM-ETH
+    rank: 3170
+    exit_criteria:
+      - "Either WeakETH is shown to be refuted (and the row closes as not absorbed), or the 284 files are absorbed with a bridge to Complexity.CobMT."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M33-AFM-3SUM
+    priority: P3
+    status: TODO_NEEDS_DESIGN
+    track: absorb/formal-math
+    title: "Decide whether formal-math 3sum-apsp (word-RAM fine-grained bounds) belongs in this library"
+    latest_evidence: "docs/goal/evidence/M33-ABSORPTION-SURVEY.md"
+    open_boundary: "Needs design: the library has no word-RAM model; a bridge to the multi-tape model is required first."
+    milestone: M33
+    depends_on:
+      - M33-OAI-SINGLEFOLD
+    rank: 3180
+    exit_criteria:
+      - "A word-RAM to multi-tape simulation is in the library, or the row is closed as out of scope with the reason."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"

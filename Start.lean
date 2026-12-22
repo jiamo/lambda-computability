@@ -538,6 +538,8 @@ import Start.CobhamNthField
 import Start.ResolutionCheckLine
 import Start.ResolutionCheckLoop
 import Start.ResolutionProofSystem
+import Start.SingleFoldBridge
+import Start.BridgeTwoWay
 import Start.ResolutionLength
 import Start.ResolutionTreeCode
 import Start.ResolutionTreeParse

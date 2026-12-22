@@ -461,6 +461,15 @@
 | 995 | `M32-C-COMPLEXITY` | `P2` | `TODO_READY` | M32-C-ROUND1 | docs/goal/evidence/M32-C-IMPL.md | Not started: round 2 (task 56a7f0de) stopped in part F when the credit ran low; part I is next after F in c/README.md. |
 | 996 | `M32-C-AUTOMATA` | `P2` | `TODO_READY` | M32-C-ROUND1 | docs/goal/evidence/M32-C-IMPL.md | Not started: round 2 (task 56a7f0de) stopped in part F when the credit ran low; part J is next after F in c/README.md. |
 | 997 | `M32-C-FURTHER` | `P2` | `TODO_READY` | M32-C-ROUND1 | docs/goal/evidence/M32-C-IMPL.md | Not started: round 2 (task 56a7f0de) stopped in part F when the credit ran low; part K is next after F in c/README.md. |
+| 3100 | `M33-ABSORPTION-SURVEY` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M33-ABSORPTION-SURVEY.md |  |
+| 3110 | `M33-OAI-SINGLEFOLD` | `P1` | `DONE_STRONG` | M33-ABSORPTION-SURVEY | docs/goal/evidence/M33-ABSORPTION-SURVEY.md |  |
+| 3120 | `M33-OAI-SPACESIM` | `P1` | `TODO_READY` | M33-OAI-SINGLEFOLD | docs/goal/evidence/M33-ABSORPTION-SURVEY.md | The 49 upstream modules (as Start/TwoFifths*.lean) compile unchanged at this pin: lake build Start.TwoFifthsMain passed on 2026-12-22. They were then taken out of Start/ (copy in ../church-turing-scratch/twofifths-absorbed) because the unification gate requires a bridge. Missing construction: a step-for-step simulation of Fifths.TM Bool Empty Bool by a host FiniteMultiTapeMachine (Start/DepthThreeModel.lean), with the endmarked read-only readers mapped to host tapes and every work alphabet encoded in one host alphabet, as Solenoidal.Machine.toHost does in Start/BridgeSolenoidal.lean. |
+| 3130 | `M33-OAI-TWOWAY` | `P2` | `DONE_STRONG` | M33-OAI-SINGLEFOLD | docs/goal/evidence/M33-ABSORPTION-SURVEY.md |  |
+| 3140 | `M33-OAI-CHOICELESS` | `P2` | `TODO_READY` | M33-OAI-SINGLEFOLD | docs/goal/evidence/M33-ABSORPTION-SURVEY.md | Not started. |
+| 3150 | `M33-AFM-ETH` | `P2` | `TODO_READY` | M33-OAI-SINGLEFOLD | docs/goal/evidence/M33-ABSORPTION-SURVEY.md | Not started. |
+| 3160 | `M33-AFM-VPVNP` | `P2` | `TODO_READY` | M33-OAI-SINGLEFOLD | docs/goal/evidence/M33-ABSORPTION-SURVEY.md | Not started. |
+| 3170 | `M33-OAI-MULTITAPE-WETH` | `P3` | `TODO_NEEDS_DESIGN` | M33-AFM-ETH | docs/goal/evidence/M33-ABSORPTION-SURVEY.md | Needs design: whether WeakETH is refuted by M33-AFM-ETH, which would make the theorem vacuous. |
+| 3180 | `M33-AFM-3SUM` | `P3` | `TODO_NEEDS_DESIGN` | M33-OAI-SINGLEFOLD | docs/goal/evidence/M33-ABSORPTION-SURVEY.md | Needs design: the library has no word-RAM model; a bridge to the multi-tape model is required first. |
 
 Next: `M14-KRIVINE-SPACE-CLASS`
 

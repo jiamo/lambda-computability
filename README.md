@@ -5,14 +5,115 @@ theory, done inside the untyped lambda calculus**: from de Bruijn syntax and con
 the Church–Turing equivalence with partial recursive functions and Turing machines, up to
 Kolmogorov complexity, Chaitin's `Ω`, Martin-Löf randomness and Böhm's separation theorem.
 
-![Lean](https://img.shields.io/badge/Lean-v4.28.0-blue)
-![Mathlib](https://img.shields.io/badge/Mathlib-v4.28.0-blue)
+![Lean](https://img.shields.io/badge/Lean-v4.34.0-blue)
+![Mathlib](https://img.shields.io/badge/Mathlib-v4.34.0-blue)
 ![sorry-free](https://img.shields.io/badge/sorry--free-yes-brightgreen)
-![tasks](https://img.shields.io/badge/task%20board-154%2F158%20DONE__STRONG-brightgreen)
+![tasks](https://img.shields.io/badge/task%20board-385%2F466%20DONE__STRONG-brightgreen)
 
 Everything below is proved in `Start/`; the whole library compiles with `lake build`, contains no
 `sorry` and no `axiom`, and the headline results depend only on `propext`, `Classical.choice` and
 `Quot.sound`.
+
+## Core conclusions
+
+The library has 2312 modules. Every name below is checked by `#check` against the current build.
+Results adapted from openai/math are listed separately in
+[Results absorbed from openai/math](#results-absorbed-from-openaimath-not-this-librarys-own).
+
+**Computability and the Church–Turing thesis.**
+- The λ-calculus, partial recursive functions and Turing machines compute the same functions:
+  `lambdaComputable_iff_partrec`, `lambdaComputable_iff_tm2Computable`.
+- Cobham's class is polynomial time on multi-tape machines: `Complexity.CobMT.inP_iff_multiTape`.
+
+**Recursion theory.**
+- Myhill's isomorphism theorem: `Lambda.Myhill.recIso_iff_oneOneEquiv`.
+- Post's simple set, neither computable nor many-one complete:
+  `Lambda.Post.exists_rePred_not_computable_not_manyOneComplete`.
+- Shoenfield's limit lemma: `Lambda.Oracle.limitComputable_iff_turingReducible_haltingOracle`.
+- The arithmetical hierarchy is proper: `Lambda.Arith.sigmaAt_proper`.
+- The Scott–Curry theorem: `Lambda.scott_curry_codeSet`.
+- Hilbert's tenth problem: there is one integer polynomial `P(a, w)` whose solvability in natural
+  numbers is undecidable as a predicate of `a`, and every `a` has at most one solution:
+  `Lambda.Diophantine.hilbert_tenth`.
+  - β-normalization of λ-terms is single-fold Diophantine in the term's code:
+    `Lambda.Diophantine.hasNormalForm_diophantine`.
+  - Both follow from the absorbed single-fold MRDP theorem `SingleFold.main` (openai/math, family
+    242).
+
+**Algorithmic information theory.**
+- Chaitin's Ω is Martin-Löf random: `KC.mlRandom_omegaSeq`.
+- The Levin–Schnorr theorem: `KC.mlRandom_iff_exists_const_le_KU`.
+- Chaitin's incompleteness theorem: `Lambda.chaitin_incompleteness`.
+
+**The untyped λ-calculus.**
+- Böhm separation: `Lambda.separable_toTerm_of_not_tagEq`.
+- The chain of λ-theories `β < Th(graph) < Th(D∞) = H*`: `Lambda.LambdaTheory.theory_chain`.
+- TLCA open problem 4:
+  - no applicative combination of B, M and I is a fixed-point combinator under weak equivalence:
+    `TLCA4.Tm.no_BMI_fixedPointCombinator`;
+  - Statman's candidate `T = BM(B(BM)B)` is not a βη fixed-point combinator:
+    `TLCA4.T_not_fixedPoint`.
+  - The βη problem for B and M in general is still open (`M20-TLCA4-BETAETA`).
+
+**Type theory.**
+- Strong normalization of every corner of the λ-cube, and consistency of the calculus of
+  constructions: `PureTypeSystem.cube_stronglyNormalizing`, `PureTypeSystem.coc_consistent`.
+- Martin-Löf type theory with Π, ℕ, ⊥ and a universe hierarchy:
+  - canonicity and consistency: `MLTT.canonicity`, `MLTT.consistency`;
+  - decidable type conversion: `MLTT.TyEq.decide_spec`.
+- UIP is independent of intensional identity types, by the Hofmann–Streicher groupoid model:
+  `GrpdModel.uip_independent`.
+- Hindley–Milner has principal types and decidable typability: `HM.principal`, `HM.decTypable`.
+- Subtyping in full F<: is undecidable: `FsubCode.sub_not_computable`.
+- Expansion postponement (TLCA open problem 23):
+  - proved for the calculus of constructions: `PureTypeSystem.coc_expansionPostponement`;
+  - proved for every pure type system with a morphism into it;
+  - open for arbitrary pure type systems (`M29-EP`).
+
+**Complexity theory.**
+- Cook–Levin: SAT and 3-SAT are NP-complete: `Complexity.npComplete_SAT`,
+  `Complexity.npComplete_ThreeSAT`.
+- Savitch's theorem: `Complexity.Space.savitch_accepts_iff`.
+- TQBF is PSPACE-complete: `Complexity.Qbf.pspaceComplete_TQBF`.
+- Shamir's theorem `IP = PSPACE`: `Complexity.ip_eq_pspace`.
+- The relativization barrier: neither `P = NP` nor `P ≠ NP` relativizes:
+  `Complexity.peqnp_does_not_relativize`, `Complexity.pnenp_does_not_relativize`.
+- Circuits:
+  - Håstad's switching lemma: `Complexity.Switching.switching_lemma`;
+  - parity is not in AC⁰: `Complexity.parity_not_AC0`.
+
+**Proof complexity.**
+- Cook–Reckhow: `NP = coNP` iff some propositional proof system is polynomially bounded:
+  `Complexity.cook_reckhow`.
+- Resolution is a Cook–Reckhow proof system: `Complexity.resolution_checker`.
+  - Its checker is a Cobham term that is sound on every certificate word.
+  - Every tree-like refutation `d` gives a proof of length at most
+    `32 (|x| + 1) (d.size + 1)²`.
+- Haken's theorem for DAG-like resolution: refutations of the pigeonhole principle
+  `PHP(n+1, n)` have at least `2^(n/32)` lines: `Complexity.Sat.PHP.php_dag_size`.
+
+**Generalized star height.**
+- Schützenberger, aperiodic ⇒ star-free: `GeneralizedStarHeight.Aperiodic.starFree_of_aperiodic`.
+- The candidate `L_PST = (ab*a ∪ ba*b(ab*a)*ba*b)*` of Pin, Straubing and Thérien has
+  generalized star height exactly one:
+  `GeneralizedStarHeight.PST.LPST_height_one`, `GeneralizedStarHeight.PST.LPST_not_starFree`.
+- Height at most one for every language recognized by:
+  - a finite group of order less than 20:
+    `GeneralizedStarHeight.height_one_of_card_lt_twenty`;
+  - A₄ (Bourne's Question 5.9): `GeneralizedStarHeight.height_one_alternatingGroup_four`;
+  - scattered-subword counts of length at most 3, modulo any `n`:
+    `GeneralizedStarHeight.height_one_scount_le_three`.
+- Every regular language has generalized star height at most 3: `GeneralizedStarHeight.main`
+  (absorbed from openai/math).
+  - Whether some regular language has height 2 or more is still open (`M28-STARHEIGHT-TWO`).
+- One-way liveness `OWL h` is regular, so it has height at most 3, yet every two-way
+  deterministic automaton for it needs exponentially many states in `h`:
+  `OneWayLiveness.owl_regular_but_two_way_expensive`.
+  - The state lower bound is absorbed from openai/math, family 129.
+
+**Provability logic.**
+- Löb's theorem and the second incompleteness theorem from the derivability conditions:
+  `Lambda.Lob.ProvabilitySystem.lob`.
 
 ## Headline theorems
 
@@ -592,6 +693,8 @@ in [`NOTICE`](NOTICE) and in `docs/goal/evidence/M26-OAI-ABSORPTION.md`.
 | `WeisfeilerLeman`, 133 | `Start/WL*.lean` | `WLTime.unconditional_time_lower_bound`: deciding k-dimensional WL equivalence needs time `n^(ck)` |
 | `DepthThree`, 112 | `Start/DepthThree*.lean` | `DepthThreeLowerBound.exists_polynomial_time_language_depth_three_lower_bound` |
 | `DegreeRigidity`, 241 | `Start/Rigidity*.lean` (975 modules, except `Start/RigidityBridge.lean`) | `TuringRigidity.ManuscriptMain.rigidity`: every order automorphism of the Turing degrees of sets is the identity |
+| `NumberTheory/SingleFold`, 242 (commit 25d68c071) | `Start/SingleFold*.lean` (28 modules, except `Start/SingleFoldBridge.lean`) | `SingleFold.main`: every r.e. subset of `ℕⁿ` (`n ≥ 1`) is the set of parameters at which an integer polynomial has a natural zero, and that zero is unique |
+| `Combinatorics/Automata` and `Combinatorics/TwoWayAutomata`, 129 (commit 25d68c071) | `Start/OneWayLiveness*.lean`, `Start/TwoWay*.lean` (42 modules) | `OneWayLiveness.main_theorem`: two-way deterministic automata for one-way liveness need `2^((h-2)/31) ≤ 4(s+2)²` states; `TwoWayComplementation.complementation_lower_bound_finite`: complementing an `n`-state two-way nondeterministic automaton needs `½·2^((n-4)/127) − 1` states; `TwoWayComplementation.no_polynomial_determinization`: no polynomial state bound, uniform in the alphabet, determinizes two-way nondeterministic automata |
 
 This library's own additions around them are `Start/PTSLambdaPi.lean` (λΠ as a pure type system;
 its strong normalization in the PTS sense is derived from `Start/LambdaPiSN.lean`, independently of
@@ -601,6 +704,23 @@ restated and proved as `Lambda.Oracle.setDegreeRigidity`), and `Start/LogspaceAm
 (`ExactDerandomization.RL_subset_BPL` by two-trial amplification; the absorbed
 `Start/LogspaceEquality.lean` uses it, together with upstream's `BPL_subset_L`, to conclude
 `L = RL = BPL`).
+
+The second round (M33) adds two bridges of this library's own:
+
+- `Start/SingleFoldBridge.lean` derives Hilbert's tenth problem from the absorbed `SingleFold.main`
+  and the λ-normalization set.
+- `Start/BridgeTwoWay.lean` shows that one-way liveness is a regular language of generalized star
+  height at most 3.
+
+Which further results of openai/math and of
+[anthropics/formal-math](https://github.com/anthropics/formal-math) fit this library, and in what
+order, is recorded in `docs/goal/evidence/M33-ABSORPTION-SURVEY.md` and on the task board (rows
+`M33-*`).  The next candidates are:
+
+- the two-fifths-power space simulation (family 137);
+- choiceless polynomial time (family 243);
+- formal-math's ETH refutation;
+- formal-math's `VP ≠ VNP`.
 
 ## Map of the library
 

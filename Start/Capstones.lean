@@ -592,6 +592,8 @@ import Start.OracleElimSpace
 import Start.OracleElimGadget
 import Start.BgsTqbf
 import Start.TqbfOracleSpace
+import Start.SingleFoldBridge
+import Start.BridgeTwoWay
 
 /-! ## Interfaces of the untyped calculus
 
@@ -7014,3 +7016,19 @@ polynomial-space gadget; `TQBF` has one (its evaluator run on scratch registers)
 #check @Complexity.Space.inPSPACE_rel_tqbf_of_inNP
 #check @Complexity.Space.bgs_equal_tqbf_rel
 #check @Complexity.peqNP_rel_tqbf
+
+/-! ### M33: absorbed from openai/math, second round (families 242 and 129), with bridges -/
+
+#check @SingleFold.main
+#check @Lambda.Diophantine.rePred_singleFold
+#check @Lambda.Diophantine.rePred_diophantine
+#check @Lambda.Diophantine.hasNormalForm_diophantine
+#check (Lambda.Diophantine.hilbert_tenth : ∃ m, ∃ P : MvPolynomial (Fin 1 ⊕ Fin m) ℤ,
+    ¬ ComputablePred (Lambda.Diophantine.Solvable P) ∧ Lambda.Diophantine.SingleFoldAt P)
+#check @OneWayLiveness.main_theorem
+#check @TwoWayComplementation.complementation_lower_bound_finite
+#check @TwoWayComplementation.explicit_family_main
+#check @TwoWayComplementation.no_polynomial_determinization
+#check @OneWayLiveness.owl_isRegular
+#check @OneWayLiveness.owl_height_le_three
+#check @OneWayLiveness.owl_regular_but_two_way_expensive
