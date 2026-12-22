@@ -288,4 +288,21 @@ theorem refutation_of_unsat {F : Cnf} (hF : ∀ σ, cnfVal σ F = false) : Nonem
 theorem refutation_iff_unsat (F : Cnf) : Nonempty (Refutation F) ↔ ∀ σ, cnfVal σ F = false :=
   ⟨fun ⟨d⟩ => unsat_of_refutation d, refutation_of_unsat⟩
 
+/-- **Monotonicity of derivability**: a derivation from a sub-CNF is a derivation from any
+super-CNF. -/
+noncomputable def Deriv.mono {F G : Cnf} (h : ∀ C, C ∈ F → C ∈ G) :
+    ∀ {C : Clause}, Deriv F C → Deriv G C
+  | _, .ax hC => .ax (h _ hC)
+  | _, .res k d e h1 h2 => .res k (Deriv.mono h d) (Deriv.mono h e) h1 h2
+
+/-- **Monotonicity of refutations**: if `F ⊆ G` as CNFs and `F` has a resolution refutation, so
+does `G`. -/
+theorem refutation_mono {F G : Cnf} (h : ∀ C, C ∈ F → C ∈ G) :
+    Nonempty (Refutation F) → Nonempty (Refutation G) :=
+  fun ⟨d⟩ => ⟨Deriv.mono h d⟩
+
+/-- Every derivation has at least one node. -/
+theorem Deriv.size_pos {F : Cnf} {C : Clause} (d : Deriv F C) : 1 ≤ d.size := by
+  cases d <;> simp [Deriv.size]
+
 end Complexity.Sat

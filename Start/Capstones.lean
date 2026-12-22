@@ -73,6 +73,7 @@ import Start.AsmExRegNotExact
 import Start.AsmExRegCoeq
 import Start.AsmExRegProj
 import Start.AsmExRegEffective
+import Start.AsmExRegProjStructure
 import Start.AssemblySubobject
 import Start.AssemblyImage
 import Start.AssemblyRegular
@@ -183,6 +184,30 @@ import Start.QbfVarBound
 import Start.QbfWord
 import Start.QbfWordStream
 import Start.CobhamRange
+import Start.CobhamFieldTake
+import Start.CobhamStateEncoding
+import Start.CobhamStateStep
+import Start.CobhamStateBound
+import Start.CobhamDecode
+import Start.CobhamSubstring
+import Start.CobhamCanonical
+import Start.CobhamScan
+import Start.CobhamClauseParse
+import Start.CobhamDup
+import Start.CobhamFilterStep
+import Start.CobhamFilterIter
+import Start.CobhamResolvent
+import Start.CobhamFieldIter
+import Start.CobhamFieldMem
+import Start.CobhamEncClause
+import Start.CobhamEncCnf
+import Start.CobhamSeen
+import Start.CobhamMemQuery
+import Start.CobhamNthField
+import Start.ResolutionProofSystem
+import Start.ResolutionLength
+import Start.ResolutionTreeCode
+import Start.ResolutionTreeParse
 import Start.QbfCobPrefix
 import Start.CobhamFields
 import Start.QbfCobEqBlock
@@ -202,6 +227,7 @@ import Start.QbfHard
 import Start.QbfCodeSpace
 import Start.QbfArith
 import Start.KrivineSpaceConfig
+import Start.KrivineSpaceND
 import Start.OracleCob
 import Start.OracleClasses
 import Start.OracleSpace
@@ -295,6 +321,7 @@ import Start.PTSExpansionLambdaP
 import Start.StarHeightResetCount
 import Start.StarHeightIndexThree
 import Start.ResolutionDag
+import Start.ResolutionDagCheck
 import Start.StarHeightClosure
 import Start.StarHeightTransfer
 import Start.StarHeightPrimeCount
@@ -522,7 +549,9 @@ import Start.TLCA4NfCores
 import Start.TLCA4Hit6NotFixpoint
 import Start.TLCA4Hit10NotFixpoint
 import Start.TLCA4StageNf
+import Start.TLCA4NfStageK
 import Start.MartinLofJoin
+import Start.OmegaURandom
 import Start.ModalGL
 import Start.ModalGLComplete
 import Start.StarHeightK3Metabelian
@@ -562,6 +591,7 @@ import Start.CobMultiTapeMain
 import Start.OracleElimSpace
 import Start.OracleElimGadget
 import Start.BgsTqbf
+import Start.TqbfOracleSpace
 
 /-! ## Interfaces of the untyped calculus
 
@@ -684,6 +714,21 @@ what a `Complexity.Space.DSPACE` membership would need, is not formalised.
 #check @Krivine.Impl.space_le_spaceConfig_space
 #check @Krivine.Impl.spaceConfig_space_le_of_budget
 #check @Krivine.Impl.spaceConfig_space_le_of_run_budget
+
+
+/-! `Start/KrivineSpaceND.lean` (`M14-KRIVINE-SPACE-CLASS`, partial): the collected Krivine
+machine keeps the stack pointers pairwise distinct (`Krivine.Impl.StackND`, preserved by `hstep`
+and by collection `gcState`), so along a collected run the stack has at most `gpeak` entries
+(`Krivine.Impl.stack_length_le_gpeak`), and every state is written in at most
+`(4 + 4·peak)·(width + 1)` bits without a separate stack-length hypothesis
+(`Krivine.Impl.spaceConfig_space_le_gpeak_nd`, `.spaceConfig_space_le_gpeak_init`).  The tape
+program performing the transitions on the binary encoding is still open. -/
+
+#check @Krivine.Impl.StackND
+#check @Krivine.Impl.gstep_stackND
+#check @Krivine.Impl.stack_length_le_gpeak
+#check @Krivine.Impl.spaceConfig_space_le_gpeak_nd
+#check @Krivine.Impl.spaceConfig_space_le_gpeak_init
 
 /-! ## Recursion theory: Post's problem for many-one reducibility
 
@@ -2033,6 +2078,8 @@ its topos structure, and its identification with the effective topos.
 #check @Realizability.Assembly.exists_unique_charMap
 #check @Realizability.Assembly.gammaNablaAdj
 #check @Realizability.Assembly.nablaFullyFaithful
+#check @Realizability.Assembly.gammaFunctor_faithful
+#check @Realizability.Assembly.gammaFunctor_essSurj
 #check @Realizability.Assembly.globalSectionsEquiv
 #check @Realizability.Kleene.natK1
 #check @Realizability.Kleene.tracked_natK1_iff
@@ -2064,6 +2111,7 @@ its topos structure, and its identification with the effective topos.
 #check @Realizability.Kleene.not_projective_natK1
 #check @Realizability.Kleene.not_liftsRealizers_natToNabla
 #check @CategoryTheory.Limits.IsNNO.iso
+#check @CategoryTheory.Limits.IsNNO.of_iso
 #check @Realizability.ExReg.ERel
 #check @Realizability.ExReg.instCategory
 #check @Realizability.ExReg.instFullEmb
@@ -2112,6 +2160,20 @@ its topos structure, and its identification with the effective topos.
 #check @Realizability.ExReg.ExRegP.regularProjective_base
 #check @Realizability.ExReg.ExRegP.exists_effective_quotient
 #check @Realizability.ExReg.ExRegP.isKernelPair_of_isInternalEquiv
+
+
+/-! `Start/AsmExRegProjStructure.lean` (`M17-EXREG-PROJ-REGULAR`, partial): categorical structure
+on the full subcategory `ExRegP` of partitioned bases: a terminal object (`unitP`,
+`unitP_isTerminal`, `hasTerminalExRegP`), binary and finite products (`prodP`,
+`prodPFanIsLimit`, `hasBinaryProductsExRegP`, `hasFiniteProductsExRegP`), and the image
+factorization `imgFacP' f ≫ imgInclP' f = f` with an epimorphism and a monomorphism.  Equalizers,
+regularity in its own right and the universal property are still open. -/
+
+#check @Realizability.ExReg.unitP_isTerminal
+#check @Realizability.ExReg.prodPFanIsLimit
+#check @Realizability.ExReg.imgFacP'_comp_imgInclP'
+#check @Realizability.ExReg.imgFacP'_epi
+#check @Realizability.ExReg.imgInclP'_mono
 
 /-!
 ### PERs, modest sets and the PER model of System F
@@ -2574,6 +2636,241 @@ value followed by the code of the body (`Complexity.Qbf.QBF.enc_exBits_eval`,
 #check @Complexity.Cob.eval_dropN
 #check @Complexity.rangeEmitTerm
 #check @Complexity.eval_rangeEmitTerm
+#check @Complexity.firstFieldT
+#check @Complexity.firstFieldT_eval
+#check @Complexity.restFieldT
+#check @Complexity.restFieldT_eval
+#check @Complexity.restFieldT_eval_concat
+#check @Complexity.firstFieldT_eval_concat
+#check @Complexity.secondFieldT
+#check @Complexity.secondFieldT_eval
+#check @Complexity.thirdFieldT
+#check @Complexity.thirdFieldT_eval
+#check @Complexity.encSt
+#check @Complexity.doneFieldT_eval
+#check @Complexity.curFieldT_eval
+#check @Complexity.ticksFieldT_eval
+#check @Complexity.phaseFieldT_eval
+#check @Complexity.isMainT
+#check @Complexity.isMainT_eval
+#check @Complexity.isEscT
+#check @Complexity.isEsc2T
+#check @Complexity.encFieldFromContent
+#check @Complexity.rebuildT_eval
+#check @Complexity.setPhaseT_eval
+#check @Complexity.stepMainTrueT
+#check @Complexity.stepMainTrueT_eval
+#check @Complexity.setPhaseT_main_false
+#check @Complexity.setPhaseT_esc_false
+#check @Complexity.newCurT
+#check @Complexity.newCurT_eval
+#check @Complexity.stepEscTrueT
+#check @Complexity.stepEscTrueT_eval
+#check @Complexity.stepEsc2TrueT
+#check @Complexity.stepEsc2TrueT_eval
+#check @Complexity.newDoneT
+#check @Complexity.newDoneT_eval
+#check @Complexity.stepEsc2FalseT
+#check @Complexity.stepEsc2FalseT_eval
+#check @Complexity.stepBitT
+#check @Complexity.stepBitT_eval_main_true
+#check @Complexity.stepBitT_eval_main_false
+#check @Complexity.stepBitT_eval_esc_true
+#check @Complexity.stepBitT_eval_esc_false
+#check @Complexity.stepBitT_eval_esc2_true
+#check @Complexity.stepBitT_eval_esc2_false
+#check @Complexity.stepBitT_eval_true
+#check @Complexity.stepBitT_eval_false
+#check @Complexity.stepBitT_eval_cons'
+#check @Complexity.inv_done_len
+#check @Complexity.inv_cur_len
+#check @Complexity.inv_ticks
+#check @Complexity.inv_done_clause_len
+#check @Complexity.inv_cur_lit
+#check @Complexity.inv_done_lit
+#check @Complexity.encClause_length_bound
+#check @Complexity.encCnf_length_le
+#check @Complexity.encSt_drunFrom_length
+#check @Complexity.bdT_eval
+#check @Complexity.encDStT
+#check @Complexity.encDStT_eval
+#check @Complexity.encDStT_drun
+#check @Complexity.doneFieldT_eval_drun
+#check @Complexity.decodeCnfT
+#check @Complexity.decodeCnfT_eval
+#check @Complexity.fstProjT
+#check @Complexity.fstProjT_eval
+#check @Complexity.sndProjT_eval
+#check @Complexity.decodeFstT
+#check @Complexity.decodeFstT_eval
+#check @Complexity.decodeSndT
+#check @Complexity.decodeSndT_eval
+#check @Complexity.encCnf_injective
+#check @Complexity.encClause_injective
+#check @Complexity.isPrefixOfT
+#check @Complexity.isPrefixOfT_eval
+#check @Complexity.Occurs
+#check @Complexity.occursT
+#check @Complexity.occursT_eval
+#check @Complexity.isCanonT
+#check @Complexity.isCanonT_eval
+#check @Complexity.scanStep2
+#check @Complexity.scanStep2_eval
+#check @Complexity.initScanT
+#check @Complexity.initScanT_eval
+#check @Complexity.scanFound
+#check @Complexity.scanStep2_iter
+#check @Complexity.bndScanT
+#check @Complexity.bndScanT_eval
+#check @Complexity.scanIterT
+#check @Complexity.scanIterT_eval
+#check @Complexity.scanGood
+#check @Complexity.scanFound_succ
+#check @Complexity.scanFound_iff
+#check @Complexity.rev_encLit
+#check @Complexity.rev_flatMap_encLit
+#check @Complexity.parseRev
+#check @Complexity.parseRev_eq
+#check @Complexity.parseV2
+#check @Complexity.parseV2_encLit
+#check @Complexity.parseSignTrue
+#check @Complexity.parseSignTrue_encLit
+#check @Complexity.parseRest
+#check @Complexity.parseRest_encLit
+#check @Complexity.length_drop1_le
+#check @Complexity.parseRev_rest_lt
+#check @Complexity.filterRev
+#check @Complexity.filterRev_eq_aux
+#check @Complexity.filterRev_cons
+#check @Complexity.litStream
+#check @Complexity.filterRev_litStream
+#check @Complexity.filterRev_clause_reverse
+#check @Complexity.cmdLenT
+#check @Complexity.cmdLenT_eval
+#check @Complexity.litLenT_eval
+#check @Complexity.take_rep_append
+#check @Complexity.litLenTerm_eval
+#check @Complexity.litCodeT
+#check @Complexity.litCodeT_eval
+#check @Complexity.litRestT
+#check @Complexity.drop_rep_append
+#check @Complexity.litRestT_eval
+#check @Complexity.encLit_inj
+#check @Complexity.dupBoundT_eval
+#check @Complexity.dupT
+#check @Complexity.dupT_eval
+#check @Complexity.flatMap_dup_length
+#check @Complexity.pairWT
+#check @Complexity.pairWT_eval
+#check @Complexity.fKeepT_eval
+#check @Complexity.fOutNewT_eval
+#check @Complexity.filterStepT
+#check @Complexity.filterStepT_eval
+#check @Complexity.litCodeT_nil
+#check @Complexity.litRestT_nil
+#check @Complexity.filterStepT_nil
+#check @Complexity.filterStepT_eval_extra
+#check @Complexity.filterInitT
+#check @Complexity.filterBoundT
+#check @Complexity.filterIterT
+#check @Complexity.filterStep_litStream
+#check @Complexity.filterIter_aux
+#check @Complexity.litStream_length_ge
+#check @Complexity.filterStep_iter_nil
+#check @Complexity.filterState_length_le
+#check @Complexity.filterIterT_aux
+#check @Complexity.filterIterT_eval_iter
+#check @Complexity.filterIterT_eval
+#check @Complexity.filterIterT_snd
+#check @Complexity.filterIterT_fst
+#check @Complexity.rev_litStream
+#check @Complexity.filterBodyT_eval
+#check @Complexity.resolventT
+#check @Complexity.resolventT_eval
+#check @Complexity.encFieldList
+#check @Complexity.firstFieldT_fieldList
+#check @Complexity.restFieldT_fieldList
+#check @Complexity.fieldStepT
+#check @Complexity.fieldStepT_eval
+#check @Complexity.fieldInitT
+#check @Complexity.firstFieldT_nil
+#check @Complexity.restFieldT_nil
+#check @Complexity.fieldStepT_nil
+#check @Complexity.fieldIter_aux
+#check @Complexity.fieldMem
+#check @Complexity.fieldMem_iff
+#check @Complexity.fieldMemStepT
+#check @Complexity.fieldMemStepT_eval
+#check @Complexity.fieldMemStepT_nil
+#check @Complexity.fieldMemStep_iter
+#check @Complexity.encClauseStepT
+#check @Complexity.encClauseStepT_eval
+#check @Complexity.encClauseStep_iter
+#check @Complexity.encClauseT
+#check @Complexity.encClauseStepT_extra
+#check @Complexity.encFieldList_length
+#check @Complexity.encClauseStep_state_length
+#check @Complexity.encClauseInitT_eval
+#check @Complexity.encClause_bound_eval
+#check @Complexity.encClauseIterT_eval
+#check @Complexity.encClauseT_eval
+#check @Complexity.encCnfBoundT_eval
+#check @Complexity.encCnfInitT_eval
+#check @Complexity.fieldStepT_extra
+#check @Complexity.encCnfT
+#check @Complexity.encCnfT_eval
+#check @Complexity.encFieldT
+#check @Complexity.encFieldT_eval
+#check @Complexity.seenStepT
+#check @Complexity.seenStepT_eval
+#check @Complexity.memQueryT
+#check @Complexity.memQueryT_eval
+#check @Complexity.memStepT_ctx
+#check @Complexity.nthFieldT
+#check @Complexity.restFieldT_fieldList_drop
+#check @Complexity.nthBoundT_eval
+#check @Complexity.nthFieldT_eval
+#check @Complexity.encLine
+#check @Complexity.encLines
+#check @Complexity.firstFieldT_total
+#check @Complexity.restFieldT_total
+#check @Complexity.isClauseCode_iff
+#check @Complexity.clauseCodeT_eval
+#check @Complexity.posOK_sound
+#check @Complexity.posOK_complete
+#check @Complexity.rcLineT_eval
+#check @Complexity.rcLineOK_sound
+#check @Complexity.rcStepT_eval
+#check @Complexity.rcIterT_eval
+#check @Complexity.rcIter_sound
+#check @Complexity.rcIter_lines
+#check @Complexity.rcVerT_eval
+#check @Complexity.rcVerT_sound
+#check @Complexity.rcVerT_complete_dag
+#check @Complexity.rcVerT_complete
+#check @Complexity.length_encCnf_decode_le
+#check @Complexity.rc_toLines_lits_le
+#check @Complexity.resolutionPS_isProofSystem
+#check @Complexity.resolutionPS_tree
+#check (Complexity.resolution_checker : ∃ f : Complexity.Cob, Complexity.IsProofSystem f ∧
+  ∀ (x : Complexity.Word) (d : Complexity.Sat.Refutation (Complexity.Sat.decode x)),
+    ∃ π, f.eval [π] = x ∧ π.length ≤ 32 * (x.length + 1) * (d.size + 1) ^ 2)
+#check @Complexity.lead1_state
+#check @Complexity.drop1_state
+#check @Complexity.resolvent_len
+#check @Complexity.deriv_size_len
+#check @Complexity.toLines_clause_len
+#check @Complexity.decode_clause_len
+#check @Complexity.encDeriv
+#check @Complexity.Deriv.weight
+#check @Complexity.deriv_lit_mem
+#check @Complexity.deriv_pivot_lt
+#check @Complexity.encDeriv_le_weight
+#check @Complexity.headIsT_eval
+#check @Complexity.axContentT_eval
+#check @Complexity.resPivotT_eval
+#check @Complexity.resChildrenT_eval
+#check @Complexity.takeLenT_eval
 #check @Complexity.Qbf.QBF.quantPrefixTerm
 #check @Complexity.Qbf.QBF.eval_quantPrefixTerm
 #check @Complexity.Qbf.QBF.enc_exBits_eval
@@ -2751,6 +3048,7 @@ evaluating stack machine of `Start/Qbf.lean` compiled into the offline machine o
 #check @Complexity.Space.PSPACEHard.of_reduction
 #check @Complexity.Space.PSPACEHard.inP_of_inP
 #check @Complexity.Space.pspace_inP_of_tqbf_inP
+#check @Complexity.Space.pspace_eq_inP_of_tqbf_inP
 #check @Complexity.Space.tqbf_not_inP
 
 /-!
@@ -3155,6 +3453,9 @@ with the lifting lemma `Complexity.Sat.Deriv.lift`.
 #check @Complexity.Sat.Deriv.lift
 #check @Complexity.Sat.refutation_of_unsat
 #check @Complexity.Sat.refutation_iff_unsat
+#check @Complexity.Sat.refutation_mono
+#check @Complexity.Sat.Deriv.mono
+#check @Complexity.Sat.Deriv.size_pos
 
 /-!
 ### Degree reduction: Shen's linearization operators
@@ -4130,6 +4431,18 @@ a tree-like refutation as a DAG-like refutation of the same size.
 #check @Complexity.Sat.DagDeriv
 #check @Complexity.Sat.DagRefutation
 #check @Complexity.Sat.DagRefutation.unsat
+#check @Complexity.isDagStep_iff
+#check @Complexity.dagDerivB_rev_iff
+#check @Complexity.isDagRefutation_iff
+#check @Complexity.isDagRefutation_iff_unsat
+#check @Complexity.proofOf
+#check @Complexity.checkProof
+#check @Complexity.checkProof_mem
+#check @Complexity.checkProof_image
+#check @Complexity.checkProof_of_dagRefutation
+#check @Complexity.mem_dagDeriv
+#check @Complexity.length_encLit_le
+#check @Complexity.length_encCnf_le
 #check @Complexity.Sat.Refutation.toDag_size
 #check @Complexity.Sat.Refutation.exists_dag_size_le
 
@@ -5988,6 +6301,7 @@ polynomial `M ∘ m₂ ∘ … ∘ m_k` has an admissible tail (`Adm 1 m₂ [m�
 #check @TLCA4.unf_end
 #check @TLCA4.unf_adm
 #check @TLCA4.polyFiveOne_adm
+#check @TLCA4.adm_zero
 #check @TLCA4.adm_T
 #check @TLCA4.adm_Q
 
@@ -6277,6 +6591,9 @@ it (`Lambda.MLTest.half`), and both halves of a Martin-Löf random join are Mart
 #check @Lambda.MLRandom.join_right
 #check @Lambda.MLRandomRel.mlRandom
 
+#check @KC.omegaSeq_not_computable
+
+
 /-! `Start/ModalGL.lean` (big round 2, run 2, item W13, M24-GL): the provability logic GL as a
 Hilbert system (`ModalGL.Provable`: classical propositional axioms, `K`, Löb's axiom, modus ponens,
 necessitation) with Kripke semantics (`ModalGL.Forces`); **Kripke soundness** for finite,
@@ -6340,6 +6657,15 @@ soundness, `ModalGL.provable_iff_valid`. -/
 
 #check @TLCA4.not_fixedPoint_of_MM_nfStage
 #check @TLCA4.hit5_not_fixedPoint_nf
+
+/-! `Start/TLCA4NfStageK.lean` (M20-TLCA4-NFSTAGE-K, partial): the finite `x`-prefix stage `nfStageK x k T T' = λc e. x^{k+1} (c G T)` is a component of index `k` of `NG` (`nfStageK_NG`), and its `x`-depth under the binders `c e` is `k + 1` (`nfStageK_xdepth`). The criterion itself is not proved here: the `x`-depth is only unique for a head variable different from `x`. -/
+
+#check @TLCA4.nfStageK
+#check @TLCA4.nfStageK_NG
+#check @TLCA4.nfStageK_xdepth
+#check @TLCA4.nfStageK_zero
+#check @TLCA4.nfStageK_index_of_convergent
+#check @TLCA4.not_fixedPoint_of_MM_nfStageK_zero
 
 /-! `Start/StarHeightK3Metabelian.lean` (big round 2, run 4, rebuilt in run 7; item S1, M28-STARHEIGHT-S3-CORE): the
 count `K3 k = {w | b0count 0 w % 3 = k}` is **not recognized by any metabelian finite group**
@@ -6679,4 +7005,12 @@ polynomial-space gadget; `TQBF` has one (its evaluator run on scratch registers)
 #check @Complexity.Space.Elim.pspace_of_inNP_rel_gadget
 #check @Complexity.Space.Elim.inP_rel_tqbf_of_pspace
 #check @Complexity.bgs_equal_tqbf
+
+
+/-! `Start/TqbfOracleSpace.lean` (`M15-BGS-EQUAL`, partial): the collapse `P^TQBF = NP^TQBF = PSPACE` of `Start/BgsTqbf.lean` recorded together with the oracle-space inclusion `PSPACE ⊆ PSPACE^TQBF` (`inPSPACE_rel_tqbf_of_inNP`, `bgs_equal_tqbf_rel`), and `Qbf.tqbfLang` in `PSPACE^TQBF`. The converse inclusion `PSPACE^TQBF ⊆ PSPACE` is still open. -/
+
+#check @Complexity.Space.tqbfOracle
+#check @Complexity.Space.tqbfLang_mem_odspace_tqbf
+#check @Complexity.Space.inPSPACE_rel_tqbf_of_inNP
+#check @Complexity.Space.bgs_equal_tqbf_rel
 #check @Complexity.peqNP_rel_tqbf

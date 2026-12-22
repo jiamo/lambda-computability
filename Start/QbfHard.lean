@@ -34,6 +34,7 @@ Main results:
 
 import Mathlib
 import Start.QbfCobReduction
+import Start.CobhamPspace
 
 set_option relaxedAutoImplicit false
 set_option autoImplicit false
@@ -122,6 +123,12 @@ theorem pspace_inNP_of_tqbf_inNP (h : InNP Complexity.Qbf.tqbfLang)
 theorem pspaceHard_of_tqbf_reduction {L : Language} (h : PolyManyOne Complexity.Qbf.tqbfLang L) :
     PSPACEHard L :=
   pspaceHard_tqbfLang'.of_reduction h
+
+/-- **A polynomial-time algorithm for `TQBF` would collapse `PSPACE` to `P`**: `TQBF ∈ P` is
+equivalent to `PSPACE = P` (the other half, `P ⊆ PSPACE`, is `Complexity.Space.pspace_of_inP`). -/
+theorem pspace_eq_inP_of_tqbf_inP (h : InP Complexity.Qbf.tqbfLang) :
+    ∀ L, PSPACE L ↔ InP L :=
+  fun _ => ⟨pspace_inP_of_tqbf_inP h, pspace_of_inP⟩
 
 end Space
 

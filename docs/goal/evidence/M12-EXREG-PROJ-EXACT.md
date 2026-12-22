@@ -79,3 +79,27 @@ right (that finite limits and image factorizations stay inside it — they do so
 isomorphism, since the limits built in `Start/AsmExRegEq.lean` carry witnesses in their
 realizers), the universal property of the completion among exact categories, the topos structure
 (subobject classifier and exponentials), and the identification with the effective topos.
+
+## M17 progress (2026-12-16, Lean v4.34)
+
+New module `Start/AsmExRegProjStructure.lean` (in the import closure and registered in
+`Start/Capstones.lean`), compiled with `lake build Start.AsmExRegProjStructure` and the whole
+library (`lake build --wfail`, 11153 jobs):
+
+* `Realizability.ExReg.unitP` — the equality relation on the one-point partitioned assembly
+  `partAsm A (fun _ : PUnit => PCA.i A)` (a legal object of `ExRegP`);
+* `Realizability.ExReg.unitP_isTerminal`, `hasTerminalExRegP` — `ExRegP` has a terminal object
+  (`IsTerminal.hasTerminal`, so `HasFiniteProducts` is non-vacuous);
+* `Realizability.ExReg.prodP`, `prodFstP`, `prodSndP`, `prodPLift`, `prodPFanIsLimit`,
+  `hasBinaryProductExRegP`, `hasBinaryProductsExRegP` — binary products in `ExRegP`, computed as
+  `prodERel` of the underlying relations (whose base is `Partitioned.prod` of the two partitioned
+  bases), with the limit property transferred from `prodFanIsLimit`;
+* `Realizability.ExReg.imgP'`, `imgFacP'`, `imgInclP'`, `imgFacP'_comp_imgInclP'` — the image
+  factorization of a morphism in `ExRegP` is again an object of `ExRegP` (its base is the base of
+  the source), with `imgFacP'_epi : Epi (imgFacP' f)` and
+  `imgInclP'_mono : Mono (imgInclP' f)`.
+
+Still open (the exit criteria of `M17-EXREG-PROJ-REGULAR`): equalizers in `ExRegP` (the
+equalizer `eqObj` of `Start/AsmExRegEq.lean` has base `eqBaseAsm`, which is not obviously
+partitioned), `IsRegularEpi (imgFacP' f)` in `ExRegP`, and stability of regular epimorphisms
+under base change; and the universal property of `M17-EXREG-UNIVERSAL`.

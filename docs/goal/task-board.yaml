@@ -4908,11 +4908,11 @@ tasks:
 
   - id: M20-TLCA4-NFSTAGE-K
     priority: P1
-    status: TODO_READY
+    status: IN_PROGRESS
     track: research/open-problems
     title: "TLCA 4: the x-prefixed stage criterion (nfStageK), generalizing not_fixedPoint_of_MM_nfStage"
-    latest_evidence: "docs/goal/evidence/M20-TLCA4-BETAETA.md"
-    open_boundary: "Opened in big round 2, run 8 (A5). Not started in Lean: the run 8 sandbox had no Lean toolchain, so nothing could be built. First missing lemma: def TLCA4.nfStageK (x k : ℕ) (T T' : Lambda) : Lambda := .lam (.lam ((Lambda.app (.var (x + 2)))^[k + 1] (.app (.app (.var 1) (Lambda.lift 1 0 (qG x T'))) T))) and theorem TLCA4.not_fixedPoint_of_MM_nfStageK {x k : ℕ} {L s T T' : Lambda} (hL : Lambda.betaEtaReduces L (.app lamM (.app lamM s))) (hs : Lambda.betaEtaReduces s (nfStageK x k T T')) : ¬ Lambda.betaEtaConv L (.app (.var x) L), by the NG grammar with the x-prefix as a parameter (nfStageK x 0 = nfStage x). Python evidence of run 8: no spine hit up to length 9 has this shape with k ≥ 1; the x-prefixed exceptions of run 7 have an infinite x-prefix (x-spine of s c e ≥ 60), so this criterion alone covers no new hit, and a criterion for an infinite prefix (an inner fixed point, e.g. hit1 = M∘M∘B∘T∘B) is needed."
+    latest_evidence: "docs/goal/evidence/M20-TLCA4-NFSTAGE-K.md"
+    open_boundary: "Opened in big round 2, run 8 (A5). Not started in Lean: the run 8 sandbox had no Lean toolchain, so nothing could be built. First missing lemma: def TLCA4.nfStageK (x k : ℕ) (T T' : Lambda) : Lambda := .lam (.lam ((Lambda.app (.var (x + 2)))^[k + 1] (.app (.app (.var 1) (Lambda.lift 1 0 (qG x T'))) T))) and theorem TLCA4.not_fixedPoint_of_MM_nfStageK {x k : ℕ} {L s T T' : Lambda} (hL : Lambda.betaEtaReduces L (.app lamM (.app lamM s))) (hs : Lambda.betaEtaReduces s (nfStageK x k T T')) : ¬ Lambda.betaEtaConv L (.app (.var x) L), by the NG grammar with the x-prefix as a parameter (nfStageK x 0 = nfStage x). Python evidence of run 8: no spine hit up to length 9 has this shape with k ≥ 1; the x-prefixed exceptions of run 7 have an infinite x-prefix (x-spine of s c e ≥ 60), so this criterion alone covers no new hit, and a criterion for an infinite prefix (an inner fixed point, e.g. hit1 = M∘M∘B∘T∘B) is needed. Lean progress (2026-12-16, Lean v4.34 toolchain): Start/TLCA4NfStageK.lean defines nfStageK and proves nfStageK_NG : NG x k (nfStageK x k T T')) and nfStageK_xdepth : XDepth (x + 2) 1 (k + 1) (xPow (var (x + 2)) (k + 1) (app (app (var 1) (lift 1 0 (qG x T'))) T)) (see docs/goal/evidence/M20-TLCA4-NFSTAGE-K.md). Still open: not_fixedPoint_of_MM_nfStageK; the shape argument does not yet separate the stage from its x-prefix (same head x, same arity difference 3; XDepth.unique and HSp.betaEtaConv need the head variable different from x)."
     milestone: M20
     depends_on:
       - M20-TLCA4-NFSTAGE
@@ -5533,11 +5533,12 @@ tasks:
 
   - id: M22-RESOLUTION-PROOF-SYSTEM
     priority: P2
-    status: TODO_READY
+    status: DONE_STRONG
     track: theory/proof-complexity
     title: "Resolution is a Cook-Reckhow proof system"
+    terminal_statement: "Complexity.resolution_checker : ∃ f : Cob, IsProofSystem f ∧ ∀ (x : Word) (d : Sat.Refutation (Sat.decode x)), ∃ π, f.eval [π] = x ∧ π.length ≤ 32 * (x.length + 1) * (d.size + 1) ^ 2, witnessed by resolutionPS := proofSystemOf rcVerT with resolutionPS_isProofSystem and resolutionPS_tree (Start/ResolutionProofSystem.lean). Soundness on arbitrary words: rcVerT_sound (rcVerT.eval [x, w] ≠ [] → UNSAT x), from the total line test rcLineT_eval / rcLineOK_sound (Start/ResolutionCheckLine.lean: total field parsers firstFieldT_total, restFieldT_total; single-clause test isClauseCode_iff; formula-position test posOK_sound, posOK_complete; lookups guarded by nonemptiness) and the total loop rcStepT_eval, rcIterT_eval, rcIter_sound (Start/ResolutionCheckLoop.lean). Completeness: rcVerT_complete_dag (DAG-like refutations, certificate length ≤ 2n + 2 + n(4M + 4n + 4)), rcVerT_complete (tree-like), with length_encCnf_decode_le and rc_toLines_lits_le."
     latest_evidence: "docs/goal/evidence/M22-RESOLUTION.md"
-    open_boundary: "Left TODO_READY in a later delivery under the queue rule (too large for the time left); it needs a Cobham-term checker for resolution steps. First missing lemma: theorem Complexity.resolution_checker : ∃ f : Complexity.Cob, Complexity.IsProofSystem f ∧ ∀ (x : Complexity.Word) (d : Complexity.Sat.Refutation (Complexity.Sat.decode x)), ∃ π, f.eval [π] = x ∧ π.length ≤ 64 * (x.length + 1) ^ 2 * (d.size + 1)."
+    open_boundary: ""
     milestone: M22
     depends_on:
       - M22-RESOLUTION
@@ -5550,7 +5551,27 @@ tasks:
       - "python3 scripts/goal_state.py validate"
       - "python3 scripts/check_closure.py"
       - "python3 scripts/check_sorry.py"
-      - "lake build"
+      - "lake build --wfail"
+
+  - id: M22-RESOLUTION-CHECKER-CLEANUP
+    priority: P3
+    status: DONE_STRONG
+    track: consolidation
+    title: "Remove the well-formed-only outer loop of the resolution checker"
+    terminal_statement: "Start/CobhamLineCheck.lean, CobhamOuterProj.lean, CobhamOuterStep.lean, CobhamOuterIter.lean, CobhamOuterExtra.lean, CobhamOuterIterT.lean and CobhamOuterLen.lean are deleted (71 declarations, among them the unsound-on-adversarial-input lineValidT and outerIterT_eval). The definitions the total checker reuses (encLine, encLines, encLines_cons, remProjT, seenProjT, okProjT, zT, r1T, pkT, r2T, piT, r3T, pjT, remNewT, seenNewT) now live in Start/ResolutionCheckLoop.lean, and resolution_checker is unchanged. 2247 → 2240 modules."
+    latest_evidence: "docs/goal/evidence/M22-RESOLUTION.md"
+    open_boundary: ""
+    milestone: M22
+    depends_on:
+      - M22-RESOLUTION-PROOF-SYSTEM
+    rank: 1856
+    exit_criteria:
+      - "The superseded outer-loop modules are removed or merged; the library is smaller and check_closure.py, check_sorry.py and lake build --wfail pass."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "lake build --wfail"
 
   - id: M22-HAKEN-PHP
     priority: P1
@@ -9427,11 +9448,11 @@ tasks:
 
   - id: M32-C-CI
     priority: P2
-    status: TODO_READY
+    status: DONE_STRONG
     track: impl/c
     title: "CI builds and tests the C implementation"
     latest_evidence: "docs/goal/evidence/M32-C-IMPL.md"
-    open_boundary: "Not started."
+    open_boundary: ""
     milestone: M32
     depends_on:
       - M32-C-ROUND1

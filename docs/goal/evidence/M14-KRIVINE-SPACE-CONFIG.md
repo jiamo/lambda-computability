@@ -48,3 +48,28 @@ python3 scripts/goal_state.py validate
 ## Big round 2, run 9
 
 No Lean toolchain in this run's sandbox: the first missing lemma below is a statement only, not type-checked. See the board row M14-KRIVINE-SPACE-CLASS (W14). The bridge lemma `Krivine.Impl.exists_hstep_prog` (exact statement in the row) gives a single `Complexity.Space.Prog` for one `hstep` pass on `encStateBin w s`. The width `w` is kept in a unary header so that the program does not depend on it. The side condition bounds the tape by the header plus the larger of the two encodings plus O(w) scratch space.
+
+## M14-KRIVINE-SPACE-CLASS progress (2026-12-17)
+
+New module `Start/KrivineSpaceND.lean` (in the import closure and registered in
+`Start/Capstones.lean`), compiled with `lake build Start.KrivineSpaceND` and the whole library
+(`lake build --wfail`, 11154 jobs), no `sorry`, standard axioms only:
+
+* `Krivine.Impl.StackND s := s.stack.Nodup` — the stack stores pairwise distinct addresses;
+  `stackND_initState` holds for `initState`; `hstep_stackND` (a push stores the fresh address
+  `s.heap.length`, which exceeds every valid stack pointer) and `gcState_stackND` (every stack
+  pointer is live and `rankIn` is injective on live addresses) preserve it, hence
+  `gstep_stackND` and `grun_stackND` along a collected run;
+* `Krivine.Impl.stack_length_le_space` — a valid state with distinct stack entries has at most
+  `space s` stack entries (all entries are live);
+* `Krivine.Impl.stack_length_le_gpeak` — the stack of every state of a collected run has at most
+  `gpeak tab n s` entries;
+* `Krivine.Impl.spaceConfig_space_le_gpeak_nd` and `.spaceConfig_space_le_gpeak_init` — every
+  state of a collected run is written on at most `(4 + 4·gpeak) · (width + 1)` bits, with **no
+  separate hypothesis on the stack length** (the hypothesis `s₁.stack.length ≤ S` of
+  `spaceConfig_space_le_of_run_budget` is discharged).
+
+Still open (the exit criteria of `M14-KRIVINE-SPACE-CLASS`): the tape program of
+`Complexity.Space.Prog` / `Complexity.Space.Machine` that performs one collected transition on
+the binary encoding `encStateBin`, and the `DSPACE(s · log s)` statement for λ-terms decided
+within a space bound.

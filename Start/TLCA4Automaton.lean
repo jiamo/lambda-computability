@@ -243,4 +243,18 @@ theorem adm_T : Adm 1 ⟨1, .M⟩ [⟨0, .B⟩] := by simp [Adm]
 /-- Q = M ∘ M ∘ BM ∘ B ∘ B passes the automaton. -/
 theorem adm_Q : Adm 1 ⟨0, .M⟩ [⟨1, .M⟩, ⟨0, .B⟩, ⟨0, .B⟩] := by simp [Adm]
 
+/-- **The escape state `L = 0`**: an admissible sequence at argument count `0` has head monomial
+`M^0` (the automaton cannot take a `B` transition when `L = 0`). -/
+theorem adm_zero {L : ℕ} {m : Mono} {ps : List Mono} (h : Adm L m ps) (hL : L = 0) :
+    m.base = .M ∧ m.n = 0 := by
+  subst hL
+  cases ps with
+  | nil => simp [Adm] at h
+  | cons m' ps' =>
+    simp only [Adm] at h
+    rcases h with h | h | h
+    · exact ⟨h.1, by omega⟩
+    · omega
+    · omega
+
 end TLCA4

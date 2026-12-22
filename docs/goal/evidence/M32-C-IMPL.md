@@ -144,3 +144,9 @@ Aristotle put writing C ahead of proving, and stopped in part F.
   byte-identical to `dd9db65`, so the work of the run was lost.
 - Rows M32-C-TYPES, -COBMT, -COMPLEXITY, -AUTOMATA, -FURTHER and the open part of -MACHINES
   stay as they were after round 2. Continuing with Aristotle needs new credits.
+
+## M32-C-CI: C tests in CI (2026-12-17)
+
+`.github/workflows/lean_action_ci.yml` now has a `c-test` job (`ubuntu-latest`) that runs
+`make -C c test` on every push and pull request; locally the same command passes all test
+programs with `-std=c11 -Wall -Wextra -Werror -pedantic` (Apple clang, arm64 macOS).

@@ -75,6 +75,38 @@ noncomputable def IsNNO.iso {T N₁ N₂ : C} {zero₁ : T ⟶ N₁} {succ₁ : 
         Category.assoc])
       (Category.comp_id _) (by rw [Category.comp_id, Category.id_comp])
 
+theorem IsNNO.of_iso {C : Type*} [Category C] {T N N' : C} (i : N ≅ N')
+    {zero : T ⟶ N} {succ : N ⟶ N} {zero' : T ⟶ N'} {succ' : N' ⟶ N'}
+    (hz : zero ≫ i.hom = zero') (hs : succ ≫ i.hom = i.hom ≫ succ')
+    (h : IsNNO zero succ) : IsNNO zero' succ' := by
+  refine ⟨h.isTerminal, fun X q f => ?_⟩
+  obtain ⟨u, ⟨hu0, hus⟩, huniq⟩ := IsNNO.existsUnique_rec h X q f
+  refine ⟨i.inv ≫ u, ⟨?_, ?_⟩, ?_⟩
+  · calc zero' ≫ i.inv ≫ u = (zero ≫ i.hom) ≫ i.inv ≫ u := by rw [hz]
+      _ = zero ≫ (i.hom ≫ (i.inv ≫ u)) := by simp only [Category.assoc]
+      _ = zero ≫ u := by rw [Iso.hom_inv_id_assoc]
+      _ = q := hu0
+  · have h1 : succ' = i.inv ≫ succ ≫ i.hom := by
+      calc succ' = i.inv ≫ (i.hom ≫ succ') := by rw [Iso.inv_hom_id_assoc]
+        _ = i.inv ≫ (succ ≫ i.hom) := by rw [← hs]
+        _ = i.inv ≫ succ ≫ i.hom := by rfl
+    calc succ' ≫ i.inv ≫ u = (i.inv ≫ succ ≫ i.hom) ≫ i.inv ≫ u := by rw [h1]
+      _ = i.inv ≫ succ ≫ (i.hom ≫ (i.inv ≫ u)) := by simp only [Category.assoc]
+      _ = i.inv ≫ succ ≫ u := by rw [Iso.hom_inv_id_assoc]
+      _ = i.inv ≫ (u ≫ f) := by rw [hus]
+      _ = i.inv ≫ u ≫ f := by rfl
+      _ = (i.inv ≫ u) ≫ f := by simp only [Category.assoc]
+  · intro v hv
+    have hhv0 : zero ≫ i.hom ≫ v = q := by
+      rw [← Category.assoc, hz]
+      exact hv.1
+    have hhvs : succ ≫ i.hom ≫ v = (i.hom ≫ v) ≫ f := by
+      rw [← Category.assoc, hs, Category.assoc, hv.2]
+      simp only [Category.assoc]
+    have hu : i.hom ≫ v = u := huniq _ ⟨hhv0, hhvs⟩
+    calc v = i.inv ≫ (i.hom ≫ v) := by rw [Iso.inv_hom_id_assoc]
+      _ = i.inv ≫ u := by rw [hu]
+
 end CategoryTheory.Limits
 
 namespace Realizability

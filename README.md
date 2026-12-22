@@ -1,12 +1,3 @@
-This project was edited by [Aristotle](https://aristotle.harmonic.fun).
-
-To cite Aristotle:
-- Tag @Aristotle-Harmonic on GitHub PRs/issues
-- Add as co-author to commits:
-```
-Co-authored-by: Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>
-```
-
 # lambda-computability
 
 A `sorry`-free Lean 4 formalization of **computability theory and algorithmic information
@@ -14,7 +5,6 @@ theory, done inside the untyped lambda calculus**: from de Bruijn syntax and con
 the Church–Turing equivalence with partial recursive functions and Turing machines, up to
 Kolmogorov complexity, Chaitin's `Ω`, Martin-Löf randomness and Böhm's separation theorem.
 
-[![CI](../../actions/workflows/lean_action_ci.yml/badge.svg)](../../actions/workflows/lean_action_ci.yml)
 ![Lean](https://img.shields.io/badge/Lean-v4.28.0-blue)
 ![Mathlib](https://img.shields.io/badge/Mathlib-v4.28.0-blue)
 ![sorry-free](https://img.shields.io/badge/sorry--free-yes-brightgreen)
@@ -1408,16 +1398,3 @@ library target, are not built by `lake build`, and still contain `sorry`s and de
 in `Start/` depends on them: `temp.lean`, `temp2.lean` (earlier monolithic drafts), `Check.lean`,
 `check_subst.lean` (standalone `Primrec`/substitution checks), `MLTestRequests.lean` (a first
 draft superseded by `Start/OmegaURandom.lean`) and `Scratch.lean`.
-
-## Provenance and status
-
-The library compiles with `lake build` on the pinned toolchain, contains no `sorry` and no
-`axiom` in `Start/`, and its headline results depend only on `propext`, `Classical.choice` and
-`Quot.sound`.
-
-This project was edited by [Aristotle](https://aristotle.harmonic.fun).  To cite Aristotle, tag
-`@Aristotle-Harmonic` on GitHub PRs/issues, or add it as a commit co-author:
-
-```
-Co-authored-by: Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>
-```

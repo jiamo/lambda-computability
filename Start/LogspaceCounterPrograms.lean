@@ -443,6 +443,40 @@ lemma Run.mono {x k p a c} (h : Run x k p a c) {l} (e : k≤l) : Run x l p a c :
   | endLoop h hk => exact .endLoop h (imp _ hk)
   | iter h _ _ ha hb => exact .iter h ha hb
 
+/-- **Register programs are deterministic**: a run from a fixed store has a unique endpoint. -/
+theorem Run.det {x : Word} {k : ℕ} : ∀ {p : Cmd} {a b₁ b₂ : Store},
+    Run x k p a b₁ → Run x k p a b₂ → b₁ = b₂ := by
+  intro p a b₁ b₂ h₁
+  induction h₁ generalizing b₂ with
+  | atom e _ _ =>
+    intro h₂; cases h₂ with
+    | atom e' _ _ => rw [← e', ← e]
+  | @seq p' q' a' b' c' hab hbc ih₁ ih₂ =>
+    intro h₂; cases h₂ with
+    | @seq _ _ _ b'' c'' h' h'' =>
+      have h₀ : b' = b'' := ih₁ h'
+      subst h₀
+      exact ih₂ h''
+  | yes hc _ ih =>
+    intro h₂; cases h₂ with
+    | yes _ h' => exact ih h'
+    | no hc' _ => rw [hc] at hc'; cases hc'
+  | no hc _ ih =>
+    intro h₂; cases h₂ with
+    | yes hc' _ => rw [hc] at hc'; cases hc'
+    | no _ h' => exact ih h'
+  | endLoop hc _ =>
+    intro h₂; cases h₂ with
+    | endLoop _ _ => rfl
+    | iter hc' _ _ => rw [hc] at hc'; cases hc'
+  | @iter i' t' a' b' c' p' hc hab hbc ih₁ ih₂ =>
+    intro h₂; cases h₂ with
+    | endLoop hc' _ => rw [hc] at hc'; cases hc'
+    | @iter _ _ _ b'' c'' _ hc' hab' hbc' =>
+      have h₀ : b' = b'' := ih₁ hab'
+      subst h₀
+      exact ih₂ hbc'
+
 def Node : Cmd → Type
  | .atom _ _ => Unit
  | .seq p q => Node p ⊕ Node q

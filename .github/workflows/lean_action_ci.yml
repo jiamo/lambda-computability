@@ -93,3 +93,13 @@ jobs:
         run: |
           python3 scripts/goal_state.py validate
           python3 scripts/check_closure.py
+
+  # The C implementation is not built by Lean: `make -C c test` compiles the library with
+  # `-std=c11 -Wall -Wextra -Werror -pedantic` and runs one test program per module.
+  c-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build and test the C implementation
+        run: make -C c test

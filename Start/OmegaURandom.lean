@@ -651,4 +651,9 @@ theorem mlRandom_of_exists_const_le_KU {X : ℕ → Bool}
 theorem mlRandom_omegaSeq : MLRandom omegaSeq :=
   mlRandom_of_exists_const_le_KU exists_const_le_KU_omegaPrefix
 
+/-- **Chaitin's `Ω`, read as a binary sequence, is not computable**: a Martin-Löf random
+sequence is not computable. -/
+theorem omegaSeq_not_computable : ¬ Computable omegaSeq := fun h =>
+  not_mlRandom_of_computable h mlRandom_omegaSeq
+
 end KC

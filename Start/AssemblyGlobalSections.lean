@@ -129,6 +129,16 @@ noncomputable def globalSectionsEquiv (X : Assembly.{u, v} A) :
   left_inv _ := hom_ext fun t => by cases t; rfl
   right_inv _ := rfl
 
-end Assembly
+/-- The global-sections functor is faithful: a tracked map is determined by its underlying map
+(`Assembly.hom_ext`). -/
+instance gammaFunctor_faithful {A : Type u} [PCA A] : (gammaFunctor.{u, v} A).Faithful where
+  map_injective := by
+    intro X Y f g h
+    exact Assembly.hom_ext fun x => congrArg (fun k => k x) h
 
-end Realizability
+/-- The global-sections functor is essentially surjective: every type is the carrier of an
+assembly (the indiscrete one). -/
+instance gammaFunctor_essSurj {A : Type u} [PCA A] : (gammaFunctor.{u, v} A).EssSurj where
+  mem_essImage X := ⟨nablaAsm A X, ⟨Iso.refl X⟩⟩
+
+end Assembly
