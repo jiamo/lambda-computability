@@ -455,3 +455,32 @@ Across the stages above 16 focused pytest files passed 296 tests
 in their successful runs. The full suite, full library sweep, native
 checker, runtime build, GC gates, bootstrap, CI and full local lake build
 were not run. All pcc changes carry `[skip ci]`.
+
+## 2027-01-01 — design for transport through a computing family
+
+Start at pcc `c2142dbdb7`. Use a second relation on copies with a fixed
+lambda annotation. Preserve product domains. This permits a diamond for
+beta and eta without an annotation conflict, while retaining the existing
+computational relation for typing and normalization. For transport compare
+the two readings of the substituted types by inverting the observable
+heads of this second relation. Substitution of an arbitrary head, including
+a lambda, must be covered. Neither a premise that it remains neutral nor an
+assumption that it respects equality suffices. The two prerequisites are
+`M34-PCC-ETA-DIAMOND` and `M34-PCC-ETA-ERASURE`.
+
+## 2027-01-01 — parallel computation for comparison (`M34-PCC-ETA-DIAMOND`)
+
+pcc `1687a947a4` adds `rules_extensional.py`. Beta and eta contract
+lambdas with the same fixed annotation on the comparison copy. Product
+domains have their own rules. Simultaneous substitution preserves a step.
+Two substitutions that agree on the source still agree on the target,
+so eta freshness is preserved at an overlap. Both orders of the beta
+and eta overlap and both number reductions are included in the diamond.
+Strip gives confluence of arbitrary finite paths.
+
+On macOS arm64 via CPython 3.15.3, check and export accepted 163 declarations
+in three modules. Recheck accepted 166. All five guarded tests of
+`test_rules_extensional.py` passed, including a rejected capture and
+executing the joins in both directions. No runtime build, native tests,
+full suite, CI or local lake build ran. Embedding the original rules and
+connecting conversion to inference remain separate obligations.

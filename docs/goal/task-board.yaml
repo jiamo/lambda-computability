@@ -9892,6 +9892,42 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
+  - id: M34-PCC-ETA-DIAMOND
+    priority: P1
+    status: DONE_STRONG
+    track: support/pcc-proof
+    title: "pcc proof: join parallel beta, eta and recursion on a comparison copy"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: ""
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-INDEX
+    rank: 3434
+    exit_criteria:
+      - "Checked diamond and confluence including both orientations of the overlap and numerical recursion."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-ETA-ERASURE
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: map observed equality to a substitutive equality on the comparison copy"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Prove that erasure commutes with substitution, old beta paths embed, and agreeing after fresh applications implies extensional equality. Show disjointness of observable type heads and invert products."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-DIAMOND
+    rank: 3435
+    exit_criteria:
+      - "Checked erasure simulation, observation reflection, substitution, separation of heads and product inversion."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
   - id: M34-PCC-ETA-TRANSPORT
     priority: P1
     status: TODO_READY
@@ -9901,8 +9937,8 @@ tasks:
     open_boundary: "For an IndexAgreement in a valid context, interpret Q f and Q g under the same substitution satisfying Filled, with derivations within the tower. Prove that any member of the first reading is a member of the second without assuming Stuck of the substituted head. The blocker is checked in rules_eta_index.replacement_computes. Start at the lambda case: substitute the two related arguments into its body, prove that the two resulting type readings respect the relation and then use beta. The product case of rules_normal.same_meaning currently uses a single argument on both sides. A relation between the two substitutions is needed for the result types. Keep the negative control for distinct indices."
     milestone: M34
     depends_on:
-      - M34-PCC-ETA-INDEX
-    rank: 3434
+      - M34-PCC-ETA-ERASURE
+    rank: 3438
     exit_criteria:
       - "A rechecked pcc transport theorem for general Filled substitutions with no neutrality assumption after substitution, covering a lambda head with an argument-dependent result as well as a constant head."
     required_gates:
@@ -9920,7 +9956,7 @@ tasks:
     milestone: M34
     depends_on:
       - M34-PCC-ETA-TRANSPORT
-    rank: 3435
+    rank: 3439
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
     required_gates:
