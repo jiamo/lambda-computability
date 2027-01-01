@@ -1151,3 +1151,87 @@ macOS arm64, host CPython 3.15.3. Tests used fail-fast with both native
 provisioning guards. The board was validated and rendered. No full suite,
 GC, native code, runtime, CI or lake build ran. Nested observations and
 the checked history of older permissions are the next two rows.
+
+## 2027-01-01 — Extraction from raw indexed and mutual groups
+
+`M34-PCC-INDUCTIVE-EXTRACTION` is complete for its stated correspondence
+from typed core declarations to the structural inputs. The public entry
+point `rules_extraction.extract(depth, fuel, previous, group)` accepts
+only search limits and raw syntax. It starts at the empty signature.
+No normalized term, callback, field view, parameter flag or typing proof
+is supplied by the caller.
+
+### Checked derivations
+
+* `M34-PCC-INDUCTIVE-OBSERVATIONS`, pcc `921ff8f8a5`.
+  `rules_observe.Reading` is indexed by the original field, scope and
+  particular view. It retains the path and normal form. The head slot
+  distinguishes local variables, siblings and earlier families. Reading
+  an earlier family requires typed lookup. Each argument substitutes
+  into the remaining kind before the next slot. Opening a higher-order
+  argument shifts the argument and target and applies fresh variables.
+  Omitting a substitution breaks the proof. The host import initially
+  tried to evaluate a projection on a type variable. Moving the shape
+  equality into constructor evidence fixed it. All five tests passed
+  on the corrected source. Check and export covered 1400 declarations,
+  independent replay 1673.
+* `M34-PCC-INDUCTIVE-GROUP-INPUT`, pcc `5c19e7d755` and `5c9f9bb7a8`.
+  `rules_group_input.Derived` pairs every constructor with its fields
+  in binder order and the checked result at its declared owner. Result
+  indices start after the parameter prefix, under all fields. Tables
+  for all names and parameter positions include normalized later header
+  domains. `permission` and `enabled` relate each stored bit to the
+  group rule in both directions. The five table tests passed, 1507
+  declarations checked and 1810 rechecked. `rules_extraction.History`
+  permits an extension only with typed syntax, derived inputs, a proof
+  of group positivity and exact equations for the new scope and library.
+  A mutant assigning every earlier parameter permission fails to check.
+* `rules_extraction_examples` proves five closed computations by
+  reflexivity at `5c9f9bb7a8`. The indexed roll and the mutually
+  recursive even/odd declarations succeed. A sibling in a result index
+  is refused. After replay of the same higher-order family, a positive
+  body succeeds and a negative one is refused. No hand-built views are
+  used. Both original contrasts now agree with the running kernel.
+
+### Checks and scope
+
+The six focused pytest files for `rules_index_gap`, `rules_spine`,
+`rules_mutual`, `rules_observe`, `rules_group_input` and
+`rules_extraction` passed 2, 3, 16, 5, 5 and 23 tests. The last file
+translates the same raw declarations into live terms, checks rollback
+and compares admitted permissions with independent replay. The final
+closed mutual term was also compared to the runtime parity input.
+The additional guarded regression set passed 188 of 188 collected
+nodes across `test_families`, `test_kernel_strict`, `test_kernel`,
+`test_levels`, `test_rules_inductive_gap`, `test_rules_inductive_ref`,
+`test_rules_inductive`, `test_rules_inductive_family`,
+`test_rules_strict`, `test_rules_strict_group` and
+`test_recheck::test_the_second_checker_shares_no_code`.
+Total 242 distinct tests on macOS arm64 with CPython 3.15.3,
+`PCC_NO_AUTO_PCC1=1`, `PCC_TEST_NO_NATIVE_PROVISIONING=1` and fail-fast.
+Incoming changes on rebase did not change the tested checker or its
+proof dependencies.
+
+```sh
+cert="$(mktemp -d)/indexed-full.cert"
+set -- pcc/proof/rules_extraction_examples.py pcc/proof/rules_index_gap.py
+.venv/bin/python -m pcc.proof check "$@"
+.venv/bin/python -m pcc.proof export "$cert" "$@"
+.venv/bin/python -m pcc.proof.recheck "$cert"
+```
+
+Check and export covered 1538 declarations in 43 modules. Independent
+replay checked 1850. The local certificate ends in `end 1850`, SHA-256
+`3de98a16b9b97c2f544a87f2a590cdb091df3881d8cdb55c2c32732bdadb76ed`.
+Board validation, rendering and diff checks ran. No full suite, CI,
+native or runtime build, GC work, bootstrap or lake build ran.
+
+The claim concerns the core syntax at a chosen universe instance.
+`Just` contains a decision on proved inputs. `Nothing` may indicate
+insufficient depth, insufficient reduction fuel, failed formation or
+an unavailable history. It does not establish negative occurrence.
+Sufficient bounds and formal simulation of the full live observation
+path are separately tracked as `EXTRACTION-TOTAL` and `MACHINE`.
+The unmodified live kernel still uses the structural decisions with
+its own evaluator. `INTERPRETATION` remains open for the semantic
+construction of positive descriptions and induction.

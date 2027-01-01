@@ -10450,11 +10450,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-EXTRACTION
     priority: P1
-    status: IN_PROGRESS
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: derive indexed and mutual positivity observations from typed declarations"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "The live checker supplies normalized heads, parameter conversion, occurrences, argument kinds and permissions for older families. The typed core extraction covers one unindexed family with direct and functional recursion. Extend it to explicit constructor results, indices, mutually declared names and nested applications."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-GROUP-INPUT
@@ -10535,11 +10535,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-OBSERVATIONS
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: extract field views through dependent and higher-order applications"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Classify bound variables, group references and older families from the scoped syntax. Open higher-kinded arguments at fresh binders using the substituted formal kind."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-SIGNATURE
@@ -10552,17 +10552,51 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-GROUP-INPUT
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: derive shared permissions and inductive decisions from declaration history"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Feed all targets, later header domains, explicit results and constructors to the checked group decisions. Derive earlier permissions by replay from the empty signature."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-OBSERVATIONS
     rank: 3485
     exit_criteria:
       - "A checked entry point from raw groups with separate inconclusive and negative outcomes. Compare indexed, mutual, nested and higher-order cases to the live kernel."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-EXTRACTION-TOTAL
+    priority: P2
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-proof
+    title: "pcc proof: establish sufficient search bounds for inductive extraction"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Successful core readings carry evidence. A search can also give no answer. Derive a sufficient depth and reduction bound for well-formed groups, including application of an earlier higher-order parameter under new binders."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-EXTRACTION
+    rank: 3486
+    exit_criteria:
+      - "Given well-formed raw declarations and an approved history, prove that adequate limits produce a judgment and preserve the verdict as limits grow."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-MACHINE
+    priority: P2
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-proof
+    title: "pcc proof: relate live machine observations to the checked core readings"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Correspondence to Python evaluation and quotation is exercised by differential tests. Prove a simulation for the shared core fragment that relates named signature entries, neutral levels and evaluated closures to the scoped terms used by extraction."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-EXTRACTION
+    rank: 3487
+    exit_criteria:
+      - "Prove that corresponding machine and core groups yield the same acceptance and permission decisions, with explicit assumptions about any external primitives."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
