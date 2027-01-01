@@ -531,3 +531,71 @@ recheck accepted 1,225. All 23 tests in `test_rules_short_normal.py` and
 distinct function index. Both runs used macOS arm64 CPython 3.15.3,
 without native tests, runtime build, full suite, CI or a local lake build.
 The original fitting and inference integration is tracked separately.
+
+## 2027-01-01 — function eta in core inference and the original regression
+
+pcc `b59716f7cf` closes `M34-PCC-ETA-CONVERSION`. `Fits` accepts comparison
+equality and requires it for product domains. Universe growth follows the
+result. `infer`, `decide` and `type_of` compare shortened forms. Ordinary
+computation still preserves annotations. When a comparison entails a
+computational head, the decision recovers it from typing and a valid
+context. For example, raw number fitting gives `Ext` and the recovery
+theorem gives actual reduction to Num for well-formed types. This
+distinction matters because an untyped eta wrapper can hide a head.
+
+`ext_meaning` now lives in `rules_normal.py` and supports both membership
+transport and conversion in the normalization proof. The consistency
+model has the corresponding `ext_reading`. The joint certificate includes
+renaming, substitution, preservation, least typing, normalization,
+consistency, canonicity, total decision below the input tower and quick
+completeness. The earlier beta-only obstruction is still checked by
+`beta_fitting_fails`. The new proofs `expanded_fits` and
+`apply_at_expansion` derive the new fitting and the dependent result of
+the general application.
+
+In pcc `5fe0e7b0b8` (`M34-PCC-ETA-APPLICATION`), `rules_eta_application.py`
+proves validity of both original and control contexts. With the same
+five declarations and input `App(Var(0), Var(1))` as the former divergence
+test, `application` proves typing at `Var(4)` and `inferred` proves the
+answer of `infer`. The control changes the index from the expansion to
+the identity. `different_index` proves that inference returns nothing.
+No development is required for these inputs. Replacing the claimed
+expansion by the identity makes the proof fail.
+
+The former divergence test in `tests/proof/test_rules.py` now checks
+that both the running kernel and the proved checker return `Var(4)`.
+Both reject the control. The same inputs exercised `decide` at its
+computed bound and `type_of` with the fuel provided by `tower_complete`.
+Separate tests compare eta-equivalent domains with equal, increasing
+and decreasing result universes. Only the last is refused. This closes
+`M34-PCC-ETA` for functions in these core rules. Agreement with the
+running kernel on these examples is tested. There is no source-level
+equivalence claim for the whole kernel or proof of record eta here.
+
+### Verification
+
+On macOS arm64 with CPython 3.15.3 from the pcc checkout, the following
+commands used pcc's own checker and standalone rechecker. Both pytest
+provisioning flags were set to 1, `PCC_NO_AUTO_PCC1` and
+`PCC_TEST_NO_NATIVE_PROVISIONING`.
+
+- `python -m pcc.proof check` and `python -m pcc.proof export` on
+  `rules_quick_complete.py`, `rules_canonical.py` and
+  `rules_eta_transport.py` in `pcc/proof/` accepted 1,330 declarations in
+  26 modules. `python -m pcc.proof.recheck` accepted 1,585.
+- The same three commands on `rules_eta_application.py` accepted 724
+  declarations across 14 modules and rechecked 837.
+- Guarded pytest with `-x` passed all 157 tests in 16 files, verified by
+  individual node reports. Under `tests/proof/` the files were
+  `test_rules.py`, `test_canonical.py`, `test_consistent.py`,
+  `test_decide.py`, `test_normal.py`, `test_rules_decide_total.py`,
+  `test_rules_total.py`, `test_rules_quick.py`,
+  `test_rules_quick_complete.py`, `test_rules_short_normal.py`,
+  `test_rules_eta.py`, `test_rules_eta_compare.py`,
+  `test_rules_eta_results.py`, `test_rules_eta_index.py`,
+  `test_rules_eta_lift.py` and `test_rules_eta_transport.py`.
+  All five tests in `test_rules_eta_application.py` passed separately.
+- `git diff --check` passed. The task board was validated and the
+  current state regenerated. No Lean proof dependency, local lake build,
+  runtime build, native tests, full suite, bootstrap, CI run or GC work
+  was part of this check.

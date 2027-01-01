@@ -484,8 +484,9 @@
 | 3438 | `M34-PCC-ETA-TRANSPORT` | `P1` | `DONE_STRONG` | M34-PCC-ETA-ERASURE | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3441 | `M34-PCC-ETA-LIFT` | `P1` | `DONE_STRONG` | M34-PCC-ETA-TRANSPORT | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3442 | `M34-PCC-ETA-SHORT` | `P1` | `DONE_STRONG` | M34-PCC-ETA-LIFT | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
-| 3443 | `M34-PCC-ETA-CONVERSION` | `P1` | `TODO_READY` | M34-PCC-ETA-SHORT | docs/goal/evidence/M34-PCC-ANCHOR.md | Use comparison equality at product domains and between types. Recheck renaming, substitution, reduction, normalization, consistency, canonicity, the decision and quick inference. Keep the original inference entry point and exercise the full g q application plus a distinct index control. |
-| 3449 | `M34-PCC-ETA` | `P1` | `TODO_READY` | M34-PCC-ETA-CONVERSION | docs/goal/evidence/M34-PCC-ANCHOR.md | Typed head recovery and the executable equality decision are proved. M34-PCC-ETA-CONVERSION still has to integrate the comparison into fitting, inference and their metatheory and pass the original g q regression. |
+| 3443 | `M34-PCC-ETA-CONVERSION` | `P1` | `DONE_STRONG` | M34-PCC-ETA-SHORT | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3444 | `M34-PCC-ETA-APPLICATION` | `P1` | `DONE_STRONG` | M34-PCC-ETA-CONVERSION | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3449 | `M34-PCC-ETA` | `P1` | `DONE_STRONG` | M34-PCC-ETA-CONVERSION, M34-PCC-ETA-APPLICATION | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3440 | `M34-PCC-DECIDE-TOTAL` | `P1` | `DONE_STRONG` | M34-PCC-DATA | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3450 | `M34-PCC-CORPUS` | `P2` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3452 | `M34-PCC-LEVEL-UNUSED` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |

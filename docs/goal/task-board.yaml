@@ -9984,11 +9984,11 @@ tasks:
 
   - id: M34-PCC-ETA-CONVERSION
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: integrate extensional fitting with core typing and inference"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Use comparison equality at product domains and between types. Recheck renaming, substitution, reduction, normalization, consistency, canonicity, the decision and quick inference. Keep the original inference entry point and exercise the full g q application plus a distinct index control."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-SHORT
@@ -10000,16 +10000,34 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
-  - id: M34-PCC-ETA
+  - id: M34-PCC-ETA-APPLICATION
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
-    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    title: "pcc proof: certify the exact function-index regression in two valid contexts"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Typed head recovery and the executable equality decision are proved. M34-PCC-ETA-CONVERSION still has to integrate the comparison into fitting, inference and their metatheory and pass the original g q regression."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-CONVERSION
+    rank: 3444
+    exit_criteria:
+      - "A checked derivation for g q in the original five-entry context, proofs of context validity and actual infer results for the expansion and a different index."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: check, export and recheck rules_eta_application.py and run tests/proof/test_rules_eta_application.py"
+
+  - id: M34-PCC-ETA
+    priority: P1
+    status: DONE_STRONG
+    track: support/pcc-proof
+    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: ""
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-CONVERSION
+      - M34-PCC-ETA-APPLICATION
     rank: 3449
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
