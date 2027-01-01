@@ -10450,14 +10450,14 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-EXTRACTION
     priority: P1
-    status: TODO_NEEDS_DESIGN
+    status: IN_PROGRESS
     track: support/pcc-proof
     title: "pcc proof: derive indexed and mutual positivity observations from typed declarations"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
     open_boundary: "The live checker supplies normalized heads, parameter conversion, occurrences, argument kinds and permissions for older families. The typed core extraction covers one unindexed family with direct and functional recursion. Extend it to explicit constructor results, indices, mutually declared names and nested applications."
     milestone: M34
     depends_on:
-      - M34-PCC-INDUCTIVE-CONSTRUCTORS
+      - M34-PCC-INDUCTIVE-GROUP-INPUT
     rank: 3478
     exit_criteria:
       - "Derive the group inputs and validate their correspondence to typed declarations without assuming the supplied observations are correct. Include a sibling in an index and an older higher-order family."
@@ -10478,6 +10478,91 @@ tasks:
     rank: 3479
     exit_criteria:
       - "Prove that an accepted declaration yields a semantic field description with its constructor and induction behavior at each legal instance."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-INDEX-GAP
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: isolate missing result indices and applied family references"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Contrast a positive recursive application at an index with a constructor mentioning a sibling in its result index on the original kernel."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-CONSTRUCTORS
+    rank: 3481
+    exit_criteria:
+      - "Checked core witnesses and kernel tests pin the two different failures of the implicit-result fragment."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-SPINE
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: certify normal heads, ordered spines and parameter comparisons"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Recover the normalized head and arguments, prove reconstruction and relate comparison and occurrence tests to core conversion and independence."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-INDEX-GAP
+    rank: 3482
+    exit_criteria:
+      - "Each observation carries a reduction to a normal form and an ordered application decomposition. Uniformity agrees with core conversion."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-SIGNATURE
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: type indexed mutual headers, fields and explicit results"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Construct a scope for all declared names and common parameters, check index and field universes and type every explicit result. Derive owner and arity from the header."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-SPINE
+    rank: 3483
+    exit_criteria:
+      - "A typed core group input with no supplied family counts, target names, normalized fields or result-index predicates."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-OBSERVATIONS
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: extract field views through dependent and higher-order applications"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Classify bound variables, group references and older families from the scoped syntax. Open higher-kinded arguments at fresh binders using the substituted formal kind."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-SIGNATURE
+    rank: 3484
+    exit_criteria:
+      - "Checked extraction tracks application order, binder shifts, normalized domains and a nested application's actual earlier arguments."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-GROUP-INPUT
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: derive shared permissions and inductive decisions from declaration history"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Feed all targets, later header domains, explicit results and constructors to the checked group decisions. Derive earlier permissions by replay from the empty signature."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-OBSERVATIONS
+    rank: 3485
+    exit_criteria:
+      - "A checked entry point from raw groups with separate inconclusive and negative outcomes. Compare indexed, mutual, nested and higher-order cases to the live kernel."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"

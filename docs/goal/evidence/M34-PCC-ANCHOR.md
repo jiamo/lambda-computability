@@ -1092,3 +1092,29 @@ declarations in the running kernel. The two new open rows separate deriving
 all those observations from typed syntax (`EXTRACTION`) and interpreting
 accepted syntax in `rules_positive.Field` (`INTERPRETATION`). Neither
 is claimed by this result.
+
+## 2027-01-01 — Extraction design before implementation
+
+Use the existing de Bruijn core. Declare common parameters once. Each
+family has its own dependent index telescope and result universe. One
+group introduces all its family variables before any constructor fields.
+Give every constructor an owner, a field telescope and an explicit
+result term. A previous declaration supplies permissions only through
+checked admission. Never take a positivity flag or a normalized view
+from the caller.
+
+First compare the unindexed decision with the original kernel on a
+recursive field at index zero and on a sibling in a result index.
+Then recover applications in source order, normalize with reduction
+and normality evidence, and use conversion for uniform parameters.
+Check fields and results in their actual binder scopes. For earlier
+families instantiate the kind with preceding arguments and apply a
+higher-order argument to fresh variables under products. Use the
+structural decisions already executed by the live kernel. An exhausted
+search or failed formation cannot serve as a positivity refutation.
+Cross-check with the unmodified kernel and the independent certificate
+reader. This design targets the core syntax at a chosen universe
+instance. Semantic interpretation remains a separate row.
+
+Only repository inspection and board checks have run for this entry.
+No full suite, runtime, native, GC or lake build ran.
