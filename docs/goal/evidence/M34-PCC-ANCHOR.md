@@ -281,3 +281,39 @@ refused: the name was not generalized with the goal.  Why is not established.  I
 `rules_quick.py` the same way of writing was accepted, and there every such lemma returns an
 equation; `elaborate.py` chooses how case distinctions are elaborated by whether the result is an
 equation or `Empty` (`_proves`, `self.lifting`), which is the first thing to read.  `M34-PCC-ETA` was not started in this round.
+
+## 2027-01-01 — the tower decision answers (`M34-PCC-DECIDE-TOTAL`)
+
+pcc `37f6ed14cf` checks the three previously refused lemmas. The cause was
+`Elaborator.let`, before lifting. A local equation denotes a variable, but the
+name of an inhabitant of `LamWithin` or `SortWithin` denotes the computed call.
+`generalize` copies the context variable without changing the call denoted by
+that name. All three original failures reproduced. Matching the hypothesis
+first and the computed parts second in the same match checks all three.
+No elaborator or kernel rule changed.
+
+In `8582ea8dd3` the recursive premises of `typed_par` are evaluated before
+matching the targets. Otherwise lifting the recursive calls exceeded the
+termination checker's call path limit and the plain definition stayed stuck.
+`par_within` and `pars_within` prove preservation, including contraction,
+conversion and recursion. In `bec1319c96`, inversion at a universe and the
+height lemmas for a typing and a valid context prove that the tower
+normalizer answers on those inputs.
+
+In `873abace74`, `pcc/proof/rules_decide_total.py` takes the maximum of 2,
+the height of the given context derivation and k + 3 for every Sort(k) in
+the term. For every tower at or above this bound, `total` excludes Declined
+for the actual decision and `below_tower` yields Dec of Found. A positive
+answer satisfies Within and Room, hence also SortWithin by sort_within.
+This is a sufficient bound. The tower is still supplied at each height.
+The result concerns the proved core, without claiming equivalence to kernel.py.
+
+On macOS arm64 with the checkout's CPython 3.15.3, `pcc.proof check` on
+`rules_decide_total.py` and `rules_canonical.py` checked 968 declarations
+in 14 modules, including the changed typing and reduction bounds. Export and
+`pcc.proof.recheck` checked 1,191 declarations. Guarded pytest passed
+`test_rules.py` (34), `test_rules_total.py` (4), `test_decide.py` (20) and
+`test_rules_decide_total.py` (11). These include rejection of a one-level
+shorter invariant, towers built from the input and a refusal below the
+context height. The rebase added unrelated GC proofs. No full suite, native
+checker, runtime build, CI or local lake build ran.
