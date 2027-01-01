@@ -10399,11 +10399,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-REFERENCES
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: check parameterized recursive references in normal core fields"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Distinguish the family variable applied to its own parameters from a changed argument. Carry the binder shift through every function and use the core conversion proof for eta."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-KERNEL
@@ -10416,11 +10416,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-CORE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: recover strict positivity from normalized core constructor domains"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Derive the direct and functional recursive cases from the same core declaration syntax used by the record witness. Produce a decision at the computed tower height."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-REFERENCES
@@ -10433,17 +10433,51 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-CONSTRUCTORS
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: decide positivity of typed constructor lists in the core"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Lift the core decision for a single telescope to an arbitrary list of constructors sharing one header, including the empty and nullary cases."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-CORE
     rank: 3477
     exit_criteria:
       - "A checked decision at one computed height that accepts a recursive multi-constructor family and refuses one bad constructor anywhere in its list."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-EXTRACTION
+    priority: P1
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-proof
+    title: "pcc proof: derive indexed and mutual positivity observations from typed declarations"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "The live checker supplies normalized heads, parameter conversion, occurrences, argument kinds and permissions for older families. The typed core extraction covers one unindexed family with direct and functional recursion. Extend it to explicit constructor results, indices, mutually declared names and nested applications."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-CONSTRUCTORS
+    rank: 3478
+    exit_criteria:
+      - "Derive the group inputs and validate their correspondence to typed declarations without assuming the supplied observations are correct. Include a sibling in an index and an older higher-order family."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-INTERPRETATION
+    priority: P1
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-proof
+    title: "pcc proof: interpret accepted inductive declarations as positive fields"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "The structural decision and the semantic Field construction in rules_positive are checked separately. Build the interpretation with the correct types and substitutions at each binder, including dependent and nested fields."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-EXTRACTION
+    rank: 3479
+    exit_criteria:
+      - "Prove that an accepted declaration yields a semantic field description with its constructor and induction behavior at each legal instance."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"

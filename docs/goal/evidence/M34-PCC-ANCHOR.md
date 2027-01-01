@@ -1030,3 +1030,65 @@ their extraction from typed syntax and the semantic interpretation of
 all accepted fields remain outside this core fragment.
 
 Board validation and rendering were rerun with the new dependencies.
+
+## 2027-01-01 — Typed recursive fields and a list of constructors
+
+All three results below use pcc itself. No external proof system is
+needed for the declarations, their certificates or replay.
+
+* `M34-PCC-INDUCTIVE-REFERENCES` · pcc `b6bb9678c5`.
+  `rules_inductive_ref.reference(p, j)` puts the family under p parameters
+  and j newer binders. The actual arguments must agree with the original
+  ones up to core conversion, including function eta. `field` and
+  `accepts_field` connect the structural test with substitution independence
+  in every domain and conversion to the uniform reference at the head.
+  The three focused tests passed, including argument order and eta.
+  Check and export covered 1287 declarations, replay 1490.
+* `M34-PCC-INDUCTIVE-CORE` · pcc `de7d3bfc9c`.
+  `rules_inductive.admit` starts from the same typed candidate as the
+  record witness. At the computed height, `normalize` produces field
+  views. `witness` and `any_run` use uniqueness of normal forms to relate
+  them to existence of a positive normal form for each raw field.
+  The original two non-records now give opposite inductive decisions.
+  Six focused tests passed, including reduction, changed parameters and
+  the running kernel's answer on eta-expanded parameters. Check and
+  export covered 1346 declarations, replay 1574.
+* `M34-PCC-INDUCTIVE-CONSTRUCTORS` · pcc `fe59060442`.
+  `rules_inductive_family.form` checks one unindexed header and all
+  field lists in its scope. It takes fuel, so a failed formation attempt
+  does not prove ill-typing. Once formed, `decide` returns evidence or a
+  refutation for the entire list at the maximum field height. The result
+  of each constructor is implicitly the family at its own parameters.
+  Six focused tests passed, including the empty family, a nullary case,
+  a three-constructor tree and a negative field at each position. The
+  checked `bad_second` claim covers any tail after a bad second constructor.
+
+The three new test files `test_rules_inductive_ref.py`,
+`test_rules_inductive.py` and `test_rules_inductive_family.py` add
+15 distinct passes to the preceding 254, for 269 total. Commands ran
+on macOS arm64 with the checkout's CPython 3.15.3. Pytest used
+`PCC_NO_AUTO_PCC1=1 PCC_TEST_NO_NATIVE_PROVISIONING=1`, fail-fast and a
+guarded process group. To reproduce the final certificate from pcc:
+
+```sh
+cert="$(mktemp -d)/inductive-family.cert"
+set -- pcc/proof/rules_inductive_family.py pcc/proof/rules_inductive_gap.py pcc/proof/rules_positive.py
+.venv/bin/python -m pcc.proof check "$@"
+.venv/bin/python -m pcc.proof export "$cert" "$@"
+.venv/bin/python -m pcc.proof.recheck "$cert"
+```
+
+Here `cert` is a fresh output path outside the repository. The joint run
+checked 1420 declarations in 38 modules and independently rechecked 1652.
+The local `inductive-family.cert` ends in `end 1652` and has SHA-256
+`1292ab0b5f305a8d45b910b50a4ad632cbe36d0ed9ecef2628de33f7aeeb5746`.
+The final rebase brought in unrelated GC files at `76af63a899` without
+changing any tested source. Board validation, rendering and diff checks
+ran. No full test suite, native or runtime build, GC work, bootstrap,
+CI or lake build ran.
+
+The structural decisions are proved on observations and used for general
+declarations in the running kernel. The two new open rows separate deriving
+all those observations from typed syntax (`EXTRACTION`) and interpreting
+accepted syntax in `rules_positive.Field` (`INTERPRETATION`). Neither
+is claimed by this result.
