@@ -9804,11 +9804,11 @@ tasks:
 
   - id: M34-PCC-QUICK-COMPLETE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: with enough rounds of reduction the quick checker answers whenever the decision does"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "pcc/proof/rules_quick.py: type_of is bounded by its rounds of reduction as infer is, and where it declines nothing is known.  Missing theorem: for a valid context and a term to which decide (rules_decide.py, with a proof that typed terms halt that does not decline) answers Has with least type p, there is a number of rounds from which on type_of answers a type that is alike p; and where decide answers HasNone, type_of declines for every number of rounds (this half follows from sound).  Lemmas it needs, none of them there yet: (1) settle(fuel, t) is the normal form k once fuel is at least the length of a run Pars[t, k] to a normal k (from triangle: a parallel step from t is followed by a step to develop(t)), and stays k for more fuel; (2) does_fit decides Fits on normal forms (normal_fits of rules_decide.py has the decision with proofs; its yes-or-no reading is does_fit); (3) the induction over the term along decide, with the largest of the bounds of the parts.  With it type_of, run with rounds found by doubling, is the decision procedure as a program."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-CHECKER-COST
@@ -9820,16 +9820,34 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
-  - id: M34-PCC-ETA
+  - id: M34-PCC-ETA-EXPANSION
     priority: P1
-    status: TODO_NEEDS_DESIGN
+    status: TODO_READY
     track: support/pcc-proof
-    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    title: "pcc proof: justify function expansion at a common dependent product"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "The kernel equates f with x -> f(x) and a record with its constructor applied to its fields; the proved rules do not, and tests/proof/test_rules.py shows the difference (test_only_the_kernel_equates_a_function_with_its_expansion).  Needs design: conversion in the proved rules is a common reduct of beta reduction on terms whose functions carry their domain, and beta-eta reduction on such terms is not confluent on untyped terms.  Candidates: (a) conversion decided on weak head normal forms with an eta step when one side is a function, as the kernel does, with its soundness and completeness against a declarative equality; (b) typed equality as in Start/MLTTTyping.lean with the algorithm of Start/MLTTAlg*.lean and Start/MLTTDecide*.lean (algorithmic equality that compares functions by applying them to a fresh variable)."
+    open_boundary: "Prove in pcc that expansion at a known product preserves typing, commutes with renaming and substitution, and has the same application as the function by beta. Exhibit the annotation conflict of unrestricted contraction."
     milestone: M34
     depends_on:
       - M34-PCC-DATA
+    rank: 3429
+    exit_criteria:
+      - "Checked expansion, renaming, substitution and application lemmas for arbitrary dependent products and a regression for mismatched annotations."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-ETA
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Design selected: typed equality at a common type, with function comparison at a known product by application to a fresh variable. Keep Par and its beta and number confluence. First M34-PCC-ETA-EXPANSION. Then define the typed equivalence with congruence in argument position and prove weakening, substitution, product inversion and comparison of beta-normal neutrals including dependent spines. Establish soundness, completeness and termination of comparison under the tower. Integrate this equality into Fits and Typed and recheck preservation, the model and normalization, consistency, canonicity, the decision including totality and quick inference including completeness. The existing kernel versus proved checker example must agree without weakening the rejection controls. Record eta is outside this core."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-EXPANSION
     rank: 3430
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
@@ -9894,11 +9912,11 @@ tasks:
 
   - id: M34-PCC-FAMILY-LEVELS
     priority: P2
-    status: TODO_NEEDS_DESIGN
+    status: TODO_READY
     track: support/pcc-proof
     title: "pcc proof: the levels of a family can be written where the family is named"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "A family whose level is not fixed by its parameters (a record with its carrier as a field, Sen: Type[s]) can be named in a signature only at level 0: the source has no place for the level (ProvabilitySystem[s, t] is refused as two arguments too many), and the level the elaborator leaves open is set to 0.  Since M34-PCC-LEVEL-UNUSED a function that declares such a level is refused instead of being accepted for level 0, so a structure that holds its carrier, as Agda's and Lean's do, cannot be stated for every universe; abstract_lob of the Python edition has the carrier as a parameter for this reason.  To design: the spelling (level arguments before the others in the brackets, as the declaration has them, or by name), what a use that leaves them out means, and the same for constructors and aliases."
+    open_boundary: "Design selected: a saturated family, alias or explicitly parameterized constructor can take all its levels before all ordinary explicit parameters, in declaration order. Existing applications with at most the ordinary arity keep inference and unresolved levels default to zero. Use the Type[u] level grammar, reject invalid levels and require recursive references at their own levels. Test a record with carrier as a field at two levels, negative cases and the alias and constructor spellings, and revisit the abstract_lob port."
     milestone: M34
     depends_on: []
     rank: 3454

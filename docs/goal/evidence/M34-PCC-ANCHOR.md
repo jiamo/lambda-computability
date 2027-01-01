@@ -317,3 +317,44 @@ in 14 modules, including the changed typing and reduction bounds. Export and
 shorter invariant, towers built from the input and a refusal below the
 context height. The rebase added unrelated GC proofs. No full suite, native
 checker, runtime build, CI or local lake build ran.
+
+## 2027-01-01 — function eta and explicit levels, design
+
+For `M34-PCC-ETA` choose equality indexed by the common type. Preserve the
+beta and number relation Par and its normalization proofs as the computational
+part. At a known product compare the two functions after weakening and
+applying to the innermost variable in the extended context. At a neutral
+head compare arguments at their domain types, instantiating the remaining
+telescope along the spine. This matters even for Q f where Q is neutral.
+Cumulative fitting still compares product domains by conversion and results
+by fitting. A bare eta step on annotated terms loses the domain. For example
+a lambda over numbers applying the shifted identity on Sort(0) to the bound
+variable can contract to that identity or compute to the identity on numbers.
+The first obligation is recorded as `M34-PCC-ETA-EXPANSION`. The comparison
+and model integration are still open. The old separating test stays in force.
+
+For `M34-PCC-FAMILY-LEVELS` choose a complete prefix of levels at saturated
+uses. The extra arity makes the form unambiguous even with natural number
+indices. Preserve inference for omitted levels and existing partial
+applications. Constructor calls use the same order inside their brackets.
+The kernel and the certificate already carry levels on constants.
+
+## 2027-01-01 — quick inference reaches every positive decision (`M34-PCC-QUICK-COMPLETE`)
+
+pcc `741ccb4d1e` proves that `settle` reaches the normal form by the length
+of any parallel run to it, for every larger budget as well. On normal forms
+`does_fit` is true exactly for Fits. In `a0cdbc777b`, `complete` in
+`pcc/proof/rules_quick_complete.py` combines these bounds along the actual
+decision, for any normalizer. If the answer is Has, the result is eventually
+the exact same least type. If it is HasNone, soundness rules out a type at
+every budget. The unrestricted theorem leaves Declined open. The combined
+`tower_complete` at the input bound proves that case empty too. Doubling
+alone cannot detect a negative answer in finite time.
+
+On macOS arm64 under CPython 3.15.3, check and export covered 1,019
+declarations in 15 modules. The independent checker accepted 1,253.
+Guarded pytest passed `test_rules_quick_complete.py` (8) and
+`test_rules_quick.py` (21), including a recursion computing a type, doubled
+budgets beside the decision, evaluation of the witness and rejection of
+a zero-cost step. No full suite, native checker, runtime build, CI or local
+lake build ran.
