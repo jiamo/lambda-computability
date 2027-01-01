@@ -933,3 +933,32 @@ declarations. No theorem equating all Python source to the core model
 is claimed. `git diff --check` and task-board validation passed. No GC
 work, runtime build, native executable test, bootstrap, full suite, CI
 or local lake build ran. The proofs use pcc alone.
+
+## 2027-01-01 — strict positivity of inductive declarations, design
+
+At pcc `60cbad7124`, the record procedure requires absence of the family
+in every normalized field domain. An inductive declaration may use the
+family as a result. `rules_positive.py` already interprets strictly positive
+descriptions by shapes and positions. It does not decide from kernel
+observations whether a constructor meets the syntactic rule.
+
+Use one constructor with a single recursive field as the smallest
+separating candidate. Change the field to a function taking a member
+of the family for the rejection control. Test both against the existing
+kernel before integrating the new decision. Keep record eligibility
+unchanged. An eligible record is only one special kind of declaration.
+
+For each target, expose type heads and binder domains from the live
+machine. Leave normalization, freshness, occurrence queries, conversion
+and signature lookup at that boundary. Prove the structural decisions
+on these observations, including recursive parameter equality, index
+restrictions, higher-order parameters of older families and the rule
+for a whole mutually defined group. Route actual constructor checks and
+positive parameter inference through those programs. Keep the independent
+certificate reader separate. Also derive the simple direct and function
+cases from the proved core syntax with its own normalization.
+
+The five `M34-PCC-INDUCTIVE-*` rows track this phase. General inductive
+admission also needs universe, header and result typing. This design
+targets the strict positivity part. Only source inspection and board
+validation have run for this entry. No runtime, GC, CI or lake build ran.
