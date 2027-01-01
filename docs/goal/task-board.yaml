@@ -1,7 +1,7 @@
 version: 2
 source_protocol: docs/goal/goal-prompt.md
 active_milestone: M14
-milestone_order: ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24", "M25", "M26", "M27", "M28", "M29", "M30", "M31", "M32", "M33"]
+milestone_order: ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24", "M25", "M26", "M27", "M28", "M29", "M30", "M31", "M32", "M33", "M34"]
 tasks:
   - id: M1-BOUNDARY-SORRY-CLOSURE
     priority: P0
@@ -8938,11 +8938,11 @@ tasks:
 
   - id: M30-UNIFY-PTS-ANNOT
     priority: P1
-    status: TODO_NEEDS_DESIGN
+    status: TODO_READY
     track: unify/types
     title: "mlttPTS: legal terms with a normal erasure are weakly normalizing (the domain annotations)"
     latest_evidence: "docs/goal/evidence/M30-MLTT.md"
-    open_boundary: "Prove MLTT.AnnotationWN (Start/MLTTPTS.lean): ∀ Γ M, ValidContext mlttPTS Γ → Legal mlttPTS Γ M → Nf (toTm M) → WeaklyNormalizing M; then MLTT.mlttPTS_sn_of_annotationWN gives SystemStronglyNormalizing mlttPTS. Obstacles found 2026-10-28: (1) the erasure does not see domain annotations, so MLTT.HasTy.wn says nothing about them; (2) a structural induction normalizing annotations first fails at applications, where contracting (λx:A.b) a substitutes a into the annotations of b and creates redexes in them, with no size bound; (3) the generic logical relation never inspects annotations (its Π case relates functions through η only), so instantiating it does not normalize them. Candidate routes: a Church-style variant of MLTT whose λ carries its domain, with a generic equality whose η field also normalizes the domain; or a non-erasing (memory) translation of mlttPTS into MLTT that keeps every annotation as an argument of a context constant."
+    open_boundary: "Prove MLTT.AnnotationWN (Start/MLTTPTS.lean): ∀ Γ M, ValidContext mlttPTS Γ → Legal mlttPTS Γ M → Nf (toTm M) → WeaklyNormalizing M; then MLTT.mlttPTS_sn_of_annotationWN gives SystemStronglyNormalizing mlttPTS. The erasure route stops here because the erasure does not see domain annotations (obstacles of 2026-10-28 in docs/goal/evidence/M30-MLTT.md). Route found 2027-01-01 and machine-checked outside Lean, for this PTS with cumulativity added, in the pcc proof checker (pcc/proof/rules_normal.py, typed_halts, pcc commit 9ced9938d4; docs/goal/evidence/M34-PCC-ANCHOR.md): no erasure, a Tait predicate on the annotated terms. (a) Normal and Neutral PTS terms, Halts t := ∃ k, t ↠β k ∧ Normal k. (b) Means low a P (the members of type a are P), closed under conversion of a: a neutral type is read as the terms reducing to a neutral term; Sort i as low i; Π d b as {t | Halts t ∧ ∀ m ∈ D, B m (t m)} — the Halts conjunct is what the erasure route lacked. (c) Members halt; terms reducing to a neutral term are members; a readable type halts (b[x] is readable at a variable x, renaming reflects halting). (d) Fundamental lemma; in the λ case the annotation halts as a member of its universe, the body by instantiating with a variable. (e) The predicates are Prop-valued in Lean, so low is defined for all levels by recursion on the level and the result is SystemWeaklyNormalizing mlttPTS, which implies AnnotationWN. Not yet written in Lean."
     milestone: M30
     depends_on:
       - M30-MLTT-WN
@@ -9716,6 +9716,46 @@ tasks:
     rank: 3180
     exit_criteria:
       - "A word-RAM to multi-tape simulation is in the library, or the row is closed as out of scope with the reason."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M34-PCC-ANCHOR-CUMULATIVE
+    priority: P2
+    status: TODO_NEEDS_DESIGN
+    track: anchor/pcc-proof
+    title: "Lean anchor for the proved core of the pcc proof checker: the cumulative PTS (sorts ℕ, axioms l : l+1, rules max, universe inclusion and Π-codomain subtyping) is weakly normalizing, all universes at once"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Needs design: the library has no cumulative PTS (PureTypeSystem has a conversion rule only). Define the system of pcc/proof/rules_typing.py and rules_fits.py in Lean (Typed with a Convert rule through Fits: common reduct, Sort n ≤ Sort m for n ≤ m, Π with convertible domains and fitting codomains), prove that its non-cumulative fragment is mlttPTS, and carry the Tait predicate of M30-UNIFY-PTS-ANNOT over with closure under Fits (pcc: fits_into). pcc proves this per finite number of universes (rules_normal.py: ground, taller, halts_so_high); the Lean statement is for all universes at once and is the external check of that proof."
+    milestone: M34
+    depends_on:
+      - M30-UNIFY-PTS-ANNOT
+    rank: 3400
+    exit_criteria:
+      - "A Lean definition of the cumulative PTS with a theorem that every legal term and its type reduce to a β-normal term, and a theorem relating the system to mlttPTS."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "python3 scripts/check_closure.py"
+      - "python3 scripts/check_sorry.py"
+      - "python3 scripts/check_unification.py --strict"
+      - "lake build --wfail"
+
+  - id: M34-PCC-ANCHOR-DECIDE
+    priority: P2
+    status: TODO_NEEDS_DESIGN
+    track: anchor/pcc-proof
+    title: "Lean anchor for pcc's decision procedure: least types exist and type inference and checking are decidable for the cumulative PTS"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Needs design, after M34-PCC-ANCHOR-CUMULATIVE: state in Lean what pcc/proof/rules_decide.py proves under a normalization hypothesis (alike_decided, fits_decided, decide with least types, check; pcc commit a3b5c7cc9c) and discharge the hypothesis by the all-universes normalization theorem, which pcc cannot do in one proof. Related host results for other systems: Start/CoCInfer.lean (coc_decidableTyping), Start/MLTTCheckDecide.lean (typeCheck_decidable, Shape fragment), Start/MLTTDecide.lean (TyEq.decidable, DEq.decidable). Also open on the pcc side and named there: a bound on the universes a derivation needs in terms of the term alone."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ANCHOR-CUMULATIVE
+    rank: 3410
+    exit_criteria:
+      - "Decidable (∃ A, Typed Γ t A) and Decidable (Typed Γ t A) for the cumulative PTS in Lean, with the least-type theorem, unconditionally."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "python3 scripts/check_closure.py"

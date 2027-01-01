@@ -256,7 +256,8 @@ Why the erasure route stops there:
 3. The generic logical relation relates functions only through η, so it never inspects
    annotations.
 
-Candidate routes are listed in the task row.
+A route that does not erase was found on 2027-01-01 and machine-checked in another system; it is
+in the task row and in `docs/goal/evidence/M34-PCC-ANCHOR.md`. It is not yet written in Lean.
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`. The PTS modules were type-checked against
 the existing `.lake` oleans of the absorbed development, symlinked into the scratch olean

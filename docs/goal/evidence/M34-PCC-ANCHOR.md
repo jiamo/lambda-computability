@@ -1,0 +1,95 @@
+# M34: this library as the outside check of the pcc proof checker
+
+Written 2027-01-01. Nothing in this file is a Lean result of this repository. It records what
+was proved in another system on that day, how it corresponds to theorems here, and which Lean
+work it opens.
+
+## The two systems
+
+`pcc` (a separate repository) contains a proof checker, `pcc/proof`, whose definitions and
+proofs are Python source. Its kernel's core rules are stated as data of the checker itself in
+`pcc/proof/rules_*.py` and proved there. That core is a pure type system with
+
+- sorts `ℕ`, axioms `l : l + 1`, products at `max i j`,
+- λ-abstractions that carry their domain,
+- a conversion rule through cumulativity (`Fits`): common reduct, `Sort n ≤ Sort m` for
+  `n ≤ m`, and Π types with convertible domains and fitting codomains.
+
+Without cumulativity this is `MLTT.mlttPTS` of `Start/MLTTPTS.lean`.
+
+| pcc (`pcc/proof`) | here |
+| --- | --- |
+| `rules_reduction.confluence` | `Reduces.confluent` (absorbed PTS development) |
+| `rules_typing.typed_pars` (subject reduction) | PTS subject reduction |
+| `rules_consistent.nothing_proves_all`, per number of universes | `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT |
+| `rules_normal.typed_halts`, per number of universes | open: `MLTT.AnnotationWN` (`M30-UNIFY-PTS-ANNOT`) |
+| `rules_decide.decide`, `check` | `coc_decidableTyping` (`Start/CoCInfer.lean`), `typeCheck_decidable` (`Start/MLTTCheckDecide.lean`), for other systems |
+
+## What was proved in pcc on 2027-01-01
+
+Both results are checked by pcc's kernel and again by its second, independent checker
+(`python -m pcc.proof export`, then `python -m pcc.proof.recheck`).
+
+1. Commit `9ced9938d4`, `pcc/proof/rules_normal.py`: every typed term and its type reduce to a
+   β-normal term, in any valid context (`typed_halts`), for derivations that speak of at most
+   `n` universes, for each `n` (`ground`, `taller`, `halts_so_high`). It is weak normalization.
+   Strong normalization is not proved there.
+2. Commit `a3b5c7cc9c`, `pcc/proof/rules_decide.py`: for terms that halt, convertibility and
+   cumulativity are decidable (`alike_decided`, `fits_decided`). Given a proof that typed terms
+   halt, which may decline with a reason, `decide` returns the least type of a term or a proof
+   that it has none, and `check` decides a given type. With the proof of item 1 for `n`
+   universes the only reason to decline is a derivation that speaks of more than `n`.
+   Run as a program beside pcc's kernel on 12,006 small terms and 400 larger ones, with six
+   universes: same verdicts, same types, nothing declined (`tests/proof/test_decide.py`).
+
+Gates run in pcc: `python -m pcc.proof check pcc/proof/rules_normal.py pcc/proof/rules_decide.py`
+(701 declarations in 11 modules), the recheck of the exported certificate (870 declarations),
+`pytest tests/proof/test_normal.py` (8 passed) and `pytest tests/proof/test_decide.py`
+(11 passed). pcc's full test suite was not run.
+
+## How the annotation problem is solved
+
+`M30-UNIFY-PTS-ANNOT` was open because the erasure into MLTT does not see the domain written in
+a λ. The pcc proof does not erase. It reads a type `a` as a set of terms `P` by a relation
+`Means low a P`, closed under conversion of `a`:
+
+- a neutral type: the terms that reduce to a neutral term;
+- `Sort i`, for `i` below the current level: `low i`;
+- `Π d b`, where `d` is read as `D` and `b[m]` as `B m` for `m ∈ D`:
+  `{t | Halts t ∧ ∀ m ∈ D, B m (t m)}`.
+
+The conjunct `Halts t` is the point. It is provable for `λx:A. b` because
+
+- `A` is a type, so it is a member of a universe, and members of a universe halt;
+- `b` halts because `b[x]` is a member of `B x` at a variable `x`, a variable is a member of
+  every readable type, and renaming reflects halting (`halts_body`).
+
+Three facts are proved together with the reading: members halt (`member_halts`), terms that
+reduce to a neutral term are members (`neutral_in`), and a readable type halts (`means_halts`).
+The fundamental lemma is `belongs`. Contexts are handled by substituting each variable for
+itself, shifted (`filled_up`).
+
+## Why Lean can say more
+
+pcc has no impredicative universe. `low` for `n + 1` universes lives one universe above `low`
+for `n`, so pcc proves the theorem for each `n` separately, and no single pcc proof covers all
+`n`; for consistency this is Gödel's second theorem, and normalization implies consistency.
+
+In Lean the predicates are `Prop`-valued. `Means` is an inductive proposition and `low` is
+defined for all levels by recursion on the level. The same argument then gives
+`SystemWeaklyNormalizing mlttPTS` in one theorem, hence `AnnotationWN`, and with
+`PureTypeSystem.weak_implies_strong` strong normalization.
+
+This is also why a Lean proof is worth having even though pcc checks its own: a checker that
+proves itself correct gives no assurance if the checker is wrong, and a statement for all
+universes is out of its reach. Lean is a different kernel and a stronger logic.
+
+## Open, as board rows
+
+- `M30-UNIFY-PTS-ANNOT` (now `TODO_READY`): write the argument above in Lean for `mlttPTS`.
+- `M34-PCC-ANCHOR-CUMULATIVE`: define the cumulative system in Lean and prove the same for it.
+- `M34-PCC-ANCHOR-DECIDE`: decidability of inference and checking for it, unconditionally.
+
+Open in pcc, not tracked here: strong normalization; a bound on the universes a derivation
+needs in terms of the term alone; the rules the proved core leaves out (η, inductive families,
+case trees, level parameters, numerals); a proof that `kernel.py` implements the proved rules.
