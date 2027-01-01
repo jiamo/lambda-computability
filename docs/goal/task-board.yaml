@@ -10484,11 +10484,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-INDEX-GAP
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: isolate missing result indices and applied family references"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Contrast a positive recursive application at an index with a constructor mentioning a sibling in its result index on the original kernel."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-CONSTRUCTORS
@@ -10501,11 +10501,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-SPINE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: certify normal heads, ordered spines and parameter comparisons"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Recover the normalized head and arguments, prove reconstruction and relate comparison and occurrence tests to core conversion and independence."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-INDEX-GAP
@@ -10518,11 +10518,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-SIGNATURE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: type indexed mutual headers, fields and explicit results"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Construct a scope for all declared names and common parameters, check index and field universes and type every explicit result. Derive owner and arity from the header."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-SPINE

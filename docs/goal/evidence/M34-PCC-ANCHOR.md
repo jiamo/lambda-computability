@@ -1118,3 +1118,36 @@ instance. Semantic interpretation remains a separate row.
 
 Only repository inspection and board checks have run for this entry.
 No full suite, runtime, native, GC or lake build ran.
+
+## 2027-01-01 — Indexed witnesses, applications and scopes
+
+On pcc `fe59060442` the old direct criterion rejected the field
+`D zero` of `roll : D zero → D zero`. The original live kernel
+accepted this declaration. Conversely a field-only check has an empty
+input for `bad : B A`, where `A` and `B : Type → Type 1` belong to
+the same group and `A : Type`. Both kernels reject the occurrence in
+the index. Only the first example is an admissible declaration. These
+are limitations of the earlier representation.
+
+* `INDUCTIVE-INDEX-GAP`, pcc `0dab706ab3`. Two original contrasts
+  passed. The old exclusions and the result occurrence are checked
+  in `rules_index_gap` (1350 checked, 1578 independently rechecked).
+* `INDUCTIVE-SPINE`, pcc `0dfcd6d2e3`. `rules_spine.run` supplies
+  reduction and normality evidence. `split` recovers a bare head and
+  normal arguments with an exact reconstruction equation. `reference`
+  and `allowed` relate the member test to conversion with the original
+  parameters and independence of each index. Three tests passed,
+  1319 declarations checked and 1553 rechecked.
+* `INDUCTIVE-SIGNATURE`, pcc `6e88c83d7c`. `rules_mutual.prepare`
+  checks a nonempty group, shifted family kinds, dependent indices,
+  common parameters and every field and result at its owner's universe.
+  A successful result exposes a reduction to the owner's application
+  with the exact arity and uniform parameters. Positivity is tested
+  afterwards. Sixteen tests passed, 1354 declarations checked and
+  1618 rechecked.
+
+Each module passed check, export and independent certificate replay on
+macOS arm64, host CPython 3.15.3. Tests used fail-fast with both native
+provisioning guards. The board was validated and rendered. No full suite,
+GC, native code, runtime, CI or lake build ran. Nested observations and
+the checked history of older permissions are the next two rows.
