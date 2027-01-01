@@ -1235,3 +1235,24 @@ path are separately tracked as `EXTRACTION-TOTAL` and `MACHINE`.
 The unmodified live kernel still uses the structural decisions with
 its own evaluator. `INTERPRETATION` remains open for the semantic
 construction of positive descriptions and induction.
+
+## 2027-01-01 — Plan for interpretation, bounds and simulation
+
+Use a term model. In a valid extension of a checked signature, index
+construction evidence by the actual type and value. An introduction
+selects a constructor of the right member, supplies its parameters and
+fields, and returns its specialized result. Across the whole signature
+an earlier application is a recursive obligation at its own specialized
+type. Function arguments are opened at typed terms. This keeps
+dependencies on earlier values expressible without putting recursive
+evidence to the left of an arrow. Reuse the checked positive family for
+construction, matching and induction.
+
+For search, distinguish a proof of termination of an individual reading
+from bounds for the entire raw input. For simulation distinguish local
+primitive contracts from equality of decisions. Include negative tests
+for the proposed bridges. The three existing rows retain their original
+exit criteria. This entry records design and board validation only.
+No runtime, GC, CI or lake build ran.
+
+The three parent rows are in progress.

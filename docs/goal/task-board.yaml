@@ -10467,7 +10467,7 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-INTERPRETATION
     priority: P1
-    status: TODO_NEEDS_DESIGN
+    status: IN_PROGRESS
     track: support/pcc-proof
     title: "pcc proof: interpret accepted inductive declarations as positive fields"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
@@ -10569,7 +10569,7 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-EXTRACTION-TOTAL
     priority: P2
-    status: TODO_NEEDS_DESIGN
+    status: IN_PROGRESS
     track: support/pcc-proof
     title: "pcc proof: establish sufficient search bounds for inductive extraction"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
@@ -10586,7 +10586,7 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-MACHINE
     priority: P2
-    status: TODO_NEEDS_DESIGN
+    status: IN_PROGRESS
     track: support/pcc-proof
     title: "pcc proof: relate live machine observations to the checked core readings"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
@@ -10597,6 +10597,74 @@ tasks:
     rank: 3487
     exit_criteria:
       - "Prove that corresponding machine and core groups yield the same acceptance and permission decisions, with explicit assumptions about any external primitives."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-INSTANCE
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: realize a constructor in an accepted signature"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Select a real constructor from the checked history and prove the typing of parameters, dependent fields and the instantiated indexed result."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-EXTRACTION
+    rank: 3488
+    exit_criteria:
+      - "Carry substitutions through all binders and prove the resulting type is well formed and converts to the requested target."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-FIELD-MODEL
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: compile the term model to positive fields"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Use one family of construction trees over the history. Follow functions at typed arguments and nested applications at their specialized type, retaining term and result indices."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-INSTANCE
+    rank: 3489
+    exit_criteria:
+      - "Form the positive description, construct and deconstruct members and derive dependent induction including the constructor computation law."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-LIMITS
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: calculate bounds for normal readings and fresh applications"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Connect the reduction search to a bound obtained from normality evidence. Include application to arbitrarily many fresh binders."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-EXTRACTION
+    rank: 3491
+    exit_criteria:
+      - "Prove stabilization at all sufficient limits, with no guessed cutoff."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-SIMULATION
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: preserve decisions across machine and core field observations"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Relate telescope flattening, normalized occurrence, level conversion and application to fresh neutrals, including higher-order slots."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-EXTRACTION
+    rank: 3492
+    exit_criteria:
+      - "Derive field and group verdict equality for related observations, explicitly identifying the primitive contracts."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
