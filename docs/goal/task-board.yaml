@@ -10194,11 +10194,11 @@ tasks:
 
   - id: M34-PCC-RECORD-DECL-GAP
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: exhibit the missing signature condition for a record instance"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Contrast a one-field recursive declaration with the old view and test the first projection that depends on a prior field."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-ETA
@@ -10211,11 +10211,11 @@ tasks:
 
   - id: M34-PCC-RECORD-ELIGIBLE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: prove the running record qualification decision"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Use the complete group shape and the occurrence checks on normalized constructor domains. Reject a recursive field even under another type."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-DECL-GAP
@@ -10228,11 +10228,11 @@ tasks:
 
   - id: M34-PCC-RECORD-PREFIX
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: prove parameter and projection order in the live kernel"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Select the requested field by opening the level-specialized constructor with the parameters followed by exactly the earlier projections."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-ELIGIBLE

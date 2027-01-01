@@ -783,3 +783,40 @@ binders for the declaration. These gates are tracked by
 `M34-PCC-RECORD-DECL-GAP`, `-ELIGIBLE`, `-PREFIX`, `-PROJECTION`
 and `-DECLARATION`. Only source inspection and board validation have
 been performed for this design. No proof, runtime, GC or lake build ran.
+
+## 2027-01-01 — qualification and dependent projection in the kernel
+
+pcc `2838e667cc` isolates a one-field recursive constructor
+`roll : R -> R`. An identity reader on R passes the previous view
+checker. The new witness proves that result and that an empty view
+never passes. Both the kernel and the independent reader withhold
+record status from the recursive declaration. A projection is rejected.
+For a genuine record with fields A and x of type A, the kernel and
+reader accept x at the type obtained by projecting A. The two tests in
+`test_rules_record_decl_gap.py` passed. Check and export accepted 893
+declarations in 18 modules and recheck accepted 1,050.
+
+In pcc `554b9f1285`, the running kernel calls `rules_record_eligible.py`.
+The proof establishes the equivalence between the decision and one family,
+zero indices, one constructor, at least one field and no occurrence of
+the family among the normalized binder domains. The constructor result is
+excluded. The kernel supplies the checked counts and occurrence information
+from its existing quotation and name traversal. Nine tests passed including
+a nested occurrence, an occurrence under Pi, one removed by beta, and
+rejected changes to the eligibility test. Check and export covered 167
+declarations in six modules and recheck 171.
+
+In pcc `c69d5f4254`, `Kernel._field_type` calls the generic traversal
+from `rules_record_prefix.py` on the constructor at the subject's levels.
+The proof gives an ordered trace, uniqueness and independence from the
+current and later projections. The previous kernel evaluated all fields
+before slicing. The new implementation requests only the earlier ones.
+The test records the actual field accesses at each of four positions in
+a family with two parameters and an explicit universe level. The exported
+projection functions passed independent checking. All five tests passed.
+Check and export accepted 153 declarations in five modules, recheck 155.
+
+These runs used host CPython 3.15.3 on macOS arm64 and guarded pytest.
+The syntactic typing theorem for the traversal and general declaration
+instantiation remain separate. No native tests, runtime build, full suite,
+GC work, CI or lake build ran.

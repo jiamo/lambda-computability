@@ -496,9 +496,9 @@
 | 3457 | `M34-PCC-RECORD-FIELDS` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-SCAN | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3458 | `M34-PCC-RECORD-DECIDE` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-FIELDS | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3459 | `M34-PCC-RECORD-ETA` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-DECIDE | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
-| 3461 | `M34-PCC-RECORD-DECL-GAP` | `P1` | `TODO_READY` | M34-PCC-RECORD-ETA | docs/goal/evidence/M34-PCC-ANCHOR.md | Contrast a one-field recursive declaration with the old view and test the first projection that depends on a prior field. |
-| 3462 | `M34-PCC-RECORD-ELIGIBLE` | `P1` | `TODO_READY` | M34-PCC-RECORD-DECL-GAP | docs/goal/evidence/M34-PCC-ANCHOR.md | Use the complete group shape and the occurrence checks on normalized constructor domains. Reject a recursive field even under another type. |
-| 3463 | `M34-PCC-RECORD-PREFIX` | `P1` | `TODO_READY` | M34-PCC-RECORD-ELIGIBLE | docs/goal/evidence/M34-PCC-ANCHOR.md | Select the requested field by opening the level-specialized constructor with the parameters followed by exactly the earlier projections. |
+| 3461 | `M34-PCC-RECORD-DECL-GAP` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-ETA | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3462 | `M34-PCC-RECORD-ELIGIBLE` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-DECL-GAP | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3463 | `M34-PCC-RECORD-PREFIX` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-ELIGIBLE | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3464 | `M34-PCC-RECORD-PROJECTION` | `P1` | `TODO_READY` | M34-PCC-RECORD-PREFIX | docs/goal/evidence/M34-PCC-ANCHOR.md | Connect the runtime traversal to substitution in pcc and derive typed projections for an open record from its declaration without assuming typed readers. |
 | 3465 | `M34-PCC-RECORD-DECLARATION` | `P1` | `TODO_READY` | M34-PCC-RECORD-PROJECTION | docs/goal/evidence/M34-PCC-ANCHOR.md | Instantiate a checked declaration and derive reconstruction and dependent use for arbitrary legal parameters. Compare with the actual kernel on dependent fields and invalid declarations. |
 | 3460 | `M34-PCC-GC-PACING` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
