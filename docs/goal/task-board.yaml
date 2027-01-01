@@ -9858,16 +9858,34 @@ tasks:
 
   - id: M34-PCC-CORPUS
     priority: P2
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
-    title: "pcc proof: more of this library in the Python edition"
+    title: "pcc proof: three more modules of this library in the Python edition, and what they showed the checker to lack"
+    terminal_statement: "~/my/pcc at 3898227266, tests/proof/editions/church_turing, from the Agda edition at revision 7aaed61: lambda_normalization (LambdaNormalization, 27 declarations: a normal term does not move, a term with a normal form reaches it by developing often enough, is_normal decides normality, normal_form_at is sound and complete), weak_head_examples (WeakHeadExamples, 12: Omega has no normal form, is a weak head normal form under a lambda, and may be thrown away) and abstract_lob (AbstractLob, 19: Loeb's theorem and its internal form for any system with the derivability conditions and diagonal sentences, and that a consistent one does not prove its consistency).  Each has its section in PROOF_MAP.md, and the test requires the sections to list exactly the checked declarations.  Listed in docs/research/proof-capability-study.md, section 'What three more modules of the edition showed': a universe level that no argument fixes becomes zero without a report, so the record with its sentences as a field was accepted for the lowest universe only (seen again on a record of two fields before it was written down); a family has no place for its levels; a module with a parameter is written out.  Run: check of the edition (453 declarations in 18 modules), tests/proof/test_church_turing.py (30 passed: the programs run, five changed statements refused, the map complete), the recheck of the certificates of the new modules (4 passed).  The first gap is the next row."
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "~/my/pcc/tests/proof/editions/church_turing has seven modules of the lambda calculus (2,191 lines; de Bruijn terms, substitution, parallel reduction, size, standardization, untyped terms, weak head reduction).  Port further developments, each as a module with its entry in PROOF_MAP.md, and record for each what the checker lacked.  Order to be fixed when the row starts; candidates with no classical axiom: the confluence and standardization consequences, combinatory logic, simply typed normalization (Start/BridgeStlc.lean and its sources)."
+    open_boundary: ""
     milestone: M34
     depends_on: []
     rank: 3450
     exit_criteria:
       - "At least three further modules are checked in the Python edition with their map entries, and the capability gaps they showed are listed in pcc's capability study."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-LEVEL-UNUSED
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: a declared universe level that the statement does not fix is refused"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "pcc/proof/elaborate.py sets every universe level that unification leaves open to zero.  A function that declares levels s and t and takes a record whose carrier is a field (so that no argument mentions s) is accepted, and its checked statement is about the lowest universe only, although it reads as one about every universe; found with abstract_lob of the Python edition and reproduced on a record of two fields.  Missing: the elaborator refuses a function or alias whose declared level parameter does not occur in its elaborated statement, with a message that says the level would be zero; the library and the editions still check; a test with the record of two fields.  Separate and not part of this row: a way to write the levels of a family (ProvabilitySystem[s, t] is refused today), which would let the record keep its carrier as a field."
+    milestone: M34
+    depends_on: []
+    rank: 3452
+    exit_criteria:
+      - "A declaration whose level parameter is not fixed by its statement is refused with a message naming the level, in a test of pcc; pcc's proof library and the Python edition are still accepted."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"

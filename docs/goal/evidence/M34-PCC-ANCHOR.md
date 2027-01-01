@@ -245,3 +245,16 @@ unary comparisons of heights and levels inside it (`same_number`, `larger`, `sma
 largest single items.  The quick checker is the program to run; `infer` and `decide` stay as the
 statements.  Open, as row `M34-PCC-QUICK-COMPLETE`: that enough rounds exist whenever `decide`
 answers with a type.
+
+2027-01-01, `M34-PCC-CORPUS`: pcc `3898227266` adds `lambda_normalization`,
+`weak_head_examples` and `abstract_lob` to the Python edition (58 declarations, with their map
+entries).  The first two went through as they stand in Agda apart from the idioms already known
+(a derivation does not store its terms; a refutation that needs a `match` is a named function).
+`abstract_lob` did not: with the sentences as a field of the record, as in Agda, every theorem
+was accepted, and the example whose sentences are the types was then refused with `Type1` where
+`Type` is required.  The levels `s` and `t` that each theorem declared had not been fixed by any
+argument and had been set to zero without a report, so what was checked was Loeb's theorem for
+systems in the lowest universe.  The port has the sentences and the theorems as parameters of the
+record.  This is a finding about what a checked statement means, not about the logic; it is row
+`M34-PCC-LEVEL-UNUSED`.  `parallel_normalization` of the first module is the shape of lemma (1)
+of `M34-PCC-QUICK-COMPLETE`, one level down (untyped terms, `develop_iter` for `settle`).
