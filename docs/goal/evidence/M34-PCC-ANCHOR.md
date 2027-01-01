@@ -277,5 +277,7 @@ product or the type of numbers only for its own answers, never for an output of 
 the invariant "the answer and the type of its type are within `n`" is kept, and the input needs
 three universes above each `Sort(k)` it mentions.  The lemmas for renaming and substitution went
 through at the first check; the three that bind a hypothesis and then match on a stuck call were
-refused, because the checker generalizes such a name with the goal only when its type is an
-equation.  `M34-PCC-ETA` was not started in this round.
+refused: the name was not generalized with the goal.  Why is not established.  In
+`rules_quick.py` the same way of writing was accepted, and there every such lemma returns an
+equation; `elaborate.py` chooses how case distinctions are elaborated by whether the result is an
+equation or `Empty` (`_proves`, `self.lifting`), which is the first thing to read.  `M34-PCC-ETA` was not started in this round.
