@@ -1441,3 +1441,33 @@ observations separately. The scope is the shared de Bruijn language
 and its named signature embedding. CPython, general case trees and
 foreign extensions are outside this claim. This entry records the
 design and direct host probes only. No new certificate yet.
+
+## 2027-01-02 — Raw formation reaches a decision
+
+* pcc `710bcec7bf`, `rules_raw_query`. At the calculated tower
+  height, a reply either rules out every typing or retains the least
+  type, its derivation and both normal forms. Each of the two universe
+  questions returns Dec. Three tests passed. Check and export covered
+  1161 declarations in 21 modules and independent replay 1410.
+* pcc `cc4c12e194`, `rules_raw_result`. Inversion of a bare head
+  under application and uniqueness of normal forms make a wrong
+  owner, arity or parameter a refutation of *every* result witness.
+  Two tests passed. Check and export covered 1371 declarations in 35
+  modules and independent replay 1634.
+* pcc `5dc2bceaf9`, `rules_raw_formation` and `inspection`.
+  Accessibility and progress at the requested finite tower heights
+  lead to leaves of type Dec[Typed[ctx, g]]. Each negative premise
+  carries its projection out of the full goal. Parameters, indices,
+  lifted signatures, fields, and the result in its final scope are
+  addressed. The driver replays the prefix in dependency order via
+  register and uses the earlier proved bounds only *after* formation.
+  The live beta and two-successor examples now succeed through
+  inspect_auto, including as previous declarations. Negative structural
+  decisions remain visible. Eighteen tests passed. Check and export
+  covered 1571 declarations in 40 modules and independent replay 1879.
+
+These gates ran locally on macOS arm64 with CPython 3.15.3 using the
+pcc proof checker. The previous numeric API remains available as a
+bounded experiment. The new route requires no supplied search limits.
+No bound on host resources, full suite, CI, runtime build, full lake
+build, GC checks or release packaging is claimed.

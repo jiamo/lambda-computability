@@ -527,8 +527,8 @@
 | 3493 | `M34-PCC-INDUCTIVE-REQUESTS` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-LIMITS | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3494 | `M34-PCC-INDUCTIVE-SPINE-TYPING` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-REQUESTS | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3495 | `M34-PCC-INDUCTIVE-TYPED-GROUP` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-SPINE-TYPING | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
-| 3496 | `M34-PCC-INDUCTIVE-RAW-QUERY` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-TYPED-GROUP | docs/goal/evidence/M34-PCC-ANCHOR.md | Supply the finite height and exclude declined inference and normalization. Derive both the positive and negative universe checks. |
-| 3497 | `M34-PCC-INDUCTIVE-RAW-FORMATION` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-RAW-QUERY | docs/goal/evidence/M34-PCC-ANCHOR.md | Remove the guessed formation budget before typed inspection. Track ill-formed prefixes separately from a negative positivity verdict. |
+| 3496 | `M34-PCC-INDUCTIVE-RAW-QUERY` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-TYPED-GROUP | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3497 | `M34-PCC-INDUCTIVE-RAW-FORMATION` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-RAW-QUERY | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3498 | `M34-PCC-INDUCTIVE-PRIMITIVES` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-RAW-QUERY | docs/goal/evidence/M34-PCC-ANCHOR.md | Derive reduction and normality, fresh opening, occurrence and conversion without assuming the quoted path or a conversion oracle. Account for compact numerals. |
 | 3499 | `M34-PCC-INDUCTIVE-LIVE-PRIMITIVES` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-PRIMITIVES | docs/goal/evidence/M34-PCC-ANCHOR.md | Bridge live named constants, levels, compressed naturals, forced values, closures and conversion on the common language. Reject incorrect reported outputs. |
 | 3460 | `M34-PCC-GC-PACING` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |

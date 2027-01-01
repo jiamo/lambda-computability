@@ -10722,11 +10722,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-RAW-QUERY
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: decide raw typing and normalize from syntax and a valid context"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Supply the finite height and exclude declined inference and normalization. Derive both the positive and negative universe checks."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-TYPED-GROUP
@@ -10739,11 +10739,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-RAW-FORMATION
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: construct a finite program for raw mutual formation and history"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Remove the guessed formation budget before typed inspection. Track ill-formed prefixes separately from a negative positivity verdict."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-RAW-QUERY
