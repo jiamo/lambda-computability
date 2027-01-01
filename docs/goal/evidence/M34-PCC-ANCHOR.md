@@ -233,3 +233,15 @@ collection becomes due; the module and the row say so now (pcc `5ec29c3c6b`).  W
 user on 2027-01-01, that the full collections meet at most `5 T + 3 C` objects, was therefore
 too strong for pcc's own collector; for CPython's, which the measurement was of, it is what
 was counted.
+
+2027-01-01, `M34-PCC-CHECKER-COST`: pcc `675a580a29` adds `pcc/proof/rules_quick.py`.  The design
+taken is the third of the row's candidates: an inference that answers with the type and a proof
+that the derivation exists, without building it.  `type_of` mirrors `infer` step by step on types
+alone; `erased` is proved by induction on the term, one lemma for each step of `infer`, each by
+cases on the stuck call with the induction hypothesis bound before the `match` so that the
+checker generalizes it with the goal.  The profile that led there: at two levels `decide` spends
+5.4 of 6.3 seconds in `typed_halts`, called 22 times, once for each type it meets, and the
+unary comparisons of heights and levels inside it (`same_number`, `larger`, `small_then`) are the
+largest single items.  The quick checker is the program to run; `infer` and `decide` stay as the
+statements.  Open, as row `M34-PCC-QUICK-COMPLETE`: that enough rounds exist whenever `decide`
+answers with a type.

@@ -9786,16 +9786,35 @@ tasks:
 
   - id: M34-PCC-CHECKER-COST
     priority: P1
-    status: TODO_NEEDS_DESIGN
+    status: DONE_STRONG
     track: support/pcc-proof
-    title: "pcc proof: the proved checker, run as a program, is exponential where types compute"
+    title: "pcc proof: a proved checker that runs without building derivations"
+    terminal_statement: "~/my/pcc at 675a580a29, pcc/proof/rules_quick.py.  type_of(fuel, ctx, t) is the search of infer on types alone, and erased proves kind(infer(fuel, ctx, t, valid)) = type_of(fuel, ctx, t) for every bound, context and term; hence sound (a type it answers is a type of the term), in_a_universe and checked (what it accepts as a member of a type is a member), with no derivation built.  Measured on one machine, 2027-01-01: the five lemmas cong_suc, zero_add, suc_add, add_comm, add_assoc (proofs by induction in the core, 35 to 651 symbols) are accepted in 0.03 s together with eight rounds of reduction, each proof only for its own statement; the member of the type of functions of k numbers applied k times takes 0.004, 0.02 and 0.12 s for k = 16, 32, 64 (a factor of 1.06 a level).  Through the derivations infer took 0.02 to 1.55 s for k = 1..7 and decide 0.4, 2.4, 9.8, 27 s for k = 1..4, most of it the proof that typed terms halt run as a program for each type; the earlier word exponential for that growth was not established by these points.  Run: check (381 declarations in 7 modules), export and recheck (437), tests/proof/test_rules_quick.py (21 passed: the claims restated, eight quick checkers that answer otherwise refused, both checkers run on small terms, numbers and recursions with the same answers).  What it does not say is the next row."
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Found while testing M34-PCC-DATA.  infer and decide of pcc/proof/rules_check.py and rules_decide.py return derivations, and every Convert in one carries the evidence that its type is a type, built from the derivation of the function it converts for; the proofs (typed_par, typed_rename, closed_number) walk that evidence as a tree.  Measured on one machine: a member of the type of functions of k numbers (a type computed by Rec over k) applied k times is decided in 0.9, 4.3, 14 and 50 seconds for k = 1..4; add_comm as a core term (size 651) is not inferred in 60 seconds, add_assoc (332) takes 12 seconds; doubling by add h h overflows Python's stack.  Needs design: which of (a) no Convert where the two types are the same term (same_term), (b) a derivation that shares the evidence for a type instead of repeating it, (c) an inference that returns the type and a proof that a derivation exists, without building it, removes the growth and keeps every theorem.  Until then the proved checker cannot check pcc's own libraries (arithmetic.py has 57 declarations), which the self-proof programme needs."
+    open_boundary: ""
     milestone: M34
     depends_on: []
     rank: 3425
     exit_criteria:
       - "The five lemmas cong_suc, zero_add, suc_add, add_comm and add_assoc, as terms of the proved core, are accepted by the proved checker in a test of pcc in under ten seconds together, and the nested application above grows by a constant factor below 1.5 per level."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-QUICK-COMPLETE
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: with enough rounds of reduction the quick checker answers whenever the decision does"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "pcc/proof/rules_quick.py: type_of is bounded by its rounds of reduction as infer is, and where it declines nothing is known.  Missing theorem: for a valid context and a term to which decide (rules_decide.py, with a proof that typed terms halt that does not decline) answers Has with least type p, there is a number of rounds from which on type_of answers a type that is alike p; and where decide answers HasNone, type_of declines for every number of rounds (this half follows from sound).  Lemmas it needs, none of them there yet: (1) settle(fuel, t) is the normal form k once fuel is at least the length of a run Pars[t, k] to a normal k (from triangle: a parallel step from t is followed by a step to develop(t)), and stays k for more fuel; (2) does_fit decides Fits on normal forms (normal_fits of rules_decide.py has the decision with proofs; its yes-or-no reading is does_fit); (3) the induction over the term along decide, with the largest of the bounds of the parts.  With it type_of, run with rounds found by doubling, is the decision procedure as a program."
+    milestone: M34
+    depends_on:
+      - M34-PCC-CHECKER-COST
+    rank: 3427
+    exit_criteria:
+      - "A checked theorem in pcc: decide answering Has gives a number of rounds from which type_of answers a type alike the least one; a test runs type_of with doubled rounds beside decide."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
