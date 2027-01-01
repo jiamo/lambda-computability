@@ -1418,3 +1418,26 @@ their supporting claims now have empty boundaries. The existing live
 evaluator and the untyped host driver remain outside the proof language.
 No full suite, native run, runtime build, bootstrap, GC action, CI or
 lake build was performed for this work.
+
+## 2027-01-01 — Design and reproductions for raw input and primitive results
+
+At pcc `4da8d23da8` a nullary constructor returning its family D
+succeeds at zero fuel. Replacing its result with (λX : Sort 0. X) D
+makes `inspect_raw(0, Nil(), g)` return Nothing although
+`Kernel.add_families` accepts. Recursion on two successors with
+constant motive Sort 0 and an identity step still fails at three
+developments and succeeds at four. These are search misses.
+The machine quotes zero as NatLit(0). A literal syntactic comparison
+against Const("zero") fails even on this closed term. Decoding the
+numeral restores agreement. No semantic discrepancy was observed here.
+
+Use one syntax-derived tower request per term. Recover both normal
+forms and least typing from the decision proof. Compose these requests
+as a finite tree through changing dependent contexts and retain typed
+inspection after formation. For primitive evaluation, use the same
+proof to produce normal forms, validate independent quotations and
+decide conversion. Keep live output untrusted and test incorrect
+observations separately. The scope is the shared de Bruijn language
+and its named signature embedding. CPython, general case trees and
+foreign extensions are outside this claim. This entry records the
+design and direct host probes only. No new certificate yet.

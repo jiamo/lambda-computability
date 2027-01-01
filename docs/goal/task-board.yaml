@@ -10720,6 +10720,74 @@ tasks:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
 
+  - id: M34-PCC-INDUCTIVE-RAW-QUERY
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: decide raw typing and normalize from syntax and a valid context"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Supply the finite height and exclude declined inference and normalization. Derive both the positive and negative universe checks."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-TYPED-GROUP
+    rank: 3496
+    exit_criteria:
+      - "Obtain a least typing with both normal forms or refute every typing. Decide whether the term forms a type and whether it fits a specified universe, without search fuel."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-RAW-FORMATION
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: construct a finite program for raw mutual formation and history"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Remove the guessed formation budget before typed inspection. Track ill-formed prefixes separately from a negative positivity verdict."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-RAW-QUERY
+    rank: 3497
+    exit_criteria:
+      - "Prove progress and accessibility for raw queries. Build the existing Typed evidence through dependent scopes and the exact normalized result check. Run a no-fuel entry on histories and the original divergent declarations."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-PRIMITIVES
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: derive checked evaluator primitives on the shared core"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Derive reduction and normality, fresh opening, occurrence and conversion without assuming the quoted path or a conversion oracle. Account for compact numerals."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-RAW-QUERY
+    rank: 3498
+    exit_criteria:
+      - "Compute and prove the primitive results from raw syntax, context validity and finite towers. Connect independent observations to the same results and refute contrary reports."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-LIVE-PRIMITIVES
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: check actual machine observations against the proved operations"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Bridge live named constants, levels, compressed naturals, forced values, closures and conversion on the common language. Reject incorrect reported outputs."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-PRIMITIVES
+    rank: 3499
+    exit_criteria:
+      - "Replay actual live primitive calls and check the results through the proved interface on the original cases. Demonstrate refusal of changed quotes and conversion bits."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
   - id: M34-PCC-GC-PACING
     priority: P1
     status: DONE_STRONG
