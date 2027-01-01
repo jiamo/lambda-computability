@@ -10474,7 +10474,7 @@ tasks:
     open_boundary: ""
     milestone: M34
     depends_on:
-      - M34-PCC-INDUCTIVE-EXTRACTION
+      - M34-PCC-INDUCTIVE-FIELD-MODEL
     rank: 3479
     exit_criteria:
       - "Prove that an accepted declaration yields a semantic field description with its constructor and induction behavior at each legal instance."
@@ -10569,14 +10569,14 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-EXTRACTION-TOTAL
     priority: P2
-    status: IN_PROGRESS
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: establish sufficient search bounds for inductive extraction"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Successful core readings carry evidence. A search can also give no answer. Derive a sufficient depth and reduction bound for well-formed groups, including application of an earlier higher-order parameter under new binders."
+    open_boundary: ""
     milestone: M34
     depends_on:
-      - M34-PCC-INDUCTIVE-EXTRACTION
+      - M34-PCC-INDUCTIVE-TYPED-GROUP
     rank: 3486
     exit_criteria:
       - "Given well-formed raw declarations and an approved history, prove that adequate limits produce a judgment and preserve the verdict as limits grow."
@@ -10593,7 +10593,7 @@ tasks:
     open_boundary: ""
     milestone: M34
     depends_on:
-      - M34-PCC-INDUCTIVE-EXTRACTION
+      - M34-PCC-INDUCTIVE-SIMULATION
     rank: 3487
     exit_criteria:
       - "Prove that corresponding machine and core groups yield the same acceptance and permission decisions, with explicit assumptions about any external primitives."
@@ -10637,11 +10637,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-LIMITS
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: calculate bounds for normal readings and fresh applications"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Connect the reduction search to a bound obtained from normality evidence. Include application to arbitrarily many fresh binders."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-EXTRACTION
@@ -10665,6 +10665,57 @@ tasks:
     rank: 3492
     exit_criteria:
       - "Derive field and group verdict equality for related observations, explicitly identifying the primitive contracts."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-REQUESTS
+    priority: P1
+    status: DONE_STRONG
+    track: support/pcc-proof
+    title: "pcc proof: combine finite typed normalization requests without a global oracle"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: ""
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-LIMITS
+    rank: 3493
+    exit_criteria:
+      - "A checked construction of adequate limits from a finite dependent program, including the result equality at larger budgets."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-SPINE-TYPING
+    priority: P1
+    status: DONE_STRONG
+    track: support/pcc-proof
+    title: "pcc proof: preserve typing down an older family application"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: ""
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-REQUESTS
+    rank: 3494
+    exit_criteria:
+      - "Build a checked field reading for arbitrary typed domains, including older families, without a supplied observation or positive bit."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-TYPED-GROUP
+    priority: P1
+    status: DONE_STRONG
+    track: support/pcc-proof
+    title: "pcc proof: schedule every typed constructor and header query"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: ""
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-SPINE-TYPING
+    rank: 3495
+    exit_criteria:
+      - "At a formed group and an approved history compute a judgment and a sufficient bound, with identical decisions at all larger limits."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"

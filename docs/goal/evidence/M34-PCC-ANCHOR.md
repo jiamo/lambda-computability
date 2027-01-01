@@ -1325,8 +1325,96 @@ evaluation/quotation respecting reduction and binder opening, and
 primitive conversion respecting core conversion, including earlier
 permissions when entering a nested application. The relation on tables
 requires both directions of coverage and corresponding head and slot
-observations. It assumes no field or group outcome. This is a conditional
-simulation, not a verification of CPython or of the implementation of all
-external primitives. Native and runtime builds, full suite, GC, CI and
+observations. It assumes no field or group outcome. This conditional simulation
+leaves CPython and the implementation of the external primitives outside
+the proof. Native and runtime builds, full suite, GC, CI and
 lake build were not run. Focused tests used guarded CPython 3.15.3 on
 macOS arm64. Board validation and rendering ran.
+
+## 2027-01-01 — Typed search plan
+
+Keep raw formation separate. The quantified input to the bounds row
+is an already formed declaration and its approved history. Reuse them
+directly so a later search cannot fail by attempting formation again.
+As in the core type checker, a tower is needed at a finite calculated
+height. A dependent sequence can ask for different heights at different
+nodes. Build the sequence by well-founded recursion, then bound its
+two resources and prove stability of its actual executable evaluator.
+The existing raw convenience function still has its separate formation
+limit. The targets are a typed normalization schedule, typed spine
+descent and whole-group composition. Board checks ran for this entry.
+
+## 2027-01-01 — Adequate budgets for well-formed groups
+
+`M34-PCC-INDUCTIVE-EXTRACTION-TOTAL` is discharged by the typed route
+on an approved history and a formed raw group. Inputs are the existing
+`State[gs]` and `Typed[state.ctx, group]`. No input reading, arity
+oracle, permissiveness bit or predeclared termination bound is needed.
+
+| Supporting row | pcc | Claims checked in pcc | Check / replay |
+| --- | --- | --- | --- |
+| LIMITS | `141000776e` | The actual reduction search returns the same path and normality certificate at all sufficient limits. Applications to fresh variables remain typed. | 1827 / 2186 |
+| LIMITS | `3eba151bd4` | Entering an occupied slot decreases cost strictly. Opening its argument under any number of fresh binders preserves the cost of its normal form. | 1712 / 2034 |
+| REQUESTS | `36695af9f2` | `bounds` computes sufficient limits for a dependent request tree, with an equation for all larger budgets. Any two sufficient certificates give equal results. | 1708 / 2029 |
+| SPINE-TYPING | `63a2f51630` | Replay preserves all older parameter binders through signature extensions, weakening and specialization. | 1581 / 1894 |
+| SPINE-TYPING | `a5cb94d7b4` | The least type of each application prefix gives the actual argument type and prevents undersupply at a sort. Construct a finite plan for every typed domain. | 1923 / 2299 |
+| TYPED-GROUP | `5dbb67bd75` | Schedule all fields and later header domains for every name and parameter. The computed limits stabilize the whole judgment and therefore its verdict. Closed indexed computation and correspondence checked jointly. | 2041 / 2412 |
+| REQUESTS | `4da8d23da8` | `terminates` gives accessibility for the budget computation. `progress` proves that the tower at the requested height gives a finished answer or a strict subtree. | 1949 / 2325 |
+
+The host driver `inspection.inspect_formed` builds the requested
+finite universe towers using `ground` and `taller`. The checked
+`advance` selects the next subtree. Each request chooses its own
+height. The driver passes the tower to the checked step. The host
+orchestration is tested. The proof concerns its specified transitions
+on legal inputs.
+
+`inspection.inspect_raw(formation_fuel, previous, group)` replays
+previous groups and calls the typed route. A failed initial formation
+attempt or invalid history yields `Nothing`. A negative positivity
+decision is preserved in `Just(budget)`. The numeric arguments to
+`rules_typed_group.inspect` count typed requests and developments per
+request. They are specific to that evaluator. The old raw depth-first
+entry point has a separate budget convention. The result does not bound
+formation from ill-typed input, machine time or Python stack usage.
+
+The checked example computes a single request and zero developments
+for `ROLL`. The mutual parity example takes eight requests. The
+sibling in a result index takes none and is rejected. Tests include a
+positive reduction budget, exactly sufficient limits, larger limits,
+one missing request or development, negative siblings, changed
+dependent kinds, and admission against the original live checker.
+The documented Python example was also executed successfully.
+
+### Combined verification on pcc main at `4da8d23da8`
+
+```sh
+cert="$(mktemp -d)/inductive-final.cert"
+.venv/bin/python -m pcc.proof export "$cert" \
+  pcc/proof/rules_plan_progress.py pcc/proof/rules_budget_example.py \
+  pcc/proof/rules_field_example.py pcc/proof/rules_correspondence.py
+.venv/bin/python -m pcc.proof.recheck "$cert"
+```
+
+The final export checked 2159 declarations in 62 modules. The separate
+reader rechecked 2538 declarations. The certificate ends with
+`end 2538` and the local SHA-256 is
+`ae908d4e734218241ea09f3791e64026c74f2ba22f29be19db69d6131d171f8a`.
+
+The guarded host runs passed 140 distinct tests on macOS arm64, CPython
+3.15.3. Pytest used `-x`, `PCC_NO_AUTO_PCC1=1` and
+`PCC_TEST_NO_NATIVE_PROVISIONING=1`. The 50-node and 89-node logs
+have 111 distinct nodes together. They cover `test_rules_run_total`,
+`test_rules_spine`, `test_rules_mutual`, `test_rules_extraction`,
+`test_rules_observe`, `test_rules_typed_group`, `test_rules_schedule`,
+`test_rules_typed_reading`, `test_rules_group_input`, `test_kernel_strict`,
+`test_families` and `test_recheck::test_the_second_checker_shares_no_code`.
+The other 29 are the instance, field model, location, simulation,
+correspondence, opening depth, kind prefix and progress tests. The 16
+instance, model and correspondence tests were repeated at the final
+revision after the shared reader changed. Repeated nodes count once.
+
+The task board was validated and rendered. All three parent rows and
+their supporting claims now have empty boundaries. The existing live
+evaluator and the untyped host driver remain outside the proof language.
+No full suite, native run, runtime build, bootstrap, GC action, CI or
+lake build was performed for this work.
