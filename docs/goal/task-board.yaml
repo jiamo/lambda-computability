@@ -9876,11 +9876,11 @@ tasks:
 
   - id: M34-PCC-ETA-INDEX
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: compare indices at a common neutral type family and test the model boundary"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Lift the typed comparison to indices of a family Q with type Prod(c, Sort(i)). Prove endpoint typing and semantic membership transport for a head that stays neutral. Exhibit the exact failing old conversion and the effect of replacing the head by a function."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-RESULTS
@@ -9892,17 +9892,35 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
-  - id: M34-PCC-ETA
+  - id: M34-PCC-ETA-TRANSPORT
     priority: P1
     status: TODO_READY
     track: support/pcc-proof
-    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    title: "pcc proof: transport family membership after substituting a computing head"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "M34-PCC-ETA-RESULTS decides the comparison down the products of the normalized type, stopping at beta equality. M34-PCC-ETA-INDEX is the next step for Q f versus Q g. The general missing rule is application congruence under substitution, including conversion of the types of later dependent arguments. Establish comparison soundness, completeness and product inversion, then integrate into Fits and Typed. Repeat preservation, the model and normalization, consistency, canonicity, decision, totality and quick completeness for the new rules. Both checkers must accept the full application in the kernel comparison test. Record eta is outside the core."
+    open_boundary: "For an IndexAgreement in a valid context, interpret Q f and Q g under the same substitution satisfying Filled, with derivations within the tower. Prove that any member of the first reading is a member of the second without assuming Stuck of the substituted head. The blocker is checked in rules_eta_index.replacement_computes. Start at the lambda case: substitute the two related arguments into its body, prove that the two resulting type readings respect the relation and then use beta. The product case of rules_normal.same_meaning currently uses a single argument on both sides. A relation between the two substitutions is needed for the result types. Keep the negative control for distinct indices."
     milestone: M34
     depends_on:
       - M34-PCC-ETA-INDEX
     rank: 3434
+    exit_criteria:
+      - "A rechecked pcc transport theorem for general Filled substitutions with no neutrality assumption after substitution, covering a lambda head with an argument-dependent result as well as a constant head."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-ETA
+    priority: P1
+    status: BLOCKED
+    track: support/pcc-proof
+    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Typed comparison is designed and checked through products of the normalized common type, and the indices of a given neutral family can be compared. Blocked on M34-PCC-ETA-TRANSPORT. A legal substitution can make Q compute (rules_eta_index.replacement_computes), so the current transport lemma cannot justify changing Convert. The old Fits provably rejects Q (lambda x: f x) against Q f for neutral variables and a normal domain (old_fitting_fails). After general transport, extend comparison through dependent neutral spines, prove product inversion, soundness and completeness, and integrate with Fits and Typed. Recheck preservation, normalization and consistency, canonicity, the decision, its tower bound and quick completeness for the new conversion. test_only_the_kernel_equates_a_function_with_its_expansion still separates the two checkers on the whole application. Record eta is outside this core."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-TRANSPORT
+    rank: 3435
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
     required_gates:

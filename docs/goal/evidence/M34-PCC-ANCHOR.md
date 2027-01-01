@@ -423,3 +423,35 @@ requires both the full comparison and the kernel to say Yes. The complete
 guarded rerun of `test_rules_eta_results.py` passed 4 tests, including a
 type that reduces to a product and distinct projections. No full suite,
 runtime build, native checker, CI or local lake build ran.
+
+## 2027-01-01 — comparing family indices and the pending conversion (`M34-PCC-ETA-INDEX`)
+
+pcc `c2142dbdb7`, `rules_eta_index.py`. The family has a given typing
+at a product ending in a universe. `indices` decides IndexAgreement
+and `endpoints` gives the typings of both family applications. In the
+original context the index comparison on f and its expansion agrees
+with the running kernel on the two types. The distinct index control
+gives No. `transport` transfers membership in the model while the head
+stays neutral. That reading alone cannot distinguish indices.
+
+There are two checked obstructions. `old_fitting_fails` refutes the old
+Fits judgment between the expanded and unexpanded applications for
+variable head and argument and normal annotation. `before_replacement`,
+`replacement_typed` and `replacement_computes` show that substituting
+a well-typed constant function into a neutral application destroys its
+neutrality. Therefore the current membership proof does not apply to
+general Filled substitutions. That missing theorem has its own row,
+`M34-PCC-ETA-TRANSPORT`. The old conversion and its separating test
+are unchanged. No claim of full function eta, record eta, or equivalence
+of the executable kernel with the proved core is made.
+
+Final combined check and export in the pcc checkout on macOS arm64,
+CPython 3.15.3, ran on `rules_eta_index.py`, `rules_eta_compare.py`,
+`rules_quick_complete.py`, `rules_canonical.py` and the edition's
+`abstract_lob.py`. The closure includes all changed rule modules.
+Check accepted 1,148 declarations in 21 modules. Independent recheck
+accepted 1,401. Guarded `test_rules_eta_index.py` passed 4 tests.
+Across the stages above 16 focused pytest files passed 296 tests
+in their successful runs. The full suite, full library sweep, native
+checker, runtime build, GC gates, bootstrap, CI and full local lake build
+were not run. All pcc changes carry `[skip ci]`.
