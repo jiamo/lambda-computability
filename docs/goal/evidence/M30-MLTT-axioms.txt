@@ -74,3 +74,4 @@
 'MLTT.PTSNormal.mlttPTS_weaklyNormalizing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MLTT.PTSNormal.mlttPTS_stronglyNormalizing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MLTT.PTSNormal.annotationWN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLTT.mlttPTS_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]

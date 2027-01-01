@@ -24,6 +24,9 @@ This module connects the two.
 
 `AnnotationWN` is proved in `Start/MLTTPTSNormal.lean`, by an argument that does not erase
 (`MLTT.PTSNormal.annotationWN`, `MLTT.PTSNormal.mlttPTS_stronglyNormalizing`).
+
+* **`MLTT.mlttPTS_consistent`** — no closed term of `mlttPTS` has the type `Π A : sort 0. A`,
+  by the soundness of the erasure and `MLTT.consistency`.
 -/
 
 import Start.MLTTNormalize
@@ -357,5 +360,18 @@ theorem `PureTypeSystem.weak_implies_strong`. -/
 theorem mlttPTS_sn_of_annotationWN (h : AnnotationWN) :
     PureTypeSystem.SystemStronglyNormalizing mlttPTS :=
   PureTypeSystem.weak_implies_strong _ (mlttPTS_wn_of_annotationWN h)
+
+/-! ### Consistency -/
+
+/-- **`mlttPTS` is consistent**: no closed term has the type `Π A : sort 0. A`.  The erasure of
+such a term, applied to the empty type of MLTT, would be a closed term of the empty type. -/
+theorem mlttPTS_consistent {M : PureTypeSystem.Expr ℕ} :
+    ¬ PureTypeSystem.HasType mlttPTS ([] : List (PureTypeSystem.Expr ℕ)) M
+      (.pi (.sort 0) (.var 0)) := by
+  intro h
+  obtain ⟨hwf, hM⟩ := HasType.toTm h
+  have happ : HasTy (toCtx List.nil) (Tm.app (MLTT.toTm M) Tm.empty) ((Tm.var 0)[Tm.empty]) :=
+    Der.app hM (Der.emptyU hwf)
+  exact consistency happ
 
 end MLTT

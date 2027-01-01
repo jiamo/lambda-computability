@@ -328,3 +328,14 @@ Local checks on 2027-01-01, against the existing `.lake` oleans (no module was r
   module. `Start/Capstones.lean` and `Start.lean` themselves were not compiled locally.
 
 `lake build --wfail` was not run locally; it is left to CI.
+
+## 2027-01-01 — `mlttPTS` is consistent
+
+`MLTT.mlttPTS_consistent` (`Start/MLTTPTS.lean`): no closed term of `mlttPTS` has the type
+`Π A : sort 0. A`. The erasure of such a term is a closed MLTT term of type `Π A : U₀. A`
+(`HasType.toTm`); applied to the empty type it is a closed term of the empty type, which
+`MLTT.consistency` excludes. The statement is for all universes and does not use the
+normalization of `mlttPTS`.
+
+Local check: `Start/MLTTPTS.lean` compiled alone, exit 0, no output; axioms `propext`,
+`Classical.choice`, `Quot.sound`.

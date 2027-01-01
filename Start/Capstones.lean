@@ -6835,6 +6835,7 @@ remaining statement `AnnotationWN` gives **strong normalization of `mlttPTS`** b
 #check @MLTT.Legal.reduces_nf
 #check @MLTT.normal_of_nf
 #check @MLTT.mlttPTS_sn_of_annotationWN
+#check @MLTT.mlttPTS_consistent
 
 /-! `Start/MLTTPTSNormal.lean` (M30-UNIFY-PTS-ANNOT): **`mlttPTS` is weakly, hence strongly,
 normalizing**, with no hypothesis.  The proof does not erase annotations: a Tait predicate on the

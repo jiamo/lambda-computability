@@ -21,7 +21,7 @@ Without cumulativity this is `MLTT.mlttPTS` of `Start/MLTTPTS.lean`.
 | --- | --- |
 | `rules_reduction.confluence` | `Reduces.confluent` (absorbed PTS development) |
 | `rules_typing.typed_pars` (subject reduction) | PTS subject reduction |
-| `rules_consistent.nothing_proves_all`, per number of universes | `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT |
+| `rules_consistent.nothing_proves_all`, per number of universes | `MLTT.mlttPTS_consistent` (`Start/MLTTPTS.lean`), for all universes, without cumulativity; `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT |
 | `rules_typing.Typed`, `Valid`, `At`; `rules_fits.Fits` | `MLTT.Cumulative.Typed Fits`, `Valid Fits`, `At`, `Fits` (`Start/MLTTPTSCumulative.lean`) |
 | `rules_normal.fits_into` | `MLTT.Cumulative.fits_into` |
 | `rules_normal.typed_halts`, `halts_so_high`, per number of universes | `MLTT.Cumulative.typed_wn`, for all universes; without cumulativity `MLTT.PTSNormal.mlttPTS_weaklyNormalizing` (`Start/MLTTPTSNormal.lean`) |
