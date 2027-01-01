@@ -267,3 +267,15 @@ rewritten.  A sweep of the whole library in one session was stopped after 300 of
 (it needs more than ten minutes; two modules ran out of stack in the long session and pass from
 the command line); the check that counts is the one of all files that declare a level.  What
 stays open is that the level of a family cannot be written: row `M34-PCC-FAMILY-LEVELS`.
+
+2027-01-01, `M34-PCC-DECIDE-TOTAL`, first stage: pcc `138598f888` adds `pcc/proof/rules_total.py`.
+The row is not done.  What the stage settles is the shape of the proof.  A bound on the height of
+derivations cannot be followed by "each step adds at most one universe", because `type_sort` of a
+universe is the next universe and `decide` applies `type_sort` to what reduction made of an
+earlier `type_sort`.  Read case by case, `decide` asks for the type of a type of a universe, a
+product or the type of numbers only for its own answers, never for an output of `type_sort`; so
+the invariant "the answer and the type of its type are within `n`" is kept, and the input needs
+three universes above each `Sort(k)` it mentions.  The lemmas for renaming and substitution went
+through at the first check; the three that bind a hypothesis and then match on a stuck call were
+refused, because the checker generalizes such a name with the goal only when its type is an
+equation.  `M34-PCC-ETA` was not started in this round.
