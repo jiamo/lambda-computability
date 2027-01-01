@@ -10109,11 +10109,11 @@ tasks:
 
   - id: M34-PCC-RECORD-GAP
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: locate the smallest record eta comparison missing from the core"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Check the one-field witness and the ordinary-function control. Document the encoding because core Term has no primitive record."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA
@@ -10126,11 +10126,11 @@ tasks:
 
   - id: M34-PCC-RECORD-SCAN
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: certify the record comparison used by the running machine"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Decide exactly the field obligations at full arity, skipping parameters. Preserve the eligibility guard and verify both operand orders."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-GAP

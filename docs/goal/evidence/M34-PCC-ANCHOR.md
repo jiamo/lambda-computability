@@ -625,3 +625,36 @@ of functions is admissible.
 `M34-PCC-RECORD-GAP`, `-SCAN`, `-FIELDS` and `-ETA` track these gates.
 This entry records source inspection and design. No record experiment,
 proof check, native build, GC work or lake build was run for this entry.
+
+## 2027-01-01 — the record witness and the running traversal
+
+In pcc `914c1d2014` (`M34-PCC-RECORD-GAP`), one free variable
+`r : Box`, one constructor `box` and one field `x : Nat` suffice.
+With zero fields there is no record rule. With a constructor in place
+of the variable, projection computation would hide the need for eta.
+The kernel accepts both orders of `r` versus `box(r.x)`. In the existing
+core grammar the closest opaque presentation has a type R and ordinary
+functions get and box. Both sides type check. Their distinct short forms
+give a checked refutation of Ext. The kernel also rejects that opaque
+presentation. The missing ingredient is the record structure.
+`rules_record_gap.py` checked and exported 1,026 declarations over
+18 modules and rechecked 1,226. Both focused tests passed.
+
+In pcc `3080fd896b` (`M34-PCC-RECORD-SCAN`), the live `Machine.record_of`
+uses the proved saturation check. The constructor/neutral branch calls
+the proved `scan`. It accepts exactly when argument p+i of the constructor
+agrees with projection i for every i below the field count. Both directions
+are proved for an arbitrary comparison callback and parameter count.
+Signature recognition, value projection and recursive conversion remain
+the machine's inputs to this theorem. The certificate rechecker remains
+independent. `rules_record_scan.py` checked and exported 152 declarations
+over five modules and rechecked 156. All 32 tests in
+`test_rules_record_scan.py`, `test_records.py` and
+`test_rules_record_gap.py` passed, including both directions with a
+parameter, incomplete applications, wrong offsets, swapped fields and
+an iterative 4,096-field test.
+
+The host was macOS arm64 CPython 3.15.3 with both provisioning guards
+enabled. No runtime build, native tests, full suite, CI, GC work or
+lake build ran. The field interpretation and its use in core inference
+are separate gates.

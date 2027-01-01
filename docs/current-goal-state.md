@@ -491,8 +491,8 @@
 | 3450 | `M34-PCC-CORPUS` | `P2` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3452 | `M34-PCC-LEVEL-UNUSED` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3454 | `M34-PCC-FAMILY-LEVELS` | `P2` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
-| 3455 | `M34-PCC-RECORD-GAP` | `P1` | `TODO_READY` | M34-PCC-ETA | docs/goal/evidence/M34-PCC-ANCHOR.md | Check the one-field witness and the ordinary-function control. Document the encoding because core Term has no primitive record. |
-| 3456 | `M34-PCC-RECORD-SCAN` | `P1` | `TODO_READY` | M34-PCC-RECORD-GAP | docs/goal/evidence/M34-PCC-ANCHOR.md | Decide exactly the field obligations at full arity, skipping parameters. Preserve the eligibility guard and verify both operand orders. |
+| 3455 | `M34-PCC-RECORD-GAP` | `P1` | `DONE_STRONG` | M34-PCC-ETA | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3456 | `M34-PCC-RECORD-SCAN` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-GAP | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3457 | `M34-PCC-RECORD-FIELDS` | `P1` | `TODO_READY` | M34-PCC-RECORD-SCAN | docs/goal/evidence/M34-PCC-ANCHOR.md | Prove projection after construction, rebuilding a neutral record, fieldwise equality and transport to consumers. Keep the common record and parameters fixed. |
 | 3458 | `M34-PCC-RECORD-ETA` | `P1` | `TODO_READY` | M34-PCC-RECORD-FIELDS | docs/goal/evidence/M34-PCC-ANCHOR.md | Run the same one-field witness through the proved record rules, check a dependent use and reject changed, omitted or transposed fields. |
 | 3460 | `M34-PCC-GC-PACING` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
