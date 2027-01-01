@@ -10177,11 +10177,11 @@ tasks:
 
   - id: M34-PCC-RECORD-ETA
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: check record eta through a dependent family and actual inference"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "The direct record comparison and controls agree. Check use as a family index in the full application and certify the actual inference result."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-DECIDE

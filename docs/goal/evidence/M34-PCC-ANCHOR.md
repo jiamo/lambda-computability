@@ -697,3 +697,63 @@ attempt to check a declaration can run out of fuel. The subsequent equality
 decision on checked values requires no fuel. Equality here concerns the
 record at its fixed instance and makes no equation between arbitrary opaque
 functions on its carrier.
+
+## 2027-01-01 — record eta in an indexed application
+
+pcc `438df50c94` closes `M34-PCC-RECORD-ETA`. In the live kernel,
+r has the one-field type Box, Q is an arbitrary family over Box,
+q has type Q r and g expects Q (box(r.x)) and returns Nat.
+The unchanged input `App(Var(0), Var(1))` is accepted. Substituting zero
+for the projected field causes rejection. Using only opaque functions
+also yields rejection. The tests use the kernel's own declaration and
+Field syntax, including a sort check for each binding.
+
+The proved representation specializes the record first. The body under
+the field binder is Q (box x). A subject supplies its projection for x
+and a constructor supplies its explicit argument. `apply_equal` works
+for an arbitrary field telescope and preserves the result instantiated
+at the actual argument. `infer_call` checks the declaration, both values,
+the family and the result before calling ordinary `rules_check.infer`.
+`rules_record_application.py` proves both contexts valid, the typing
+at Num, and the positive and negative answers of both entry points at
+zero fuel. The tests also exercise `decide` at the computed height,
+`type_of`, a result depending on q and a family ignoring a malformed
+index. All five application tests passed.
+
+The theorem is about records at a fixed instance and their interpretation
+by ordered field binders. The core grammar still has no general inductive
+declaration compiler. The live machine uses the proved saturation and
+field traversal with its own signature flag and recursive equality.
+Agreement of these presentations is exercised on concrete terms.
+No equivalence proof for the entire Python kernel is claimed.
+
+### Final checks on macOS arm64, CPython 3.15.3
+
+- From the pcc checkout, `python -m pcc.proof check` and
+  `python -m pcc.proof export` on `rules_record_application.py`,
+  `rules_record_decide.py`, `rules_quick_complete.py` and
+  `rules_canonical.py` under `pcc/proof/` checked 1,498 declarations
+  across 32 modules. This includes all seven record proof modules,
+  the earlier inference, normalization, consistency and decision results.
+  The independent `python -m pcc.proof.recheck` accepted 1,760 declarations.
+- Guarded host pytest with `-x`, `PCC_NO_AUTO_PCC1=1` and
+  `PCC_TEST_NO_NATIVE_PROVISIONING=1` passed 258 distinct selected cases.
+  The seven files `test_records.py`, `test_rules_record_gap.py`,
+  `test_rules_record_scan.py`, `test_rules_record_check.py`,
+  `test_rules_record_equal.py`, `test_rules_record_decide.py` and
+  `test_rules_record_application.py` account for 55. Another 158 are in
+  `test_kernel.py`, `test_levels.py`, `test_rules.py` and
+  `test_rules_eta_application.py`. The remaining 45 are all 42 tests of
+  `test_elaborate.py`, the rechecker independence test and both selected
+  export tests in `test_recheck.py` for record application and decision.
+- An extra run that named the entire `test_recheck.py` file expanded to
+  unrelated library proofs. Its process group reached 3,321 MB and the
+  3,300 MB guard stopped it after 102 passing tests. The node report
+  confirms the 42 elaboration tests and independence test had completed.
+  The count above excludes the 59 unrelated export cases, including
+  existing collector proofs. The outstanding targeted tests were run
+  separately and passed. The entire library export sweep was not resumed.
+- `git diff --check` passed. The board was validated and the current
+  state regenerated. There was no runtime build, native test run,
+  bootstrap, full suite, CI run or local lake build. No GC file, runtime
+  source or GC task was changed by this work. The proofs use pcc alone.
