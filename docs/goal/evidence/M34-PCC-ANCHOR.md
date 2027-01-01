@@ -820,3 +820,27 @@ These runs used host CPython 3.15.3 on macOS arm64 and guarded pytest.
 The syntactic typing theorem for the traversal and general declaration
 instantiation remain separate. No native tests, runtime build, full suite,
 GC work, CI or lake build ran.
+
+## 2027-01-01 — projection typing without supplied readers
+
+In pcc `6d285299ec`, the same prefix traversal acts on the remaining
+binders and a substitution. Its result agrees with sequential dependent
+field typing. Every in-range position selects a typed field and every
+out-of-range position returns nothing on well-formed inputs. Three tests
+passed including an unreduced dependent codomain. Check and export covered
+972 declarations over 21 modules and recheck accepted 1,119.
+
+In pcc `ca72076d5f`, `rules_record_open.py` recovers parameters and
+observations from any interpretation of the whole declaration. With the
+identity substitution these are fresh variables. No projection function
+or typing for a reader is assumed. For the telescope A, x of type A the
+checker derives the type of the second variable from the first. Rebuilding
+the substitution agrees on every term, including under more binders.
+Three tests passed. Check and export accepted 992 declarations across
+22 modules, independent recheck 1,139.
+
+These checks used macOS arm64 and CPython 3.15.3 without native validation,
+runtime or lake builds, GC work, full suite or CI. Two follow-up gates
+track the occurrence test on core terms and specialization of the
+field context at actual arguments. Their results feed the declaration
+checker.
