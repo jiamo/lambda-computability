@@ -10143,11 +10143,11 @@ tasks:
 
   - id: M34-PCC-RECORD-FIELDS
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: interpret records by dependent field telescopes"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Prove projection after construction, rebuilding a neutral record, fieldwise equality and transport to consumers. Keep the common record and parameters fixed."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-SCAN
@@ -10158,17 +10158,34 @@ tasks:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run the focused kernel and proof tests and check, export and independently recheck the corresponding proof modules"
 
+  - id: M34-PCC-RECORD-DECIDE
+    priority: P1
+    status: DONE_STRONG
+    track: support/pcc-proof
+    title: "pcc proof: decide record equality at the computed universe height"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: ""
+    milestone: M34
+    depends_on:
+      - M34-PCC-RECORD-FIELDS
+    rank: 3458
+    exit_criteria:
+      - "A pcc decision with evidence or refutation for two checked values at one declaration, using the proved scan and a tower at their computed bound."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: check, export and recheck rules_record_decide.py and run tests/proof/test_rules_record_decide.py"
+
   - id: M34-PCC-RECORD-ETA
     priority: P1
     status: TODO_READY
     track: support/pcc-proof
     title: "pcc proof: check record eta through a dependent family and actual inference"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Run the same one-field witness through the proved record rules, check a dependent use and reject changed, omitted or transposed fields."
+    open_boundary: "The direct record comparison and controls agree. Check use as a family index in the full application and certify the actual inference result."
     milestone: M34
     depends_on:
-      - M34-PCC-RECORD-FIELDS
-    rank: 3458
+      - M34-PCC-RECORD-DECIDE
+    rank: 3459
     exit_criteria:
       - "A pcc proof of record eta, the live decision and a checked use through core inference with agreement and rejection tests."
     required_gates:

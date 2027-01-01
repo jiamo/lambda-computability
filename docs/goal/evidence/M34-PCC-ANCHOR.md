@@ -658,3 +658,42 @@ The host was macOS arm64 CPython 3.15.3 with both provisioning guards
 enabled. No runtime build, native tests, full suite, CI, GC work or
 lake build ran. The field interpretation and its use in core inference
 are separate gates.
+
+## 2027-01-01 — dependent records and the comparison decision
+
+For `M34-PCC-RECORD-FIELDS`, pcc `c4c92c68fa` adds `rules_record.py`
+and `rules_record_check.py`. The instance has a nonempty telescope in
+declaration order and typed projection bodies under the subject binder.
+A subject supplies its projections by substitution and a constructor
+supplies its arguments. The type of the next argument is instantiated
+with the preceding ones. Projection after construction and reconstruction
+are checked. A use under the field binders is instantiated with a proof
+of typing in the original core context. A type field followed by a value
+of that type exercises the dependencies. Ten tests passed. Check and export
+accepted 827 declarations across 16 modules. Recheck accepted 984.
+
+pcc `0261930db7` proves the equivalence of pointwise field conversion
+and conversion under every dependent use at that instance. The forward
+direction applies substituted abstractions to related fields and uses
+ordinary beta. Selecting the variables gives the reverse direction.
+`convert` transports a typing derivation to the other family instance.
+Three tests passed. Check and export of `rules_record_equal.py` accepted
+897 declarations across 17 modules, recheck 1,046.
+
+pcc `51a2cc4634` (`M34-PCC-RECORD-DECIDE`) computes the height from
+the context and the derivations of the fields. Given a tower at that
+height or above, `decide` returns evidence of agreement or a refutation
+using the proved scan and core comparison on normal forms. The observed
+rows have already dropped parameters. The original Box comparison now
+agrees with the kernel in both orders. Replacing its field by zero fails
+on both sides. Further tests cover dependent fields, swaps and duplicates,
+and beta and function eta inside a field. All five passed. Check and export
+of `rules_record_decide.py` accepted 1,137 declarations in 23 modules,
+independent recheck 1,342.
+
+These guarded host runs on macOS arm64 CPython 3.15.3 used no runtime
+build, native tests, full suite, CI, GC work or local lake build. A bounded
+attempt to check a declaration can run out of fuel. The subsequent equality
+decision on checked values requires no fuel. Equality here concerns the
+record at its fixed instance and makes no equation between arbitrary opaque
+functions on its carrier.
