@@ -23,11 +23,12 @@ Without cumulativity this is `MLTT.mlttPTS` of `Start/MLTTPTS.lean`.
 | `rules_typing.typed_pars` (subject reduction) | PTS subject reduction |
 | `rules_consistent.nothing_proves_all`, per number of universes | `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT |
 | `rules_normal.typed_halts`, per number of universes | open: `MLTT.AnnotationWN` (`M30-UNIFY-PTS-ANNOT`) |
+| `rules_canonical.canonical`, `closed_function`, `nothing_proves_falsity` | `MLTT.canonicity`, `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT with ℕ |
 | `rules_decide.decide`, `check` | `coc_decidableTyping` (`Start/CoCInfer.lean`), `typeCheck_decidable` (`Start/MLTTCheckDecide.lean`), for other systems |
 
 ## What was proved in pcc on 2027-01-01
 
-Both results are checked by pcc's kernel and again by its second, independent checker
+The three results are checked by pcc's kernel and again by its second, independent checker
 (`python -m pcc.proof export`, then `python -m pcc.proof.recheck`).
 
 1. Commit `9ced9938d4`, `pcc/proof/rules_normal.py`: every typed term and its type reduce to a
@@ -41,11 +42,16 @@ Both results are checked by pcc's kernel and again by its second, independent ch
    universes the only reason to decline is a derivation that speaks of more than `n`.
    Run as a program beside pcc's kernel on 12,006 small terms and 400 larger ones, with six
    universes: same verdicts, same types, nothing declined (`tests/proof/test_decide.py`).
+3. Commit `aa690e9ed9`, `pcc/proof/rules_canonical.py`: no closed typed term is neutral; a closed
+   typed term reduces to a universe, a function type or a function, a closed term of a function
+   type to a function, a closed type to a universe or a function type; and falsity has no proof,
+   by normal forms and subject reduction (a second route beside `rules_consistent`). The pcc core
+   has no data types, so this is the Π-and-universe part of `MLTT.canonicity` only.
 
-Gates run in pcc: `python -m pcc.proof check pcc/proof/rules_normal.py pcc/proof/rules_decide.py`
-(701 declarations in 11 modules), the recheck of the exported certificate (870 declarations),
-`pytest tests/proof/test_normal.py` (8 passed) and `pytest tests/proof/test_decide.py`
-(11 passed). pcc's full test suite was not run.
+Gates run in pcc: the checker on `rules_normal.py`, `rules_decide.py` and `rules_canonical.py`
+(731 declarations in 12 modules), the recheck of the exported certificate (899 declarations),
+`pytest tests/proof/test_normal.py` (8 passed), `tests/proof/test_decide.py` (11 passed) and
+`tests/proof/test_canonical.py` (6 passed). pcc's full test suite was not run.
 
 ## How the annotation problem is solved
 
