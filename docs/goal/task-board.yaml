@@ -9876,16 +9876,34 @@ tasks:
 
   - id: M34-PCC-LEVEL-UNUSED
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: a declared universe level that the statement does not fix is refused"
+    terminal_statement: "~/my/pcc at d68ff25770, pcc/proof/elaborate.py (_levels_fixed, called for every function of a group and for every alias): a declaration whose level parameter does not occur in its elaborated statement is refused, and the message names the level and says that it would be 0.  tests/proof/test_levels.py has five refused declarations (a level used nowhere, a second level used nowhere, the record of two fields whose carrier is a field, a function whose type parameter is at Type, an alias) and the same record without the level: accepted, at level 0, and refused one universe up.  The rule can only refuse a declaration that has level parameters; every file of pcc/proof that declares one (induction, lists, loops, planner_exclusion, prelude, rules_canonical, rules_consistent, rules_decide, rules_normal, rules_positive, rules_quick) and the Python edition were checked with it: 1460 declarations in 34 modules, none changed.  Run on the final code as well: test_levels.py, test_implicit.py, test_lists.py, test_decide.py, test_church_turing.py (158 passed).  Not run: the rest of pcc's suite and the checker built as a native program."
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "pcc/proof/elaborate.py sets every universe level that unification leaves open to zero.  A function that declares levels s and t and takes a record whose carrier is a field (so that no argument mentions s) is accepted, and its checked statement is about the lowest universe only, although it reads as one about every universe; found with abstract_lob of the Python edition and reproduced on a record of two fields.  Missing: the elaborator refuses a function or alias whose declared level parameter does not occur in its elaborated statement, with a message that says the level would be zero; the library and the editions still check; a test with the record of two fields.  Separate and not part of this row: a way to write the levels of a family (ProvabilitySystem[s, t] is refused today), which would let the record keep its carrier as a field."
+    open_boundary: ""
     milestone: M34
     depends_on: []
     rank: 3452
     exit_criteria:
       - "A declaration whose level parameter is not fixed by its statement is refused with a message naming the level, in a test of pcc; pcc's proof library and the Python edition are still accepted."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-FAMILY-LEVELS
+    priority: P2
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-proof
+    title: "pcc proof: the levels of a family can be written where the family is named"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "A family whose level is not fixed by its parameters (a record with its carrier as a field, Sen: Type[s]) can be named in a signature only at level 0: the source has no place for the level (ProvabilitySystem[s, t] is refused as two arguments too many), and the level the elaborator leaves open is set to 0.  Since M34-PCC-LEVEL-UNUSED a function that declares such a level is refused instead of being accepted for level 0, so a structure that holds its carrier, as Agda's and Lean's do, cannot be stated for every universe; abstract_lob of the Python edition has the carrier as a parameter for this reason.  To design: the spelling (level arguments before the others in the brackets, as the declaration has them, or by name), what a use that leaves them out means, and the same for constructors and aliases."
+    milestone: M34
+    depends_on: []
+    rank: 3454
+    exit_criteria:
+      - "A record with its carrier as a field is declared with a level, a function about it is stated for every level and used at two levels, in a test of pcc; abstract_lob is restated with the sentences as a field or the reason it stays as it is is recorded."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"

@@ -258,3 +258,12 @@ systems in the lowest universe.  The port has the sentences and the theorems as 
 record.  This is a finding about what a checked statement means, not about the logic; it is row
 `M34-PCC-LEVEL-UNUSED`.  `parallel_normalization` of the first module is the shape of lemma (1)
 of `M34-PCC-QUICK-COMPLETE`, one level down (untyped terms, `develop_iter` for `settle`).
+
+2027-01-01, `M34-PCC-LEVEL-UNUSED`: pcc `d68ff25770` refuses a function or an alias whose
+declared level does not occur in its statement.  The first version of `abstract_lob` is now
+refused at its first theorem instead of being accepted for the lowest universe.  No module of the
+library or of the edition declared such a level; one example of `test_levels.py` did and was
+rewritten.  A sweep of the whole library in one session was stopped after 300 of 839 modules
+(it needs more than ten minutes; two modules ran out of stack in the long session and pass from
+the command line); the check that counts is the one of all files that declare a level.  What
+stays open is that the level of a family cannot be written: row `M34-PCC-FAMILY-LEVELS`.
