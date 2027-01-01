@@ -1256,3 +1256,38 @@ exit criteria. This entry records design and board validation only.
 No runtime, GC, CI or lake build ran.
 
 The three parent rows are in progress.
+
+## 2027-01-01 — Interpretation in a model of typed terms
+
+* pcc `3465eb98af`, `INDUCTIVE-INSTANCE`. A site in a replayed
+  history determines the group and the newer binders. `admitted`
+  retrieves the checked declaration. `instantiated` proves substitution
+  through the actual parameters and dependent fields, including
+  weakening across newer groups and local variables. `result_type` and
+  `instance_head` prove the substituted result is a type and reduces
+  to its original member at the substituted arguments. Three tests
+  passed. Check and export covered 1552 declarations, replay 1872.
+* pcc `d0d25c253b`, `INDUCTIVE-FIELD-MODEL` and
+  `INDUCTIVE-INTERPRETATION`. The chosen semantics is a term model in
+  a valid extension of an accepted signature. At a legal instance the
+  constructor symbol must have the corresponding polymorphic type.
+  `constructed` derives the actual application type. `description`
+  builds one positive family for the entire history. `Then` stores
+  realizations, `With` visits each field at its dependent type, and
+  `Under` requests the result at each typed argument. An earlier
+  family reached under an application reenters the same tree at its
+  specialized type and value. Each recursive argument requires its
+  construction evidence. There is no assumption that every open term
+  already has such a tree.
+* `constructor`, `cases`, `tag`, `compute`, `reconstruct`,
+  `induction` and `induction_step` are checked uniformly in the
+  model and instance. `rules_field_example` replays a declaration
+  from scratch and computes both the successor tag and depth one by
+  reflexivity. Check and export of the example covered 1726 declarations
+  in 46 modules, independent replay 2054. The five model tests passed.
+
+These results give the requested interpretation at legal term instances.
+They do not assert a model in all set-theoretic universes or completeness
+of the machine. Both test files ran under the guarded CPython 3.15.3
+runner on macOS arm64. Board validation and rendering ran. No native,
+GC, runtime, full suite, CI or lake build ran.

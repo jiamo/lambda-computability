@@ -512,7 +512,7 @@
 | 3476 | `M34-PCC-INDUCTIVE-CORE` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-REFERENCES | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3477 | `M34-PCC-INDUCTIVE-CONSTRUCTORS` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-CORE | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3478 | `M34-PCC-INDUCTIVE-EXTRACTION` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-GROUP-INPUT | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
-| 3479 | `M34-PCC-INDUCTIVE-INTERPRETATION` | `P1` | `IN_PROGRESS` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md | The structural decision and the semantic Field construction in rules_positive are checked separately. Build the interpretation with the correct types and substitutions at each binder, including dependent and nested fields. |
+| 3479 | `M34-PCC-INDUCTIVE-INTERPRETATION` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3481 | `M34-PCC-INDUCTIVE-INDEX-GAP` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-CONSTRUCTORS | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3482 | `M34-PCC-INDUCTIVE-SPINE` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-INDEX-GAP | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3483 | `M34-PCC-INDUCTIVE-SIGNATURE` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-SPINE | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
@@ -520,8 +520,8 @@
 | 3485 | `M34-PCC-INDUCTIVE-GROUP-INPUT` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-OBSERVATIONS | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3486 | `M34-PCC-INDUCTIVE-EXTRACTION-TOTAL` | `P2` | `IN_PROGRESS` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md | Successful core readings carry evidence. A search can also give no answer. Derive a sufficient depth and reduction bound for well-formed groups, including application of an earlier higher-order parameter under new binders. |
 | 3487 | `M34-PCC-INDUCTIVE-MACHINE` | `P2` | `IN_PROGRESS` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md | Correspondence to Python evaluation and quotation is exercised by differential tests. Prove a simulation for the shared core fragment that relates named signature entries, neutral levels and evaluated closures to the scoped terms used by extraction. |
-| 3488 | `M34-PCC-INDUCTIVE-INSTANCE` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md | Select a real constructor from the checked history and prove the typing of parameters, dependent fields and the instantiated indexed result. |
-| 3489 | `M34-PCC-INDUCTIVE-FIELD-MODEL` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-INSTANCE | docs/goal/evidence/M34-PCC-ANCHOR.md | Use one family of construction trees over the history. Follow functions at typed arguments and nested applications at their specialized type, retaining term and result indices. |
+| 3488 | `M34-PCC-INDUCTIVE-INSTANCE` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3489 | `M34-PCC-INDUCTIVE-FIELD-MODEL` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-INSTANCE | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3491 | `M34-PCC-INDUCTIVE-LIMITS` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md | Connect the reduction search to a bound obtained from normality evidence. Include application to arbitrarily many fresh binders. |
 | 3492 | `M34-PCC-INDUCTIVE-SIMULATION` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-EXTRACTION | docs/goal/evidence/M34-PCC-ANCHOR.md | Relate telescope flattening, normalized occurrence, level conversion and application to fresh neutrals, including higher-order slots. |
 | 3460 | `M34-PCC-GC-PACING` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |

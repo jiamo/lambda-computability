@@ -10467,11 +10467,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-INTERPRETATION
     priority: P1
-    status: IN_PROGRESS
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: interpret accepted inductive declarations as positive fields"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "The structural decision and the semantic Field construction in rules_positive are checked separately. Build the interpretation with the correct types and substitutions at each binder, including dependent and nested fields."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-EXTRACTION
@@ -10603,11 +10603,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-INSTANCE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: realize a constructor in an accepted signature"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Select a real constructor from the checked history and prove the typing of parameters, dependent fields and the instantiated indexed result."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-EXTRACTION
@@ -10620,11 +10620,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-FIELD-MODEL
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: compile the term model to positive fields"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Use one family of construction trees over the history. Follow functions at typed arguments and nested applications at their specialized type, retaining term and result indices."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-INSTANCE
