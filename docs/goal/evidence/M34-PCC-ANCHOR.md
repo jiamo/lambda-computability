@@ -198,3 +198,14 @@ runtime source.  What it settles: the number of full visits is CPython's, so the
 of a visit.  Measuring that needs a runtime built from the current source, which the user's Mac
 does not allow at present (`M34-PCC-GC-MEASURE`, blocked); speed and pauses are
 `M34-PCC-GC-SPEED` and `M34-PCC-GC-PAUSE`.
+
+Correction and a measurement, pcc `53e90c38a8`: the model of the counters in the test ran with a
+first threshold of 700, and the runtime's is 2000 as CPython's.  With it five million live objects
+are met 3.53 times each by ten full collections.  CPython 3.15.3 on the same program, on the
+user's Mac: ten full collections, 18,336,179 candidates (within the bound, 4% above the model),
+1.18 to 1.29 s in all and 0.41 to 0.45 s with collection disabled.  CPython itself spends two
+thirds of this program in automatic collection, so that share, measured for pcc, does not single
+out pcc's collector; pcc must be measured with collection disabled as well.  The user's statement
+of 2027-01-01 that the two sides were never measured on the same basis stands until pcc's half of
+the table exists (`M34-PCC-GC-MEASURE`).  The user also named a known gap: cycles that pass
+through C objects are not collected (`M34-PCC-GC-CEXT-CYCLES`).
