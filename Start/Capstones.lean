@@ -569,6 +569,7 @@ import Start.MLTTDecide
 import Start.MLTTCheckDecide
 import Start.MLTTPTS
 import Start.MLTTPTSNormal
+import Start.MLTTPTSCumulative
 import Start.BridgeMinsky
 import Start.BridgeStlc
 import Start.BridgeCBPV
@@ -6849,6 +6850,23 @@ and every member has a normal form (`Means.cr`), and the fundamental lemma (`fun
 #check @MLTT.PTSNormal.mlttPTS_weaklyNormalizing
 #check @MLTT.PTSNormal.mlttPTS_stronglyNormalizing
 #check @MLTT.PTSNormal.annotationWN
+
+/-! `Start/MLTTPTSCumulative.lean` (M34-PCC-ANCHOR-CUMULATIVE): the core rules of the `pcc` proof
+checker, `mlttPTS` with a universe fitting every higher universe.  Without cumulativity the rules
+are exactly `mlttPTS`; with it they derive more; a type that fits another has fewer members in
+the reading of types of `Start/MLTTPTSNormal.lean`, and so **every term typed in the cumulative
+hierarchy has a normal form**, for all universes at once. -/
+
+#check @MLTT.Cumulative.pars_iff_reduces
+#check @MLTT.Cumulative.typed_alike_iff
+#check @MLTT.Cumulative.valid_alike_iff
+#check @MLTT.Cumulative.HasType.cumulative
+#check @MLTT.Cumulative.typed_sort_zero_two
+#check @MLTT.Cumulative.not_hasType_sort_zero_two
+#check @MLTT.Cumulative.fits_into
+#check @MLTT.Cumulative.fundamental
+#check @MLTT.Cumulative.typed_wn
+#check @MLTT.Cumulative.cumulative_weaklyNormalizing
 
 /-! ### M31: bridges between the parts of the library
 

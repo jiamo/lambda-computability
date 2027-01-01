@@ -9727,11 +9727,12 @@ tasks:
 
   - id: M34-PCC-ANCHOR-CUMULATIVE
     priority: P2
-    status: TODO_NEEDS_DESIGN
+    status: DONE_STRONG
     track: anchor/pcc-proof
     title: "Lean anchor for the proved core of the pcc proof checker: the cumulative PTS (sorts ℕ, axioms l : l+1, rules max, universe inclusion and Π-codomain subtyping) is weakly normalizing, all universes at once"
+    terminal_statement: "Start/MLTTPTSCumulative.lean, namespace MLTT.Cumulative.  Rules: At, Typed F (conversion through a relation F), Valid F, Fits (common reduct; sort n below sort m for n ≤ m; products with a common reduct of the domains and fitting codomains).  typed_alike_iff (hΓ : ValidContext mlttPTS Γ) : Typed Alike Γ M A ↔ HasType mlttPTS Γ M A; valid_alike_iff : Valid Alike Γ ↔ ValidContext mlttPTS Γ; HasType.cumulative : HasType mlttPTS Γ M A → Typed Fits Γ M A; typed_sort_zero_two : Typed Fits [] (sort 0) (sort 2); not_hasType_sort_zero_two : ¬ HasType mlttPTS [] (sort 0) (sort 2); fits_into (h : Fits a c) : ∀ σ, Means U n (a.subst σ) P → Means U n' (c.subst σ) Q → ∀ t, P t → Q t; typed_wn (hΓ : Valid Fits Γ) (h : Typed Fits Γ M A) : WeaklyNormalizing M ∧ WeaklyNormalizing A; cumulative_weaklyNormalizing; pars_iff_reduces : ReflTransGen Parallel a b ↔ Reduces a b.  That Typed Fits is the system of pcc/proof/rules_typing.py and rules_fits.py is by reading the two definitions side by side; no tool checks it."
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Needs design: the library has no cumulative PTS (PureTypeSystem has a conversion rule only). Define the system of pcc/proof/rules_typing.py and rules_fits.py in Lean (Typed with a Convert rule through Fits: common reduct, Sort n ≤ Sort m for n ≤ m, Π with convertible domains and fitting codomains), prove that its non-cumulative fragment is mlttPTS, and carry the Tait predicate of M30-UNIFY-PTS-ANNOT over with closure under Fits (pcc: fits_into). pcc proves this per finite number of universes (rules_normal.py: ground, taller, halts_so_high); the Lean statement is for all universes at once and is the external check of that proof."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M30-UNIFY-PTS-ANNOT

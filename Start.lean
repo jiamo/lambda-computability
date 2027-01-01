@@ -968,6 +968,7 @@ import Start.MLTTFullRed
 import Start.MLTTNormalize
 import Start.MLTTPTS
 import Start.MLTTPTSNormal
+import Start.MLTTPTSCumulative
 import Start.BridgeComputability
 import Start.BridgeMinsky
 import Start.BridgeStlc

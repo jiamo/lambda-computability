@@ -22,7 +22,9 @@ Without cumulativity this is `MLTT.mlttPTS` of `Start/MLTTPTS.lean`.
 | `rules_reduction.confluence` | `Reduces.confluent` (absorbed PTS development) |
 | `rules_typing.typed_pars` (subject reduction) | PTS subject reduction |
 | `rules_consistent.nothing_proves_all`, per number of universes | `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT |
-| `rules_normal.typed_halts`, per number of universes | `MLTT.PTSNormal.mlttPTS_weaklyNormalizing` (`Start/MLTTPTSNormal.lean`), for all universes, without cumulativity |
+| `rules_typing.Typed`, `Valid`, `At`; `rules_fits.Fits` | `MLTT.Cumulative.Typed Fits`, `Valid Fits`, `At`, `Fits` (`Start/MLTTPTSCumulative.lean`) |
+| `rules_normal.fits_into` | `MLTT.Cumulative.fits_into` |
+| `rules_normal.typed_halts`, `halts_so_high`, per number of universes | `MLTT.Cumulative.typed_wn`, for all universes; without cumulativity `MLTT.PTSNormal.mlttPTS_weaklyNormalizing` (`Start/MLTTPTSNormal.lean`) |
 | `rules_canonical.canonical`, `closed_function`, `nothing_proves_falsity` | `MLTT.canonicity`, `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT with ℕ |
 | `rules_decide.decide`, `check` | `coc_decidableTyping` (`Start/CoCInfer.lean`), `typeCheck_decidable` (`Start/MLTTCheckDecide.lean`), for other systems |
 
@@ -88,9 +90,9 @@ defined for all levels by recursion on the level. The same argument then gives
 
 This was done on 2027-01-01 in `Start/MLTTPTSNormal.lean`
 (`MLTT.PTSNormal.mlttPTS_weaklyNormalizing`, `mlttPTS_stronglyNormalizing`, `annotationWN`);
-the details are in `docs/goal/evidence/M30-MLTT.md`. The Lean system has no cumulativity, so
-it is the pcc system without the rule `Sort n ≤ Sort m`; that rule is
-`M34-PCC-ANCHOR-CUMULATIVE`.
+the details are in `docs/goal/evidence/M30-MLTT.md`. `mlttPTS` has no cumulativity, so it is
+the pcc system without the rule `Sort n ≤ Sort m`; the system with that rule is in
+`Start/MLTTPTSCumulative.lean` (last section of this file).
 
 This is also why a Lean proof is worth having even though pcc checks its own: a checker that
 proves itself correct gives no assurance if the checker is wrong, and a statement for all
@@ -99,9 +101,70 @@ universes is out of its reach. Lean is a different kernel and a stronger logic.
 ## Open, as board rows
 
 - `M30-UNIFY-PTS-ANNOT`: done on 2027-01-01 (`Start/MLTTPTSNormal.lean`).
-- `M34-PCC-ANCHOR-CUMULATIVE`: define the cumulative system in Lean and prove the same for it.
+- `M34-PCC-ANCHOR-CUMULATIVE`: done on 2027-01-01 (`Start/MLTTPTSCumulative.lean`), section
+  below.
 - `M34-PCC-ANCHOR-DECIDE`: decidability of inference and checking for it, unconditionally.
 
 Open in pcc, not tracked here: strong normalization; a bound on the universes a derivation
 needs in terms of the term alone; the rules the proved core leaves out (η, inductive families,
 case trees, level parameters, numerals); a proof that `kernel.py` implements the proved rules.
+
+## 2027-01-01 — the cumulative system in Lean (`M34-PCC-ANCHOR-CUMULATIVE`)
+
+`Start/MLTTPTSCumulative.lean`, namespace `MLTT.Cumulative`.
+
+The rules are written after `pcc/proof/rules_typing.py` and `rules_fits.py`, one constructor for
+one constructor:
+
+| pcc | Lean |
+| --- | --- |
+| `Here`, `There` | `At.here`, `At.there` |
+| `OfVar`, `OfSort`, `OfProd`, `OfLam`, `OfApp`, `Convert` | `Typed.var`, `sort`, `prod`, `lam`, `app`, `convert` |
+| `Empty_`, `More` | `Valid.nil`, `Valid.more` |
+| `Same`, `Grow`, `Follow` | `Fits.same`, `grow`, `follow` |
+| `Alike` (`Meet`) | `Alike` (`Relation.Join Reduces`) |
+| `Pars` (closure of `Par`) | `Reduces`; `pars_iff_reduces` relates it to the closure of `Parallel`, whose rules are those of `Par` |
+| `larger`, `Small n m` | `max`, `n ≤ m` |
+
+`Typed` takes the relation of the conversion rule as a parameter, so that the system without
+cumulativity is the same inductive type at another relation.
+
+Results:
+
+* **`typed_alike_iff`**: in a valid context, `Typed Alike Γ M A ↔ HasType mlttPTS Γ M A`.
+  `valid_alike_iff` is the same for contexts. One direction needs renaming for `Typed`
+  (`Typed.rename`) and the inversion of a product (`Typed.pi_inv`), because the PTS has a
+  weakening rule and its abstraction rule carries the typing of the product.
+* **`HasType.cumulative`**: derivations of `mlttPTS` are derivations of the cumulative system.
+  The converse fails: `typed_sort_zero_two` and `not_hasType_sort_zero_two` (through the
+  absorbed `HasType.type_unique_of_functional`).
+* **`fits_into`**: if `a` fits `c`, then under every substitution every member of `a` is a member
+  of `c`, whatever the levels of the two readings. The `Grow` case is `U_mono`; the `Follow`
+  case uses the induction hypothesis at the substitution extended by the argument.
+* `fundamental`: the fundamental lemma for `Typed Fits`. The abstraction rule of pcc carries
+  typings of the domain and of the codomain, so the reading of the product is built from them
+  (`means_pi`) instead of being taken from a typing of the product.
+* **`typed_wn`**, **`cumulative_weaklyNormalizing`**: every term typed in a valid context, and
+  its type, have normal forms.
+
+What this does and does not give pcc:
+
+* pcc proves `typed_halts` for each number of universes separately. The Lean theorem has no such
+  bound. It is the statement that pcc's `Norm[Empty]` hypothesis in `rules_decide.py` asks for.
+* The correspondence between the Python definitions and the Lean ones is by reading them side by
+  side. No tool checks it.
+* Strong normalization is not claimed for the cumulative system: `weak_implies_strong` is about
+  pure type systems.
+
+Local checks on 2027-01-01 (single files against the existing oleans, with the options of
+`lakefile.toml`; the olean of `Start.MLTTPTSNormal` was written to a scratch directory):
+
+* `Start/MLTTPTSCumulative.lean`: exit 0, no output.
+* `#print axioms`: `typed_wn` and `cumulative_weaklyNormalizing` depend on `propext`,
+  `Classical.choice`, `Quot.sound`; `typed_alike_iff` and `not_hasType_sort_zero_two` on
+  `propext`, `Quot.sound`.
+* The `#check` lines added to `Start/Capstones.lean` were checked in a scratch copy of the
+  module.
+
+`lake build --wfail` was not run locally; it is left to CI. CI was green for the previous commit
+(`068dd06`, `Start/MLTTPTSNormal.lean`).
