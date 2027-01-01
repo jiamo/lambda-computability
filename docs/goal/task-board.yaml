@@ -9747,12 +9747,12 @@ tasks:
       - "lake build --wfail"
 
   - id: M34-PCC-ANCHOR-DECIDE
-    priority: P2
+    priority: P3
     status: TODO_NEEDS_DESIGN
     track: anchor/pcc-proof
     title: "Lean anchor for pcc's decision procedure: least types exist and type inference and checking are decidable for the cumulative PTS"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Needs design, after M34-PCC-ANCHOR-CUMULATIVE: state in Lean what pcc/proof/rules_decide.py proves under a normalization hypothesis (alike_decided, fits_decided, decide with least types, check; pcc commit a3b5c7cc9c) and discharge the hypothesis by the all-universes normalization theorem, which pcc cannot do in one proof. Related host results for other systems: Start/CoCInfer.lean (coc_decidableTyping), Start/MLTTCheckDecide.lean (typeCheck_decidable, Shape fragment), Start/MLTTDecide.lean (TyEq.decidable, DEq.decidable). Also open on the pcc side and named there: a bound on the universes a derivation needs in terms of the term alone."
+    open_boundary: "Deferred on 2027-01-01 by the maintainer's priority: this repository now supports the pcc proof checker, which stands on its own and does not use Lean.  pcc proves its decision procedure itself (pcc/proof/rules_decide.py), so this row would add a second check of a theorem pcc already has and nothing pcc can use.  Kept for the record.  Needs design, after M34-PCC-ANCHOR-CUMULATIVE: state in Lean what pcc/proof/rules_decide.py proves under a normalization hypothesis (alike_decided, fits_decided, decide with least types, check; pcc commit a3b5c7cc9c) and discharge the hypothesis by the all-universes normalization theorem, which pcc cannot do in one proof. Related host results for other systems: Start/CoCInfer.lean (coc_decidableTyping), Start/MLTTCheckDecide.lean (typeCheck_decidable, Shape fragment), Start/MLTTDecide.lean (TyEq.decidable, DEq.decidable). Also open on the pcc side and named there: a bound on the universes a derivation needs in terms of the term alone."
     milestone: M34
     depends_on:
       - M34-PCC-ANCHOR-CUMULATIVE
