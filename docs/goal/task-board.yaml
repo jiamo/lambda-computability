@@ -9948,11 +9948,11 @@ tasks:
 
   - id: M34-PCC-ETA-LIFT
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: recover computational heads of typed terms from comparison paths"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "A comparison path can remove lambdas, including labels. Prove that for a typed term its endpoint is reached by ordinary computation followed by pure shortening. At universe types rule out the lambda case and recover product, number and sort heads in the original syntax."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-TRANSPORT
@@ -9966,11 +9966,11 @@ tasks:
 
   - id: M34-PCC-ETA-SHORT
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: decide comparison on normal types"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Compute the eta-short comparison copy of a normal term, prove reachability and stability, and use confluence for the negative direction."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-LIFT
@@ -10006,7 +10006,7 @@ tasks:
     track: support/pcc-proof
     title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "The semantic transport obstruction is closed. M34-PCC-ETA-LIFT, M34-PCC-ETA-SHORT and M34-PCC-ETA-CONVERSION track the remaining typed inversion, comparison algorithm and integration with the earlier theorems and the actual inference path."
+    open_boundary: "Typed head recovery and the executable equality decision are proved. M34-PCC-ETA-CONVERSION still has to integrate the comparison into fitting, inference and their metatheory and pass the original g q regression."
     milestone: M34
     depends_on:
       - M34-PCC-ETA-CONVERSION

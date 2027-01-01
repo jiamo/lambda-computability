@@ -510,3 +510,24 @@ computing from the index. That family returns Num at zero and a product at
 a successor. The negative control removes the relation between readings.
 No native checks, runtime build, full suite, CI or local lake build ran.
 Integration of the proved equality into inference is still pending.
+
+## 2027-01-01 — typed head recovery and decidable comparison
+
+In pcc `e906938a2d` (`M34-PCC-ETA-LIFT`), `lift_path` recovers ordinary
+parallel computation on the original typed syntax followed by pure
+shortening. A type cannot end in a lambda, so universe, number and product
+heads are exposed by actual computation. The product retains its original
+annotations. Check and export accepted 424 declarations across eight
+modules. Recheck accepted 472. Three tests passed.
+
+In pcc `79442facbc` (`M34-PCC-ETA-SHORT`), `short_path` certifies the
+executable comparison copy. Freshness is tested by dropping and shifting
+back. A normal input gives a stable output, so confluence rules out
+equality between distinct outputs. `ext_decided` provides either the
+evidence or the refutation. Check and export including the existing
+decision accepted 1,006 declarations across 16 modules. Independent
+recheck accepted 1,225. All 23 tests in `test_rules_short_normal.py` and
+`test_decide.py` passed, including capture, nested shortening and a
+distinct function index. Both runs used macOS arm64 CPython 3.15.3,
+without native tests, runtime build, full suite, CI or a local lake build.
+The original fitting and inference integration is tracked separately.
