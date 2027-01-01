@@ -757,3 +757,29 @@ No equivalence proof for the entire Python kernel is claimed.
   state regenerated. There was no runtime build, native test run,
   bootstrap, full suite, CI run or local lake build. No GC file, runtime
   source or GC task was changed by this work. The proofs use pcc alone.
+
+## 2027-01-01 — from fixed record instances to declarations
+
+Design at pcc `f1ca2973c4`. The existing instance checker verifies a
+carrier and a supplied list of projection bodies. These inputs do not
+say whether a declaration was recursive or part of a mutual group.
+First isolate that difference with one field. Use a type-valued first
+field and a second field of that type to isolate dependency.
+
+Split the running decision at the kernel's existing signature boundary.
+The kernel supplies checked constructor shapes, level instances and the
+occurrence of the family in normalized binder domains. Prove the record
+eligibility test and run that implementation in the kernel. For projection,
+open all parameters and then exactly the fields preceding the requested
+position. Prove the traversal independently of how a closure is evaluated
+and use it in the live kernel. Retain the separate certificate checker.
+
+In the proved calculus, check a parameter telescope and a field telescope
+over it. Instantiate fields by simultaneous substitution. Model a fresh
+record by the bound variables of the opened telescope, deriving their
+typing from that context. Connect the type computed by the traversal
+to those typings, then derive reconstruction and use under dependent
+binders for the declaration. These gates are tracked by
+`M34-PCC-RECORD-DECL-GAP`, `-ELIGIBLE`, `-PREFIX`, `-PROJECTION`
+and `-DECLARATION`. Only source inspection and board validation have
+been performed for this design. No proof, runtime, GC or lake build ran.
