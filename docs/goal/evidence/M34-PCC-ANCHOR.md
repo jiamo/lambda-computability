@@ -484,3 +484,29 @@ in three modules. Recheck accepted 166. All five guarded tests of
 executing the joins in both directions. No runtime build, native tests,
 full suite, CI or local lake build ran. Embedding the original rules and
 connecting conversion to inference remain separate obligations.
+
+## 2027-01-01 — general transport through computing families
+
+pcc `8b127a1a8a` (`rules_erasure.py`) proves that erasure commutes with
+substitution and takes the original computation into the confluent
+comparison. It reflects equality at a fresh argument, separates blocked
+heads from products, universes and numbers, and inverts products. Check and
+export covered 275 declarations, independent recheck 289, and three tests
+passed.
+
+In pcc `5396498854`, `rules_eta_transport.py` discharges all fresh arguments
+of Seen. Comparison equality is substitutive even under a computing head.
+`ext_meaning` transfers a member between arbitrary interpretations of two
+such types. For products it uses domain equality backwards and result
+equality after substituting the argument. `transport` gets the target
+interpretation from its typing, Within and Filled. It requires no neutrality
+or equality-respecting premise on the substituted function. This suffices
+without constructing a second tower for pairs of substitutions.
+
+On macOS arm64 CPython 3.15.3, check and export covered 1,059 declarations
+in 18 modules. Independent recheck accepted 1,291. Five tests passed
+including transfer of zero after substituting a constant and a family
+computing from the index. That family returns Num at zero and a product at
+a successor. The negative control removes the relation between readings.
+No native checks, runtime build, full suite, CI or local lake build ran.
+Integration of the proved equality into inference is still pending.

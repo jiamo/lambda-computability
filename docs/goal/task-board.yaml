@@ -9912,11 +9912,11 @@ tasks:
 
   - id: M34-PCC-ETA-ERASURE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: map observed equality to a substitutive equality on the comparison copy"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Prove that erasure commutes with substitution, old beta paths embed, and agreeing after fresh applications implies extensional equality. Show disjointness of observable type heads and invert products."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-DIAMOND
@@ -9930,11 +9930,11 @@ tasks:
 
   - id: M34-PCC-ETA-TRANSPORT
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: transport family membership after substituting a computing head"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "For an IndexAgreement in a valid context, interpret Q f and Q g under the same substitution satisfying Filled, with derivations within the tower. Prove that any member of the first reading is a member of the second without assuming Stuck of the substituted head. The blocker is checked in rules_eta_index.replacement_computes. Start at the lambda case: substitute the two related arguments into its body, prove that the two resulting type readings respect the relation and then use beta. The product case of rules_normal.same_meaning currently uses a single argument on both sides. A relation between the two substitutions is needed for the result types. Keep the negative control for distinct indices."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-ERASURE
@@ -9946,17 +9946,71 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
-  - id: M34-PCC-ETA
+  - id: M34-PCC-ETA-LIFT
     priority: P1
-    status: BLOCKED
+    status: TODO_READY
     track: support/pcc-proof
-    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    title: "pcc proof: recover computational heads of typed terms from comparison paths"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Typed comparison is designed and checked through products of the normalized common type, and the indices of a given neutral family can be compared. Blocked on M34-PCC-ETA-TRANSPORT. A legal substitution can make Q compute (rules_eta_index.replacement_computes), so the current transport lemma cannot justify changing Convert. The old Fits provably rejects Q (lambda x: f x) against Q f for neutral variables and a normal domain (old_fitting_fails). After general transport, extend comparison through dependent neutral spines, prove product inversion, soundness and completeness, and integrate with Fits and Typed. Recheck preservation, normalization and consistency, canonicity, the decision, its tower bound and quick completeness for the new conversion. test_only_the_kernel_equates_a_function_with_its_expansion still separates the two checkers on the whole application. Record eta is outside this core."
+    open_boundary: "A comparison path can remove lambdas, including labels. Prove that for a typed term its endpoint is reached by ordinary computation followed by pure shortening. At universe types rule out the lambda case and recover product, number and sort heads in the original syntax."
     milestone: M34
     depends_on:
       - M34-PCC-ETA-TRANSPORT
-    rank: 3439
+    rank: 3441
+    exit_criteria:
+      - "A checked lifting theorem, including recursor, beta and eta overlap cases, and inversion for well typed types."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-ETA-SHORT
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: decide comparison on normal types"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Compute the eta-short comparison copy of a normal term, prove reachability and stability, and use confluence for the negative direction."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-LIFT
+    rank: 3442
+    exit_criteria:
+      - "A checked procedure accepting exactly the extensionally equal normal terms, including applications below a neutral head."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-ETA-CONVERSION
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: integrate extensional fitting with core typing and inference"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Use comparison equality at product domains and between types. Recheck renaming, substitution, reduction, normalization, consistency, canonicity, the decision and quick inference. Keep the original inference entry point and exercise the full g q application plus a distinct index control."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-SHORT
+    rank: 3443
+    exit_criteria:
+      - "Both checkers accept the original application at the same type and reject distinct indices, with the theorems rechecked for the new conversion."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-ETA
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "The semantic transport obstruction is closed. M34-PCC-ETA-LIFT, M34-PCC-ETA-SHORT and M34-PCC-ETA-CONVERSION track the remaining typed inversion, comparison algorithm and integration with the earlier theorems and the actual inference path."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-CONVERSION
+    rank: 3449
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
     required_gates:
