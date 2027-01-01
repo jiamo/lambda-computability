@@ -844,3 +844,41 @@ runtime or lake builds, GC work, full suite or CI. Two follow-up gates
 track the occurrence test on core terms and specialization of the
 field context at actual arguments. Their results feed the declaration
 checker.
+
+## 2027-01-01 — specialization and general declaration admission
+
+pcc `d0a27be15b` specializes each successive field domain under an extra
+binder. The substitution yields a valid context and retains all actual
+arguments, including their free variables, in order. The projections
+are fresh and independent of the instantiating substitution. Three tests
+passed. Check and export covered 1,010 declarations over 23 modules,
+independent recheck 1,158.
+
+In pcc `72e15e8c01`, the constructor's family variable has index i under
+the first i binders. Replacing that variable alone by a closed term
+is a test for occurrence. Its absence is proved equivalent to invariance
+under any two substitutions that agree away from the family position.
+The test runs on actual normal forms from the typed telescope. Confluence
+shows a different normalization witness cannot change the answer. The
+same qualification program as the live kernel consumes the resulting
+facts. Eleven tests passed including references below binders, shadowing
+and the recursive one-field witness. Check and export covered 1,247
+declarations over 29 modules, independent recheck 1,456.
+
+pcc `86f398359d` builds the family header from its declared parameters
+at the given level. It checks the field universe bound and computes the
+height for declaration eligibility. Applying an admitted declaration
+checks the actual arguments and carrier, and derives projection and
+typed reconstruction for arbitrary consumers in the open context.
+The four projection types agreed with the kernel and independent reader
+for two choices of the family argument. Six tests passed. Check and
+export covered 1,275 declarations over 31 modules, recheck 1,504.
+
+The runs above used macOS arm64 CPython 3.15.3, no native tests, GC work,
+runtime build, full suite, CI or lake build. The next check applies
+this result to explicit constructor values in the open context.
+
+The scope of `M34-PCC-RECORD-DECLARATION` is qualification and projection
+typing at a chosen level instance. Ordinary inductive header and strict
+positivity checks remain the responsibility of the running kernel.
+`M34-PCC-RECORD-VALUES` records the constructor comparison separately.

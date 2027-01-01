@@ -10262,11 +10262,11 @@ tasks:
 
   - id: M34-PCC-RECORD-OCCURRENCE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: establish nonrecursion from the domains of a core declaration"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Compute the occurrence inputs from core binder domains with the family variable shifted under each binder. Prove independence of the family slot precisely for accepted domains."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-ELIGIBLE
@@ -10279,11 +10279,11 @@ tasks:
 
   - id: M34-PCC-RECORD-SPECIALIZE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: specialize the open record telescope at actual parameters"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Prove validity of the specialized field context and transport of projection and reconstruction through any checked parameter binding."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-PROJECTION
@@ -10296,11 +10296,11 @@ tasks:
 
   - id: M34-PCC-RECORD-DECLARATION
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: lift record eta from an instance to a checked parameterized declaration"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Instantiate a checked declaration and derive reconstruction and dependent use for arbitrary legal parameters. Compare with the actual kernel on dependent fields and invalid declarations."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-OCCURRENCE
@@ -10308,6 +10308,23 @@ tasks:
     rank: 3467
     exit_criteria:
       - "Rechecked pcc proofs for a general admitted declaration and executed tests covering specialization, record eta and projection types."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run the focused kernel and proof tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-RECORD-VALUES
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: check constructed values and record comparison at an admitted declaration"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Connect a legal parameter application to constructor checking and equality with the fresh record in its open context. Derive reconstruction for any checked argument row and reject reordered, missing and changed fields."
+    milestone: M34
+    depends_on:
+      - M34-PCC-RECORD-DECLARATION
+    rank: 3468
+    exit_criteria:
+      - "The fresh record and explicit constructors use the same dependent domains. Prove projection and reconstruction for all checked rows, decide equality at the computed height and compare against kernel examples."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run the focused kernel and proof tests and check, export and independently recheck the corresponding proof modules"
