@@ -9840,11 +9840,11 @@ tasks:
 
   - id: M34-PCC-ETA-COMPARE
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: decide agreement after one fresh application at a common product"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Prove that AtProduct is an equivalence on typed functions, is stable under renaming and substitution, and can be decided in the original tower without an extra universe. Run the decision on the arguments of the neutral family in the kernel comparison and on distinct functions."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-EXPANSION
@@ -9856,17 +9856,35 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
+  - id: M34-PCC-ETA-RESULTS
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: follow successive function results at the common type"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Normalize the common type and observe one fresh variable per leading product. Prove that these observations halt at the original tower height and decide their agreement, including when a product becomes visible only under reduction."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-COMPARE
+    rank: 3432
+    exit_criteria:
+      - "An independently rechecked decision at arbitrary product depth and tests that need two fresh variables, a type redex, and a rejection."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
   - id: M34-PCC-ETA
     priority: P1
     status: TODO_READY
     track: support/pcc-proof
     title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Use typed comparison at a common type, retaining Par for beta and number computation. M34-PCC-ETA-EXPANSION covers one observation and M34-PCC-ETA-COMPARE is its decision. Missing: recursive comparison of results and congruence for neutral applications Q f and Q g in dependent spines, including type transport in later arguments. Prove conversion and product inversion, soundness and completeness of comparison against typed equality, and integrate it into Fits and Typed. Repeat preservation, the model and normalization, consistency, canonicity, decision, totality and quick completeness for the new rules. Keep the existing kernel comparison test and make both checkers accept its whole application. Record eta is outside the core."
+    open_boundary: "Use typed comparison at a common type, retaining Par for beta and number computation. M34-PCC-ETA-EXPANSION covers one observation and M34-PCC-ETA-COMPARE decides it. Next M34-PCC-ETA-RESULTS. Missing: congruence for neutral applications Q f and Q g in dependent spines, including type transport in later arguments. Prove conversion and product inversion, soundness and completeness of comparison against typed equality, and integrate it into Fits and Typed. Repeat preservation, the model and normalization, consistency, canonicity, decision, totality and quick completeness for the new rules. Keep the existing kernel comparison test and make both checkers accept its whole application. Record eta is outside the core."
     milestone: M34
     depends_on:
-      - M34-PCC-ETA-COMPARE
-    rank: 3432
+      - M34-PCC-ETA-RESULTS
+    rank: 3433
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
     required_gates:

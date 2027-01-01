@@ -388,3 +388,18 @@ canonicity and AbstractLob included all the new decision proofs (1,100
 declarations in 18 modules). The independent recheck accepted 1,344.
 The rebase added unrelated GC proofs. No full suite, native checker,
 runtime build, CI or local lake build ran.
+
+## 2027-01-01 — typed comparison at a single product (`M34-PCC-ETA-COMPARE`)
+
+pcc `6679893b27` proves reflexivity on typed functions, symmetry, transitivity,
+renaming and substitution for AtProduct. The typing of the product gives the
+domain typing for extending the context. In the same tower, both fresh
+applications halt and their common reduct is decidable. `at_height` takes
+the maximum height of the given context and the two derivations.
+
+On macOS arm64 under CPython 3.15.3, check and export of `rules_eta_compare.py`
+covered 916 declarations in 14 modules, recheck accepted 1,132. Guarded
+`test_rules_eta_compare.py` passed 4 tests including the two arguments of Q
+in the separating example, a dependent result and distinct functions.
+The final application in that example still needs conversion under Q.
+No full suite, runtime build, native check, CI or local lake build ran.
