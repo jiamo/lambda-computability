@@ -962,3 +962,34 @@ The five `M34-PCC-INDUCTIVE-*` rows track this phase. General inductive
 admission also needs universe, header and result typing. This design
 targets the strict positivity part. Only source inspection and board
 validation have run for this entry. No runtime, GC, CI or lake build ran.
+
+## 2027-01-01 — From a record counterexample to group positivity
+
+* `M34-PCC-INDUCTIVE-GAP` · pcc `381ad8603b`. Before changing the
+  declaration checker, `test_rules_inductive_gap.py` compared the same
+  two typed inputs at `60cbad7124`. Both failed record admission.
+  `Kernel.add_data` accepted `roll : D → D` and rejected
+  `bad : (D → D) → D`, with full rollback and successful certificate
+  replay for the accepted declaration. This isolates a coverage gap
+  between record and inductive admission. The independent checker agrees
+  with the kernel. `rules_inductive_gap.py` proves both exclusions.
+* `M34-PCC-INDUCTIVE-STRICT` · pcc `89b6129e9b`. For each normalized
+  field view, `rules_strict.sound` and `complete` relate a Boolean
+  computation to pointwise conditions on domains, heads, every parameter
+  and every index. A nested argument needs permission at that position,
+  target-free kind domains, a final sort and a strict result. The tests
+  include removing the uniform-parameter test and checking that the
+  proof no longer passes.
+* `M34-PCC-INDUCTIVE-PARAMETERS` · pcc `3891b9f10a`.
+  `rules_strict_group.decide` and `infer` decide the constructor group
+  and shared parameter judgments over these observations. A single
+  sibling, result index or later header binder can defeat a permission,
+  including a header with no constructors.
+
+On macOS arm64, host CPython 3.15.3, the three targeted pytest files
+passed 1, 23 and 5 tests respectively. For each corresponding module,
+`python -m pcc.proof check`, `export` and `python -m pcc.proof.recheck`
+passed (checked/rechecked declaration counts 1250/1459, 190/187 and
+208/208). Board validation and rendering ran. Kernel integration and
+the derivation from typed core inputs have their own rows. No native
+build, GC work, full suite, CI or lake build ran here.

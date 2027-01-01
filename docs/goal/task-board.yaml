@@ -10331,11 +10331,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-GAP
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: separate inductive admission from record qualification"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Find a minimal constructor that the record decision cannot admit and a negative field that general recursion must still reject."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-DECLARATION
@@ -10348,11 +10348,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-STRICT
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: decide strict positivity for constructor field observations"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Prove the field criterion for products, neutral parameters, group references and higher-order uses through previously admitted families."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-GAP
@@ -10365,11 +10365,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-PARAMETERS
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: infer positive parameter positions over mutual groups"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Check every field, later header domain and result index. A sibling can invalidate a proposed positive parameter position."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-STRICT

@@ -504,9 +504,9 @@
 | 3466 | `M34-PCC-RECORD-SPECIALIZE` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-PROJECTION | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3467 | `M34-PCC-RECORD-DECLARATION` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-OCCURRENCE, M34-PCC-RECORD-SPECIALIZE | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3468 | `M34-PCC-RECORD-VALUES` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-DECLARATION | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
-| 3471 | `M34-PCC-INDUCTIVE-GAP` | `P1` | `TODO_READY` | M34-PCC-RECORD-DECLARATION | docs/goal/evidence/M34-PCC-ANCHOR.md | Find a minimal constructor that the record decision cannot admit and a negative field that general recursion must still reject. |
-| 3472 | `M34-PCC-INDUCTIVE-STRICT` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-GAP | docs/goal/evidence/M34-PCC-ANCHOR.md | Prove the field criterion for products, neutral parameters, group references and higher-order uses through previously admitted families. |
-| 3473 | `M34-PCC-INDUCTIVE-PARAMETERS` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-STRICT | docs/goal/evidence/M34-PCC-ANCHOR.md | Check every field, later header domain and result index. A sibling can invalidate a proposed positive parameter position. |
+| 3471 | `M34-PCC-INDUCTIVE-GAP` | `P1` | `DONE_STRONG` | M34-PCC-RECORD-DECLARATION | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3472 | `M34-PCC-INDUCTIVE-STRICT` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-GAP | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
+| 3473 | `M34-PCC-INDUCTIVE-PARAMETERS` | `P1` | `DONE_STRONG` | M34-PCC-INDUCTIVE-STRICT | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
 | 3474 | `M34-PCC-INDUCTIVE-KERNEL` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-PARAMETERS | docs/goal/evidence/M34-PCC-ANCHOR.md | Feed normalized observations into the proved decisions from the kernel. Keep independent checking and failure diagnostics. |
 | 3475 | `M34-PCC-INDUCTIVE-CORE` | `P1` | `TODO_READY` | M34-PCC-INDUCTIVE-KERNEL | docs/goal/evidence/M34-PCC-ANCHOR.md | Derive the direct and functional recursive cases from the same core declaration syntax used by the record witness. Produce a decision at the computed tower height. |
 | 3460 | `M34-PCC-GC-PACING` | `P1` | `DONE_STRONG` | - | docs/goal/evidence/M34-PCC-ANCHOR.md |  |
