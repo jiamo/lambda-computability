@@ -1291,3 +1291,42 @@ They do not assert a model in all set-theoretic universes or completeness
 of the machine. Both test files ran under the guarded CPython 3.15.3
 runner on macOS arm64. Board validation and rendering ran. No native,
 GC, runtime, full suite, CI or lake build ran.
+
+## 2027-01-01 — Machine simulation at the observation boundary
+
+* pcc `05df01feca`. `rules_locations` relates injectively numbered
+  signature entries and neutral levels to de Bruijn indices. The
+  address survives fresh extension. The scan over both sorts of address
+  agrees with substitution independence for all core terms. Given
+  normal quotations with reduction paths, `read_body` relates evaluation
+  in an extended environment to substitution for the binder. Three
+  tests compared actual levels, names and closure opening. Check and
+  export covered 1697 declarations, independent replay 2019.
+* pcc `4b0b50e98f`. `rules_simulation` proves strict verdict equality
+  through product flattening and nested arguments. Two-way coverage
+  allows repeated shared domains and different constructor orders.
+  Three tests passed including a mutation of the domain offset.
+  Check and export covered 242 declarations, independent replay 236.
+* pcc `097a722f44`. For an actual `Judgment`, `simulation` yields
+  equality of the group acceptance bit and every valid permission
+  bit. `quoted_hit` reduces paired occurrence checks to normalization
+  evidence. The eight integration tests captured the machine's
+  constructor views and permission inputs on the same raw declarations,
+  including a telescope with two binders, reordered siblings, repeated
+  domains and a dependent higher-order parameter. The first instrument
+  counted core calls as well. Limiting capture to the live declaration
+  corrected that measurement. Check and export covered 1869 declarations
+  in 49 modules, independent replay 2227.
+
+`INDUCTIVE-SIMULATION` and `INDUCTIVE-MACHINE` concern corresponding
+runs on the shared core. The assumptions are an injective naming and
+owner correspondence, the same declared arities and index positions,
+evaluation/quotation respecting reduction and binder opening, and
+primitive conversion respecting core conversion, including earlier
+permissions when entering a nested application. The relation on tables
+requires both directions of coverage and corresponding head and slot
+observations. It assumes no field or group outcome. This is a conditional
+simulation, not a verification of CPython or of the implementation of all
+external primitives. Native and runtime builds, full suite, GC, CI and
+lake build were not run. Focused tests used guarded CPython 3.15.3 on
+macOS arm64. Board validation and rendering ran.

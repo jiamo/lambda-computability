@@ -10586,11 +10586,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-MACHINE
     priority: P2
-    status: IN_PROGRESS
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: relate live machine observations to the checked core readings"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Correspondence to Python evaluation and quotation is exercised by differential tests. Prove a simulation for the shared core fragment that relates named signature entries, neutral levels and evaluated closures to the scoped terms used by extraction."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-EXTRACTION
@@ -10654,11 +10654,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-SIMULATION
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: preserve decisions across machine and core field observations"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Relate telescope flattening, normalized occurrence, level conversion and application to fresh neutrals, including higher-order slots."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-EXTRACTION
