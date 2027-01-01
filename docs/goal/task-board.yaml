@@ -10382,17 +10382,34 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-KERNEL
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: run the proved positivity rules in the live declaration checker"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Feed normalized observations into the proved decisions from the kernel. Keep independent checking and failure diagnostics."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-PARAMETERS
     rank: 3474
     exit_criteria:
       - "Live inductive admission and parameter inference call the proved programs. Compare with the certificate reader and test rollback on bad declarations."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-REFERENCES
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: check parameterized recursive references in normal core fields"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Distinguish the family variable applied to its own parameters from a changed argument. Carry the binder shift through every function and use the core conversion proof for eta."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-KERNEL
+    rank: 3475
+    exit_criteria:
+      - "Prove a direct and functional field criterion over core normal forms with uniform recursive calls, independence of domains and higher-order parameter conversion."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
@@ -10406,10 +10423,27 @@ tasks:
     open_boundary: "Derive the direct and functional recursive cases from the same core declaration syntax used by the record witness. Produce a decision at the computed tower height."
     milestone: M34
     depends_on:
-      - M34-PCC-INDUCTIVE-KERNEL
-    rank: 3475
+      - M34-PCC-INDUCTIVE-REFERENCES
+    rank: 3476
     exit_criteria:
       - "A checked decision on typed core declarations for the direct recursive fragment, with the original witness accepted and negative inputs rejected."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-CONSTRUCTORS
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: decide positivity of typed constructor lists in the core"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Lift the core decision for a single telescope to an arbitrary list of constructors sharing one header, including the empty and nullary cases."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-CORE
+    rank: 3477
+    exit_criteria:
+      - "A checked decision at one computed height that accepts a recursive multi-constructor family and refuses one bad constructor anywhere in its list."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"

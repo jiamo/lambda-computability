@@ -993,3 +993,40 @@ passed (checked/rechecked declaration counts 1250/1459, 190/187 and
 208/208). Board validation and rendering ran. Kernel integration and
 the derivation from typed core inputs have their own rows. No native
 build, GC work, full suite, CI or lake build ran here.
+
+## 2027-01-01 — Live strict positivity and direct core design
+
+`M34-PCC-INDUCTIVE-KERNEL` · pcc `084efa0725`. Constructor checking
+feeds normalized field scopes and result indices to
+`rules_strict_group.constructor`. Parameter inference traverses those
+same scopes for all siblings through `rules_strict_group.parameter`.
+The machine still opens binders, computes occurrences and conversion,
+and looks up earlier permissions. The error path describes a failed
+decision. It cannot admit anything. The separate reader is unchanged.
+
+The initial contrast passes after integration. Deliberately forcing a
+false refusal in the checked program produced the expected disagreement
+with independent replay. Seven integration cases include rollback,
+sibling index restrictions, higher-order slots, negative occurrences,
+a disappearing occurrence and a hand-written negative certificate.
+The guarded host regression run passed all 254 collected nodes across
+`test_kernel`, `test_kernel_strict`, `test_families`, `test_levels`,
+`test_elaborate`, `test_records`, `test_positive`,
+`test_rules_record_declaration`, `test_rules_record_values`,
+`test_rules_inductive_gap`, `test_rules_strict`, `test_rules_strict_group`
+and `test_recheck::test_the_second_checker_shares_no_code`.
+Joint check and export of `rules_strict_group`, `rules_positive` and
+`rules_inductive_gap` checked 1351 declarations in 33 modules. The
+independent reader rechecked 1556. Host CPython 3.15.3 on macOS arm64,
+with native provisioning disabled. No full suite, native, GC, CI or
+lake build ran.
+
+The core part will handle a family at its declared parameters under
+arbitrary field and function binders. Two additional rows isolate
+uniform reference conversion and lifting from one telescope to a list.
+These use a common unindexed family header. Indexed and mutually
+defined machine inputs already exercise the structural decisions, but
+their extraction from typed syntax and the semantic interpretation of
+all accepted fields remain outside this core fragment.
+
+Board validation and rendering were rerun with the new dependencies.
