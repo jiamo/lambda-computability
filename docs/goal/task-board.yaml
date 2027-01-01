@@ -10107,6 +10107,74 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
+  - id: M34-PCC-RECORD-GAP
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: locate the smallest record eta comparison missing from the core"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Check the one-field witness and the ordinary-function control. Document the encoding because core Term has no primitive record."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA
+    rank: 3455
+    exit_criteria:
+      - "The kernel recognizes a one-field rebuild and the old opaque encoding cannot derive conversion, even with function eta."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run the focused kernel and proof tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-RECORD-SCAN
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: certify the record comparison used by the running machine"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Decide exactly the field obligations at full arity, skipping parameters. Preserve the eligibility guard and verify both operand orders."
+    milestone: M34
+    depends_on:
+      - M34-PCC-RECORD-GAP
+    rank: 3456
+    exit_criteria:
+      - "A proved field comparison used at the live record branch with the independent rechecker retained."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run the focused kernel and proof tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-RECORD-FIELDS
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: interpret records by dependent field telescopes"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Prove projection after construction, rebuilding a neutral record, fieldwise equality and transport to consumers. Keep the common record and parameters fixed."
+    milestone: M34
+    depends_on:
+      - M34-PCC-RECORD-SCAN
+    rank: 3457
+    exit_criteria:
+      - "Checked projection and reconstruction laws at arbitrary nonempty arity with dependent field typing and comparison."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run the focused kernel and proof tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-RECORD-ETA
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: check record eta through a dependent family and actual inference"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Run the same one-field witness through the proved record rules, check a dependent use and reject changed, omitted or transposed fields."
+    milestone: M34
+    depends_on:
+      - M34-PCC-RECORD-FIELDS
+    rank: 3458
+    exit_criteria:
+      - "A pcc proof of record eta, the live decision and a checked use through core inference with agreement and rejection tests."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run the focused kernel and proof tests and check, export and independently recheck the corresponding proof modules"
+
   - id: M34-PCC-GC-PACING
     priority: P1
     status: DONE_STRONG

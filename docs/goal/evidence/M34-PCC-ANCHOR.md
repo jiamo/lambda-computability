@@ -599,3 +599,29 @@ provisioning flags were set to 1, `PCC_NO_AUTO_PCC1` and
   current state regenerated. No Lean proof dependency, local lake build,
   runtime build, native tests, full suite, bootstrap, CI run or GC work
   was part of this check.
+
+## 2027-01-01 — record eta design
+
+At pcc `9b452ea508`, `machine.py` compares a saturated constructor
+against a neutral by comparing its arguments after the parameters with
+the neutral's projections, in order. `kernel.py` marks a family only
+when it stands alone, has no indices, has one nonrecursive constructor
+and at least one field. Field types may depend on preceding fields.
+The standalone rechecker has its own implementation.
+
+The proved core has no record declaration, constructor or projection
+syntax. Treating them as ordinary opaque constants is a useful baseline
+and cannot justify a record equation. First compare a neutral variable
+with its reconstruction at a one-field record and run the ordinary
+function control. Then prove the field traversal and use it in the
+running comparison. Keep the recognizer and parameter instantiation at
+the signature boundary. Model an instance by its ordered fields under a
+fixed declaration, with projections on neutrals and constructor arguments
+on built values. Represent a dependent use by binding its field telescope
+in the core. Prove that rebuilding preserves every field and its dependent
+use, and exercise actual type inference. No eta rule for arbitrary pairs
+of functions is admissible.
+
+`M34-PCC-RECORD-GAP`, `-SCAN`, `-FIELDS` and `-ETA` track these gates.
+This entry records source inspection and design. No record experiment,
+proof check, native build, GC work or lake build was run for this entry.
