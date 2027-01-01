@@ -403,3 +403,23 @@ covered 916 declarations in 14 modules, recheck accepted 1,132. Guarded
 in the separating example, a dependent result and distinct functions.
 The final application in that example still needs conversion under Q.
 No full suite, runtime build, native check, CI or local lake build ran.
+
+## 2027-01-01 — successive function results (`M34-PCC-ETA-RESULTS`)
+
+pcc `df3dbe3a22`, `rules_eta_results.py`, checks AtType at a common type.
+Its normal form determines how many fresh applications to make. The two
+observations are then compared for beta equality. Each new variable and
+each result fit in the original tower. Normal form uniqueness gives the
+negative case for every possible witness. Renaming and substitution
+preserve agreement when the new type has a normal form, including when
+the substitution exposes another product. This relation has no structural
+comparison below a neutral head.
+
+On macOS arm64 under CPython 3.15.3, check and export covered 928 declarations
+in 14 modules. Independent recheck accepted 1,146. The first test run used
+a helper requiring the one-step comparison to agree with the kernel even
+on a two-step example. The corrected test observes its No directly and
+requires both the full comparison and the kernel to say Yes. The complete
+guarded rerun of `test_rules_eta_results.py` passed 4 tests, including a
+type that reduces to a product and distinct projections. No full suite,
+runtime build, native checker, CI or local lake build ran.

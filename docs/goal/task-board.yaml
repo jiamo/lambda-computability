@@ -9858,11 +9858,11 @@ tasks:
 
   - id: M34-PCC-ETA-RESULTS
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: follow successive function results at the common type"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Normalize the common type and observe one fresh variable per leading product. Prove that these observations halt at the original tower height and decide their agreement, including when a product becomes visible only under reduction."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-ETA-COMPARE
@@ -9874,17 +9874,35 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
+  - id: M34-PCC-ETA-INDEX
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: compare indices at a common neutral type family and test the model boundary"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Lift the typed comparison to indices of a family Q with type Prod(c, Sort(i)). Prove endpoint typing and semantic membership transport for a head that stays neutral. Exhibit the exact failing old conversion and the effect of replacing the head by a function."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-RESULTS
+    rank: 3433
+    exit_criteria:
+      - "A checked comparison of family indices, endpoint typings, membership transport for neutral heads and checked counterexamples for raw fitting and an unrestricted neutrality premise."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
   - id: M34-PCC-ETA
     priority: P1
     status: TODO_READY
     track: support/pcc-proof
     title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Use typed comparison at a common type, retaining Par for beta and number computation. M34-PCC-ETA-EXPANSION covers one observation and M34-PCC-ETA-COMPARE decides it. Next M34-PCC-ETA-RESULTS. Missing: congruence for neutral applications Q f and Q g in dependent spines, including type transport in later arguments. Prove conversion and product inversion, soundness and completeness of comparison against typed equality, and integrate it into Fits and Typed. Repeat preservation, the model and normalization, consistency, canonicity, decision, totality and quick completeness for the new rules. Keep the existing kernel comparison test and make both checkers accept its whole application. Record eta is outside the core."
+    open_boundary: "M34-PCC-ETA-RESULTS decides the comparison down the products of the normalized type, stopping at beta equality. M34-PCC-ETA-INDEX is the next step for Q f versus Q g. The general missing rule is application congruence under substitution, including conversion of the types of later dependent arguments. Establish comparison soundness, completeness and product inversion, then integrate into Fits and Typed. Repeat preservation, the model and normalization, consistency, canonicity, decision, totality and quick completeness for the new rules. Both checkers must accept the full application in the kernel comparison test. Record eta is outside the core."
     milestone: M34
     depends_on:
-      - M34-PCC-ETA-RESULTS
-    rank: 3433
+      - M34-PCC-ETA-INDEX
+    rank: 3434
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
     required_gates:
