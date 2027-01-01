@@ -10756,11 +10756,11 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-PRIMITIVES
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: derive checked evaluator primitives on the shared core"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Derive reduction and normality, fresh opening, occurrence and conversion without assuming the quoted path or a conversion oracle. Account for compact numerals."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-RAW-QUERY
@@ -10773,17 +10773,34 @@ tasks:
 
   - id: M34-PCC-INDUCTIVE-LIVE-PRIMITIVES
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: check actual machine observations against the proved operations"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Bridge live named constants, levels, compressed naturals, forced values, closures and conversion on the common language. Reject incorrect reported outputs."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-INDUCTIVE-PRIMITIVES
     rank: 3499
     exit_criteria:
       - "Replay actual live primitive calls and check the results through the proved interface on the original cases. Demonstrate refusal of changed quotes and conversion bits."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"
+
+  - id: M34-PCC-INDUCTIVE-RAW-EXAMPLES
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: replay the original formation misses and readbacks inside the proof language"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Prove the concrete low-fuel misses and recovered decisions by closed computation, including incorrect primitive claims."
+    milestone: M34
+    depends_on:
+      - M34-PCC-INDUCTIVE-LIVE-PRIMITIVES
+    rank: 3500
+    exit_criteria:
+      - "Check closed witnesses for both divergent constructors and a compact numeral. Demonstrate rejection of changed primitive claims and independently recheck the examples."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: run focused positivity tests and check, export and independently recheck the corresponding proof modules"

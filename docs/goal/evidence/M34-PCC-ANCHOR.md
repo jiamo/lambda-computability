@@ -1471,3 +1471,54 @@ pcc proof checker. The previous numeric API remains available as a
 bounded experiment. The new route requires no supplied search limits.
 No bound on host resources, full suite, CI, runtime build, full lake
 build, GC checks or release packaging is claimed.
+
+## 2027-01-02 — From assumptions on live primitives to checked observations
+
+* pcc `174a5c4fbb`, `rules_machine`. The operational steps cover the
+  nine term constructors. Closure application extends the saved
+  environment. Opening at a fresh level shifts it first. Evaluation
+  produces a reduction of the substituted source. Confluence with
+  the computed normal form completes forcing and subject reduction
+  types the result. No readback path or conversion oracle is an input
+  to execute. Three tests passed. Check and export covered 1736
+  declarations in 43 modules and independent recheck 2062.
+* pcc `2d54b4e1a7`, `rules_machine_quote`. The quotation language
+  records levels and slots separately. Its encoding compresses closed
+  successor chains. Decoding is a left inverse, and a scope check
+  rules out truncated subtraction at invalid levels. Scanning the
+  image agrees with substitution independence. Three tests passed.
+  Check and export covered 1729 declarations in 42 modules and
+  independent recheck 2035.
+* pcc `e5549b8bb7`, `rules_machine_certificate`. A report is
+  decidable from raw syntax and an untrusted quote. A successful one
+  recovers the typed source, scope, reduction, normality and typed
+  target. The occurrence and conversion bridges compare with any
+  independently normalized core inputs. Both lies about conversion
+  are refutable. Three tests passed. Check and export covered 1788
+  declarations in 46 modules and independent recheck 2116.
+* pcc `c6e63a305c`, `rules_live_request`, `live_inspection` and
+  `inspection`. The optional live driver consumes the certified
+  machine image in both continuations. Both moves provably descend.
+  It checks occurrence and argument-to-local conversion against the
+  actual machine including eta. The named boundary uses a supplied
+  injective table of declared family names. During raw inspection
+  pending family slots are represented by open variables. Invalid
+  machine reports raise Disagreement separately from declaration
+  failure. Nineteen tests passed, including mutated live callbacks.
+  Check and export covered 2090 declarations in 62 modules and
+  independent recheck 2475.
+
+The trusted input to the old table simulation has changed for this
+checked route. The uninstrumented Python evaluator is still external.
+The semantic checks concern each submitted observation. They neither
+establish that Python always produces a report nor verify unrelated
+definitions, metas, compiler code or all kernel declarations. Signature
+alignment and coverage of corresponding tables remain the explicit
+structural premises of that simulation. The independent inspector has
+no dependency on a live evaluator. Local host checks only. No runtime
+build, GC work, full test suite or full lake build. The next row
+records closed diagnostic computations in the proof language itself.
+
+The primitive and live observation rows cover the operations and
+acceptance conditions above. Both required verification gates passed
+on these precise claims. The concrete example row remains open.
