@@ -209,3 +209,27 @@ out pcc's collector; pcc must be measured with collection disabled as well.  The
 of 2027-01-01 that the two sides were never measured on the same basis stands until pcc's half of
 the table exists (`M34-PCC-GC-MEASURE`).  The user also named a known gap: cycles that pass
 through C objects are not collected (`M34-PCC-GC-CEXT-CYCLES`).
+
+2027-01-01, after the user's word "直接优化 别构建了。等我再其他地方构建": pcc `f54b18700f` changes one
+function of the runtime, `_young_log_allocate`, so that the young log's limit follows the tracked
+population, and binds `pcc/proof/gc_incremental_cost.py` to the new source
+(`full_log_pays_for_census`, `young_log_follows_population`, `finite_complete_young_log`).  Run:
+the check of the proof module, the 39 proof tests whose extractors read
+`freestanding_gc_tracking.py`, and the front end's translation of the changed module to IR.  Not
+run: any build of the runtime, any native test, any benchmark.  Read before choosing this change
+and left alone: moving the release of a dead group out of the stop (the stop is what lets
+`_collect` skip `__del__` dispatch), a young collection in pieces, and the quarter of the pacing
+rule, each of which is pinned by several proof extractors and by native gates that could not be
+run.  The hot paths that were read (`py_gc_track`, the young sieve, `_gc_maybe_auto_collect`) show
+no work that CPython's collector does not also do; where the time goes is for
+`M34-PCC-GC-MEASURE` (`benchmarks/python/gc_same_basis.py`).
+
+Correction of `M34-PCC-GC-PACING`: the first version of `gc_pacing_cost.py` named as a premise
+that a full collection examines only what was tracked when it began.  pcc `2d0541dc67`, by
+another contributor with a native run on Linux, showed that the incremental build also admits
+objects tracked after its start, and added `gc_admission_age.py` for the count of admissions.
+The theorems of `gc_pacing_cost.py` stand as statements about the populations read when a full
+collection becomes due; the module and the row say so now (pcc `5ec29c3c6b`).  What I told the
+user on 2027-01-01, that the full collections meet at most `5 T + 3 C` objects, was therefore
+too strong for pcc's own collector; for CPython's, which the measurement was of, it is what
+was counted.
