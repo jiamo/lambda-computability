@@ -9765,3 +9765,73 @@ tasks:
       - "python3 scripts/check_sorry.py"
       - "python3 scripts/check_unification.py --strict"
       - "lake build --wfail"
+
+  - id: M34-PCC-DATA
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: natural numbers and their recursor in the proved core rules; a closed number computes to a numeral"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "The rules that pcc proves about itself (pcc/proof/rules_*.py) have variables, universes, function types, functions and application, and no data; the proofs users write rest on data types and matching.  Add the type of numbers, zero, successor and the recursor with its two computation rules to Term, and carry every proved result over: confluence, substitution and subject reduction, cumulativity, consistency and normalization for each number of universes, the decision procedure, canonical forms, and the new one: a closed term of the type of numbers reduces to a numeral.  Stage 1: the type, zero and successor (no new computation rule).  Stage 2: the recursor.  Source here: Start/MLTTSyntax.lean and Start/MLTTTyping.lean (nat, zero, succ, natrec), Start/MLTTReduction.lean, Start/MLTTFundNat.lean (the recursor in the logical relation, by induction on the reading of a number), Start/MLTTConsequences.lean (canonicity).  The reading of the type of numbers in the Tait predicate of Start/MLTTPTSNormal.lean: the terms that reduce to zero, to a successor of such a term, or to a neutral term.  Inductive families and case trees in general are a later row."
+    milestone: M34
+    depends_on: []
+    rank: 3420
+    exit_criteria:
+      - "pcc's rules modules contain numbers with the recursor, every earlier theorem is checked for the larger language, canonicity for numbers is checked, and the tests compare the proved checker with the running kernel on terms with numbers."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-ETA
+    priority: P1
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-proof
+    title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "The kernel equates f with x -> f(x) and a record with its constructor applied to its fields; the proved rules do not, and tests/proof/test_rules.py shows the difference (test_only_the_kernel_equates_a_function_with_its_expansion).  Needs design: conversion in the proved rules is a common reduct of beta reduction on terms whose functions carry their domain, and beta-eta reduction on such terms is not confluent on untyped terms.  Candidates: (a) conversion decided on weak head normal forms with an eta step when one side is a function, as the kernel does, with its soundness and completeness against a declarative equality; (b) typed equality as in Start/MLTTTyping.lean with the algorithm of Start/MLTTAlg*.lean and Start/MLTTDecide*.lean (algorithmic equality that compares functions by applying them to a fresh variable)."
+    milestone: M34
+    depends_on:
+      - M34-PCC-DATA
+    rank: 3430
+    exit_criteria:
+      - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-DECIDE-TOTAL
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: the decision procedure never declines on an input within the universes it was given"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "pcc/proof/rules_decide.py: decide takes a normalization proof that may decline, and in_universes declines for a derivation above n universes.  Missing: a bound, computed from the context and the term, on the universes of every derivation that decide hands to the normalization proof, so that for an input within n universes the answer is never Declined.  The derivations come from type_sort, typed_pars and typed_put_in (rules_typing.py), so those need versions that keep a bound on the height.  With it the checker that runs is total: the tower is built at run time for the number of universes the input needs.  No Lean source: here the predicates are Prop-valued and one proof covers all universes (Start/MLTTPTSCumulative.lean)."
+    milestone: M34
+    depends_on:
+      - M34-PCC-DATA
+    rank: 3440
+    exit_criteria:
+      - "A checked theorem in pcc: for every n, decide with the tower of n universes does not return Declined on a valid context and a term whose bound is at most n; a test runs it with the tower built from the bound."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-CORPUS
+    priority: P2
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: more of this library in the Python edition"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "~/my/pcc/tests/proof/editions/church_turing has seven modules of the lambda calculus (2,191 lines; de Bruijn terms, substitution, parallel reduction, size, standardization, untyped terms, weak head reduction).  Port further developments, each as a module with its entry in PROOF_MAP.md, and record for each what the checker lacked.  Order to be fixed when the row starts; candidates with no classical axiom: the confluence and standardization consequences, combinatory logic, simply typed normalization (Start/BridgeStlc.lean and its sources)."
+    milestone: M34
+    depends_on: []
+    rank: 3450
+    exit_criteria:
+      - "At least three further modules are checked in the Python edition with their map entries, and the capability gaps they showed are listed in pcc's capability study."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
