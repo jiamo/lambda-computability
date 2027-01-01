@@ -358,3 +358,33 @@ Guarded pytest passed `test_rules_quick_complete.py` (8) and
 budgets beside the decision, evaluation of the witness and rejection of
 a zero-cost step. No full suite, native checker, runtime build, CI or local
 lake build ran.
+
+## 2027-01-01 — expansion and family levels
+
+In pcc `53659c5d24`, `rules_eta.py` proves that observing a function at a
+fresh variable has the dependent codomain and that eta expansion has the
+original product type. Expansion commutes with renaming and substitution.
+Agreement of the observations by beta implies agreement at any argument.
+The annotation conflict above is a checked parallel step with distinct
+normal endpoints. Check covered 876 declarations, recheck 1,082, and
+`test_rules_eta.py` passed 3 tests. These lemmas close only
+`M34-PCC-ETA-EXPANSION`. Neither the full equality nor the change of Fits
+is claimed. The next decision is tracked by `M34-PCC-ETA-COMPARE`.
+
+`M34-PCC-FAMILY-LEVELS` is complete in pcc `308955c8f2`. An extra prefix
+of levels at full arity is checked for data, aliases and constructor
+applications. An unfinished family can only name its own levels. Omitting
+the prefix preserves inference and the refusal of unused declared levels.
+The carrier example runs at 0 and 1. The Python edition of AbstractLob
+again keeps Sen and Thm as fields. The 19 declarations check with the
+example system at levels (1, 0), including the negative proof control in
+the tests. The standalone export rechecked 74 declarations.
+
+Guarded pytest on macOS arm64 with CPython 3.15.3 passed `test_levels.py`
+(58), `test_church_turing.py` (30), `test_families.py` (18), `test_records.py`
+(24), `test_implicit.py` (11) and `test_elaborate.py` (42). With the final
+elaborator, combined check and export of quick completeness, eta expansion,
+canonicity and AbstractLob included all the new decision proofs (1,100
+declarations in 18 modules). The independent recheck accepted 1,344.
+The rebase added unrelated GC proofs. No full suite, native checker,
+runtime build, CI or local lake build ran.

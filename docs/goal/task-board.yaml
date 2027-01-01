@@ -9822,11 +9822,11 @@ tasks:
 
   - id: M34-PCC-ETA-EXPANSION
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: justify function expansion at a common dependent product"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Prove in pcc that expansion at a known product preserves typing, commutes with renaming and substitution, and has the same application as the function by beta. Exhibit the annotation conflict of unrestricted contraction."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-DATA
@@ -9838,17 +9838,35 @@ tasks:
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
 
+  - id: M34-PCC-ETA-COMPARE
+    priority: P1
+    status: TODO_READY
+    track: support/pcc-proof
+    title: "pcc proof: decide agreement after one fresh application at a common product"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Prove that AtProduct is an equivalence on typed functions, is stable under renaming and substitution, and can be decided in the original tower without an extra universe. Run the decision on the arguments of the neutral family in the kernel comparison and on distinct functions."
+    milestone: M34
+    depends_on:
+      - M34-PCC-ETA-EXPANSION
+    rank: 3431
+    exit_criteria:
+      - "Checked equivalence, renaming, substitution and a Dec of AtProduct for supplied derivations and context within a tower, with positive and negative tests."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
   - id: M34-PCC-ETA
     priority: P1
     status: TODO_READY
     track: support/pcc-proof
     title: "pcc proof: the proved rules equate a function with its expansion, as the running kernel does"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Design selected: typed equality at a common type, with function comparison at a known product by application to a fresh variable. Keep Par and its beta and number confluence. First M34-PCC-ETA-EXPANSION. Then define the typed equivalence with congruence in argument position and prove weakening, substitution, product inversion and comparison of beta-normal neutrals including dependent spines. Establish soundness, completeness and termination of comparison under the tower. Integrate this equality into Fits and Typed and recheck preservation, the model and normalization, consistency, canonicity, the decision including totality and quick inference including completeness. The existing kernel versus proved checker example must agree without weakening the rejection controls. Record eta is outside this core."
+    open_boundary: "Use typed comparison at a common type, retaining Par for beta and number computation. M34-PCC-ETA-EXPANSION covers one observation and M34-PCC-ETA-COMPARE is its decision. Missing: recursive comparison of results and congruence for neutral applications Q f and Q g in dependent spines, including type transport in later arguments. Prove conversion and product inversion, soundness and completeness of comparison against typed equality, and integrate it into Fits and Typed. Repeat preservation, the model and normalization, consistency, canonicity, decision, totality and quick completeness for the new rules. Keep the existing kernel comparison test and make both checkers accept its whole application. Record eta is outside the core."
     milestone: M34
     depends_on:
-      - M34-PCC-ETA-EXPANSION
-    rank: 3430
+      - M34-PCC-ETA-COMPARE
+    rank: 3432
     exit_criteria:
       - "The conversion of pcc's proved rules contains eta for functions, the proved checker and the kernel agree on the test that now separates them, and the earlier theorems are checked for the new conversion."
     required_gates:
@@ -9912,11 +9930,11 @@ tasks:
 
   - id: M34-PCC-FAMILY-LEVELS
     priority: P2
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: the levels of a family can be written where the family is named"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Design selected: a saturated family, alias or explicitly parameterized constructor can take all its levels before all ordinary explicit parameters, in declaration order. Existing applications with at most the ordinary arity keep inference and unresolved levels default to zero. Use the Type[u] level grammar, reject invalid levels and require recursive references at their own levels. Test a record with carrier as a field at two levels, negative cases and the alias and constructor spellings, and revisit the abstract_lob port."
+    open_boundary: ""
     milestone: M34
     depends_on: []
     rank: 3454
