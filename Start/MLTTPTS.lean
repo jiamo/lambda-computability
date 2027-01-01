@@ -17,10 +17,13 @@ This module connects the two.
 * `MLTT.FSteps.liftPTS` — a reduction of an erasure lifts to a reduction in the PTS; hence
   **`MLTT.Legal.reduces_nf`**: every legal term reduces to a legal term with a normal erasure,
   where every remaining redex lies inside a domain annotation (`MLTT.normal_of_nf`);
-* `MLTT.AnnotationWN` — the remaining statement: legal terms with normal erasure are weakly
-  normalizing; **`MLTT.mlttPTS_sn_of_annotationWN`** — it implies system-wide weak normalization
-  and, by the absorbed `PureTypeSystem.weak_implies_strong`, **strong normalization of
-  `mlttPTS`**.
+* `MLTT.AnnotationWN` — the statement this route does not reach: legal terms with normal erasure
+  are weakly normalizing; **`MLTT.mlttPTS_sn_of_annotationWN`** — it implies system-wide weak
+  normalization and, by the absorbed `PureTypeSystem.weak_implies_strong`, **strong
+  normalization of `mlttPTS`**.
+
+`AnnotationWN` is proved in `Start/MLTTPTSNormal.lean`, by an argument that does not erase
+(`MLTT.PTSNormal.annotationWN`, `MLTT.PTSNormal.mlttPTS_stronglyNormalizing`).
 -/
 
 import Start.MLTTNormalize
@@ -334,8 +337,9 @@ theorem normal_of_nf : ∀ (M : PureTypeSystem.Expr ℕ), Nf (MLTT.toTm M) → A
 
 /-! ### Strong normalization of `mlttPTS`, from the annotations -/
 
-/-- **The remaining statement**: legal terms of `mlttPTS` whose erasure is normal are weakly
-normalizing (their redexes all lie inside domain annotations). -/
+/-- **The statement the erasure does not reach**: legal terms of `mlttPTS` whose erasure is normal
+are weakly normalizing (their redexes all lie inside domain annotations).  Proved in
+`Start/MLTTPTSNormal.lean` (`MLTT.PTSNormal.annotationWN`). -/
 def AnnotationWN : Prop :=
   ∀ (Γ : List (PureTypeSystem.Expr ℕ)) (M : PureTypeSystem.Expr ℕ),
     PureTypeSystem.ValidContext mlttPTS Γ → PureTypeSystem.Legal mlttPTS Γ M →

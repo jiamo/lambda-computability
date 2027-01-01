@@ -245,8 +245,9 @@ Results:
 * **`mlttPTS_sn_of_annotationWN : AnnotationWN → SystemStronglyNormalizing mlttPTS`**, via the
   absorbed `PureTypeSystem.weak_implies_strong`.
 
-Open: `AnnotationWN` (task `M30-UNIFY-PTS-ANNOT`). It says that legal terms whose erasure is
-normal are weakly normalizing; in such terms every redex lies inside a domain annotation.
+Left open on this date: `AnnotationWN` (task `M30-UNIFY-PTS-ANNOT`). It says that legal terms
+whose erasure is normal are weakly normalizing; in such terms every redex lies inside a domain
+annotation. It was proved on 2027-01-01, see the section of that date below.
 
 Why the erasure route stops there:
 1. The erasure does not see annotations.
@@ -256,8 +257,8 @@ Why the erasure route stops there:
 3. The generic logical relation relates functions only through η, so it never inspects
    annotations.
 
-A route that does not erase was found on 2027-01-01 and machine-checked in another system; it is
-in the task row and in `docs/goal/evidence/M34-PCC-ANCHOR.md`. It is not yet written in Lean.
+A route that does not erase was found on 2027-01-01, machine-checked first in another system
+(`docs/goal/evidence/M34-PCC-ANCHOR.md`) and then written in Lean (section below).
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound`. The PTS modules were type-checked against
 the existing `.lake` oleans of the absorbed development, symlinked into the scratch olean
@@ -270,4 +271,60 @@ The Π-and-universe fragment of MLTT is the PTS with sorts `ℕ`, axioms `(l, l+
 is a different hierarchy).  With the absorbed `PureTypeSystem.weak_implies_strong`
 (`Start/PTSNormalization.lean`), weak normalization of this PTS gives strong normalization.
 The row is filed in milestone M30 because it depends on `M30-MLTT-CONV`, and the board does not
-let an M26 row depend on an M30 one.  Its missing pieces are listed in its `open_boundary`.
+let an M26 row depend on an M30 one.  It was `DONE_WEAK` until `AnnotationWN` was proved on
+2027-01-01.
+
+## 2027-01-01 — `mlttPTS` is normalizing, annotations included (`M30-UNIFY-PTS-ANNOT`)
+
+`Start/MLTTPTSNormal.lean`, namespace `MLTT.PTSNormal`.
+
+* **`mlttPTS_weaklyNormalizing : SystemWeaklyNormalizing mlttPTS`**
+* **`mlttPTS_stronglyNormalizing : SystemStronglyNormalizing mlttPTS`**, by the absorbed
+  `PureTypeSystem.weak_implies_strong`
+* **`annotationWN : AnnotationWN`**
+
+With this `M30-UNIFY-PTS-ANNOT` and `M30-UNIFY-PTS-MLTT` are closed.
+
+The proof does not erase annotations and does not use the normalization of MLTT. It is a Tait
+predicate on the annotated terms of the PTS.
+
+* `Neu`: a variable applied to normal arguments. `Stuck t`: `t` reduces to such a term.
+* `Means low n a P`: the type `a` is read as the set of terms `P`, where `low i` are the members
+  of the universe `i < n`. Three clauses:
+  * `a` reduces to a neutral term: `P` is `Stuck`;
+  * `a` reduces to `sort i` with `i < n`: `P` is `low i`;
+  * `a` reduces to `pi d b`, `d` is read as `D` and `b[m]` as `B m` for every `m ∈ D`:
+    `P t ↔ WeaklyNormalizing t ∧ ∀ m ∈ D, B m (t m)`.
+* `U n a := ∃ P, Means U n a P`, by well-founded recursion on `n` (`U_iff`). The predicates are
+  `Prop`-valued, so one definition covers every level.
+* `Means.reduce_ty`, `Means.expand_ty`, `Means.conv`: the reading is invariant under conversion
+  of the type (through `Reduces.confluent`). `Means.mono`: it is kept at higher levels.
+  `Means.unique`: a type is read in one way.
+* `Means.expand`: members are closed under expansion.
+* `Means.cr`: a readable type has a normal form, its members have normal forms, and every
+  `Stuck` term is a member. For the product clause the codomain is read at the variable `0`;
+  `instantiate_var_zero` shows that `b[var 0]` is a renaming of `b`, and **`wn_of_rename`**
+  (from `beta_rename_inv`: a step of a renamed term is the renaming of a step) gives a normal
+  form of `b` from one of `b[var 0]`.
+* `fundamental : HasType mlttPTS Γ M A → ∀ σ, Fills Γ σ → Mem (A.subst σ) (M.subst σ)`. In the
+  abstraction case the premise `Γ ⊢ pi A B : sort s` puts the product in the universe `s`, so
+  the annotation `A` is readable and has a normal form; the body has one because it is a member
+  of its type at the variable `0`.
+* `fills_var`: in a valid context every variable is a member of its type.
+
+What answers the three obstacles listed on 2026-10-28: the predicate is on annotated terms
+(1), the induction is on the typing derivation under an arbitrary substitution of members (2),
+and the product clause asks for a normal form of the function itself, not only of its
+applications (3).
+
+Local checks on 2027-01-01, against the existing `.lake` oleans (no module was rebuilt):
+
+* `lake env lean -DmaxSynthPendingDepth=3 -DrelaxedAutoImplicit=false -Dpp.unicode.fun=true
+  Start/MLTTPTSNormal.lean`: exit 0, no output (no warning).
+* the same for `Start/MLTTPTS.lean` after the change of its comments: exit 0, no output.
+* `#print axioms` for the three theorems: `propext`, `Classical.choice`, `Quot.sound`
+  (`docs/goal/evidence/M30-MLTT-axioms.txt`).
+* The seven `#check` lines added to `Start/Capstones.lean` were checked in a scratch copy of the
+  module. `Start/Capstones.lean` and `Start.lean` themselves were not compiled locally.
+
+`lake build --wfail` was not run locally; it is left to CI.

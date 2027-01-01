@@ -568,6 +568,7 @@ import Start.MLTTAlgComplete
 import Start.MLTTDecide
 import Start.MLTTCheckDecide
 import Start.MLTTPTS
+import Start.MLTTPTSNormal
 import Start.BridgeMinsky
 import Start.BridgeStlc
 import Start.BridgeCBPV
@@ -6833,6 +6834,21 @@ remaining statement `AnnotationWN` gives **strong normalization of `mlttPTS`** b
 #check @MLTT.Legal.reduces_nf
 #check @MLTT.normal_of_nf
 #check @MLTT.mlttPTS_sn_of_annotationWN
+
+/-! `Start/MLTTPTSNormal.lean` (M30-UNIFY-PTS-ANNOT): **`mlttPTS` is weakly, hence strongly,
+normalizing**, with no hypothesis.  The proof does not erase annotations: a Tait predicate on the
+annotated terms, whose reading of a product asks its members to have a normal form
+(`Means`, `U`), closure of the members under expansion and the fact that every readable type
+and every member has a normal form (`Means.cr`), and the fundamental lemma (`fundamental`).
+`annotationWN` is the statement `Start/MLTTPTS.lean` left open. -/
+
+#check @MLTT.PTSNormal.wn_of_rename
+#check @MLTT.PTSNormal.Means.unique
+#check @MLTT.PTSNormal.Means.cr
+#check @MLTT.PTSNormal.fundamental
+#check @MLTT.PTSNormal.mlttPTS_weaklyNormalizing
+#check @MLTT.PTSNormal.mlttPTS_stronglyNormalizing
+#check @MLTT.PTSNormal.annotationWN
 
 /-! ### M31: bridges between the parts of the library
 

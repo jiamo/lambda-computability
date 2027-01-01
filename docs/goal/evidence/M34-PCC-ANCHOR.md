@@ -22,7 +22,7 @@ Without cumulativity this is `MLTT.mlttPTS` of `Start/MLTTPTS.lean`.
 | `rules_reduction.confluence` | `Reduces.confluent` (absorbed PTS development) |
 | `rules_typing.typed_pars` (subject reduction) | PTS subject reduction |
 | `rules_consistent.nothing_proves_all`, per number of universes | `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT |
-| `rules_normal.typed_halts`, per number of universes | open: `MLTT.AnnotationWN` (`M30-UNIFY-PTS-ANNOT`) |
+| `rules_normal.typed_halts`, per number of universes | `MLTT.PTSNormal.mlttPTS_weaklyNormalizing` (`Start/MLTTPTSNormal.lean`), for all universes, without cumulativity |
 | `rules_canonical.canonical`, `closed_function`, `nothing_proves_falsity` | `MLTT.canonicity`, `MLTT.consistency` (`Start/MLTTConsequences.lean`), for MLTT with ℕ |
 | `rules_decide.decide`, `check` | `coc_decidableTyping` (`Start/CoCInfer.lean`), `typeCheck_decidable` (`Start/MLTTCheckDecide.lean`), for other systems |
 
@@ -86,13 +86,19 @@ defined for all levels by recursion on the level. The same argument then gives
 `SystemWeaklyNormalizing mlttPTS` in one theorem, hence `AnnotationWN`, and with
 `PureTypeSystem.weak_implies_strong` strong normalization.
 
+This was done on 2027-01-01 in `Start/MLTTPTSNormal.lean`
+(`MLTT.PTSNormal.mlttPTS_weaklyNormalizing`, `mlttPTS_stronglyNormalizing`, `annotationWN`);
+the details are in `docs/goal/evidence/M30-MLTT.md`. The Lean system has no cumulativity, so
+it is the pcc system without the rule `Sort n ≤ Sort m`; that rule is
+`M34-PCC-ANCHOR-CUMULATIVE`.
+
 This is also why a Lean proof is worth having even though pcc checks its own: a checker that
 proves itself correct gives no assurance if the checker is wrong, and a statement for all
 universes is out of its reach. Lean is a different kernel and a stronger logic.
 
 ## Open, as board rows
 
-- `M30-UNIFY-PTS-ANNOT` (now `TODO_READY`): write the argument above in Lean for `mlttPTS`.
+- `M30-UNIFY-PTS-ANNOT`: done on 2027-01-01 (`Start/MLTTPTSNormal.lean`).
 - `M34-PCC-ANCHOR-CUMULATIVE`: define the cumulative system in Lean and prove the same for it.
 - `M34-PCC-ANCHOR-DECIDE`: decidability of inference and checking for it, unconditionally.
 

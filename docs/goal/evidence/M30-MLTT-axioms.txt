@@ -69,3 +69,8 @@
 'MLTT.Legal.reduces_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MLTT.normal_of_nf' does not depend on any axioms
 'MLTT.mlttPTS_sn_of_annotationWN' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# 2027-01-01 (local): #print axioms (lake env lean on a scratch copy of Start/MLTTPTSNormal.lean)
+'MLTT.PTSNormal.mlttPTS_weaklyNormalizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLTT.PTSNormal.mlttPTS_stronglyNormalizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLTT.PTSNormal.annotationWN' depends on axioms: [propext, Classical.choice, Quot.sound]
