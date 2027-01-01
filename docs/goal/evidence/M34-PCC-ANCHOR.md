@@ -168,3 +168,33 @@ Local checks on 2027-01-01 (single files against the existing oleans, with the o
 
 `lake build --wfail` was not run locally; it is left to CI. CI was green for the previous commit
 (`068dd06`, `Start/MLTTPTSNormal.lean`).
+
+## 2027-01-01 — data in the proved core (`M34-PCC-DATA`), and a first performance theorem for the collector
+
+pcc `f4701306e3` added the type of numbers, zero and successor to the proved core rules, and
+`7cd800a194` the recursion `Rec(motive, zero, step, number)` with its two reductions.  Every
+earlier theorem is checked for the larger language, and a closed term of the type of numbers
+reduces to a numeral also when it is computed by recursion.
+
+Run in pcc on the final code, on the user's Mac:
+
+* `python -m pcc.proof check` on the eleven `rules_*.py` modules and `gc_pacing_cost.py`:
+  exit 0, 1201 declarations in 22 modules.  Export and `pcc.proof.recheck`: exit 0, 1393
+  declarations rechecked.
+* `tests/proof/test_rules.py` 34 passed, `test_decide.py` 20, `test_canonical.py` 13,
+  `test_normal.py` 11, `test_consistent.py` 6, `test_gc_pacing_cost.py` 15.  Each file ran in
+  its own process under a time and memory limit.
+* Not run: the rest of pcc's suite, the native checker, CI (both commits carry `[skip ci]`).
+
+Found on the way (`M34-PCC-CHECKER-COST`): the proved checker is exponential where types
+compute, so it cannot yet check pcc's own libraries.
+
+pcc `172fc019d1` proves in `pcc/proof/gc_pacing_cost.py` that the automatic full collections of
+a run meet at most `5 T + 3 C` objects for `T` tracked objects and `C` collections
+(`M34-PCC-GC-PACING`).  It is a count of objects from the runtime's rule, with one premise (a
+full collection examines what was tracked when it began).  It is no measurement and changes no
+runtime source.  What it settles: the number of full visits is CPython's, so the measured gap
+(3.6 times CPython on five million objects, two thirds of it in automatic collection) is the cost
+of a visit.  Measuring that needs a runtime built from the current source, which the user's Mac
+does not allow at present (`M34-PCC-GC-MEASURE`, blocked); speed and pauses are
+`M34-PCC-GC-SPEED` and `M34-PCC-GC-PAUSE`.

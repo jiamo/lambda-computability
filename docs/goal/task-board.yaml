@@ -9768,16 +9768,34 @@ tasks:
 
   - id: M34-PCC-DATA
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: natural numbers and their recursor in the proved core rules; a closed number computes to a numeral"
+    terminal_statement: "~/my/pcc at f4701306e3 (numbers) and 7cd800a194 (recursion), pcc/proof/rules_*.py.  Term has Num, Zero, Succ and Rec(motive, zero, step, number); Rec over Zero reduces to its first case and over Succ(m) to step m (Rec ... m) (ParRecZero, ParRecSucc); OfRec gives it the type motive number, so a recursion computes a term or a type.  Checked for the larger language: confluence, substitution and subject reduction (typed_pars), least types, infer, the consistency model (rec_member), normal forms with the neutral NeRec (rec_belongs, typed_halts), the decision procedure (decide, check) and canonical forms; closed_number: a closed term of the type of numbers reduces to a numeral, also when it is computed by recursion."
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "The rules that pcc proves about itself (pcc/proof/rules_*.py) have variables, universes, function types, functions and application, and no data; the proofs users write rest on data types and matching.  Add the type of numbers, zero, successor and the recursor with its two computation rules to Term, and carry every proved result over: confluence, substitution and subject reduction, cumulativity, consistency and normalization for each number of universes, the decision procedure, canonical forms, and the new one: a closed term of the type of numbers reduces to a numeral.  Stage 1: the type, zero and successor (no new computation rule).  Stage 2: the recursor.  Source here: Start/MLTTSyntax.lean and Start/MLTTTyping.lean (nat, zero, succ, natrec), Start/MLTTReduction.lean, Start/MLTTFundNat.lean (the recursor in the logical relation, by induction on the reading of a number), Start/MLTTConsequences.lean (canonicity).  The reading of the type of numbers in the Tait predicate of Start/MLTTPTSNormal.lean: the terms that reduce to zero, to a successor of such a term, or to a neutral term.  Inductive families and case trees in general are a later row."
+    open_boundary: ""
     milestone: M34
     depends_on: []
     rank: 3420
     exit_criteria:
       - "pcc's rules modules contain numbers with the recursor, every earlier theorem is checked for the larger language, canonicity for numbers is checked, and the tests compare the proved checker with the running kernel on terms with numbers."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-CHECKER-COST
+    priority: P1
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-proof
+    title: "pcc proof: the proved checker, run as a program, is exponential where types compute"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Found while testing M34-PCC-DATA.  infer and decide of pcc/proof/rules_check.py and rules_decide.py return derivations, and every Convert in one carries the evidence that its type is a type, built from the derivation of the function it converts for; the proofs (typed_par, typed_rename, closed_number) walk that evidence as a tree.  Measured on one machine: a member of the type of functions of k numbers (a type computed by Rec over k) applied k times is decided in 0.9, 4.3, 14 and 50 seconds for k = 1..4; add_comm as a core term (size 651) is not inferred in 60 seconds, add_assoc (332) takes 12 seconds; doubling by add h h overflows Python's stack.  Needs design: which of (a) no Convert where the two types are the same term (same_term), (b) a derivation that shares the evidence for a type instead of repeating it, (c) an inference that returns the type and a proof that a derivation exists, without building it, removes the growth and keeps every theorem.  Until then the proved checker cannot check pcc's own libraries (arithmetic.py has 57 declarations), which the self-proof programme needs."
+    milestone: M34
+    depends_on: []
+    rank: 3425
+    exit_criteria:
+      - "The five lemmas cong_suc, zero_add, suc_add, add_comm and add_assoc, as terms of the proved core, are accepted by the proved checker in a test of pcc in under ten seconds together, and the nested application above grows by a constant factor below 1.5 per level."
     required_gates:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
@@ -9835,3 +9853,90 @@ tasks:
       - "python3 scripts/goal_state.py validate"
       - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
       - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-GC-PACING
+    priority: P1
+    status: DONE_STRONG
+    track: support/pcc-gc
+    title: "pcc gc: over a run the automatic full collections meet at most five objects for each tracked one"
+    terminal_statement: "~/my/pcc at 172fc019d1, pcc/proof/gc_pacing_cost.py, from due and pended of generations_source.py (the translation of _gc_generation_due and _gc_full_pending of pcc/runtime/py/py_obj.py).  met_is_paid: base <= after_full, after_full <= 4 * quarter + 3 and quarter <= pended(base, tracked) give tracked <= 5 * pended(base, tracked) + 3.  come_is_tracked: over honest readings, last - level <= come + tracked_since.  all_paid: met(rounds) <= 5 * came(rounds) + 3 * collections(rounds).  made_young_again: all_taken_in(full, middle, steps) <= length(middle) + kept_by_young(steps).  Premises stated in the module: a full collection examines only what was tracked when it began; quarter is after_full // 4.  Counts of objects, not time."
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: ""
+    milestone: M34
+    depends_on: []
+    rank: 3460
+    exit_criteria:
+      - "The module is checked, its certificate rechecked, and its test states the claims, refuses weaker variants and refuses the module against a rule without the quarter."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the recheck of the exported certificate and the tests of the changed modules"
+
+  - id: M34-PCC-GC-MEASURE
+    priority: P0
+    status: BLOCKED
+    track: support/pcc-gc
+    title: "pcc gc: where the time of the five-million-object run goes, by generation, on a runtime built from the current source"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Blocked on a runtime archive built from the current source: on the user's Mac build/.pcc-test-no-native-provisioning disables the build, the test cache has no current runtime, and pcc/runtime/libpy_runtime_pcc_py.a is from 2026-09-30, before the generations.  Needed: the user's word to build here, or a Linux host.  The user, 2027-01-01: the two sides were never measured on the same basis.  The same basis is: one host, one program, the thresholds 700, 10, 10 on both, the CPython whose rule due was translated from (three generations with the quarter, not the incremental collector of 3.14), and the same quantities.  Then run one program (five million lists kept alive; the same with churn) compiled by pcc and under CPython, and record from gc.get_stats() the collections, candidates and duration of each generation, total time with gc disabled, and peak memory.  Check against M34-PCC-GC-PACING: the candidates of generation 2 sum to at most 5 T + 3 C.  Estimate to be confirmed or refuted, from docs/gc-incremental-cost-proof.md section 4 (Linux, pair graphs): a young visit costs about 0.1 us an object, a middle visit 0.37 us a remembered hint, a full visit 0.22-0.30 us a node; with one young, one middle and about four full visits for each live object that is 1-1.5 us an object, ten times what CPython spends, at the same number of visits."
+    milestone: M34
+    depends_on: []
+    rank: 3405
+    exit_criteria:
+      - "A table by generation (collections, candidates, seconds) for pcc and CPython on the same host and program is committed in pcc with the source and archive hashes, and the bound of M34-PCC-GC-PACING is checked on the recorded candidates."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: the benchmark run with a verified source-current runtime archive"
+
+  - id: M34-PCC-GC-SPEED
+    priority: P1
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-gc
+    title: "pcc gc: fewer and cheaper visits of a live object by the automatic collections"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "No runtime source has been changed.  M34-PCC-GC-PACING shows that the number of full visits is CPython's, so the gap is the cost of a visit, or visits that could be saved.  Candidates, to be ordered by M34-PCC-GC-MEASURE: (1) a full collection when as much has come as the last one left, instead of a quarter: the same proof gives 2 T + C in place of 5 T + 3 C (4.15 visits of each live object become about 1.7 on a heap that grows), at the price of cyclic garbage in the old generation waiting for the heap to double; to be a setting, default unchanged until measured.  (2) The middle collection costs 0.37 us a remembered hint against 0.1 us for a young object: find which pass, and whether the remembered addresses can skip validation and index insertion when nothing was untracked since.  (3) A full cycle builds a node and an index entry for every live tracked object and drops them at its end; its passes look objects up by address.  Keep the collector's word for an object in a table beside its slab, found by arithmetic on the address, so that no node is built and no probe is made.  Each change needs its proof module rebound to the new source and a paired A/B run."
+    milestone: M34
+    depends_on:
+      - M34-PCC-GC-MEASURE
+    rank: 3470
+    exit_criteria:
+      - "On the five-million-object run the time in automatic collection, measured by generation on one host with A/A control, falls by a stated factor, every gc proof module is checked against the changed source, and the bound on visits is proved for the rule that ships."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the gc test suites and the paired benchmark with a verified runtime archive"
+
+  - id: M34-PCC-GC-PAUSE
+    priority: P1
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-gc
+    title: "pcc gc: a proved bound on what one stop of an automatic collection examines"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "Three stops grow with the heap today (docs/gc-incremental-cost-proof.md; gc_incremental_cost.py proves no_fixed_piece_cap and cannot_claim_hard_deadline).  (1) Lost young log: past 130,304 hints a young collection counts and fills from every allocator cell in one stop (freestanding_gc_tracking.py, pcc_allocator_object_cells_enumerate twice), 73-77 ms measured.  The source already says that any subset is safe to judge and that the next full collection finds what is kept: judge only what the log holds and leave the rest to the full cycle, which works in bounded slices; to prove: the stop examines at most the log's capacity, and every object left out is met by the next full cycle.  (2) A giant group is handed over whole and judged, cleared and freed in one stop (805 ms for a ring of a million nodes): first measure verdict against disposal; then release the members after the world resumes, in bounded batches, since nothing reaches an unreachable group once its weak references are cleared; to prove: the stop examines the group once and frees nothing, and each later batch is bounded.  (3) Root scan and explicit gc.collect(): measure by thread count and stack depth before designing."
+    milestone: M34
+    depends_on:
+      - M34-PCC-GC-MEASURE
+    rank: 3480
+    exit_criteria:
+      - "For the lost log and for a giant group, a source-bound theorem bounds what one stop examines by a constant or by the log's capacity, and the measured maximum stop on a ring of a million nodes and on a lost log is recorded before and after on one host."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the gc test suites and the pause measurements with a verified runtime archive"
+
+  - id: M34-PCC-GC-CEXT-CYCLES
+    priority: P1
+    status: TODO_NEEDS_DESIGN
+    track: support/pcc-gc
+    title: "pcc gc: cycles that pass through C objects are collected"
+    latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
+    open_boundary: "The user, 2027-01-01: the known gap is that cyclic references which pass through C objects are not collected.  Read in the source, not yet reproduced by a test of mine: a C object's tp_traverse gives the collector values without the address of the slot that holds them, and freestanding_gc_cycle_collector.py keeps such an edge as an outside reference (an unresolved addressless edge retains its target; nothing is freed from discovery alone), so a group with such an edge stays.  CPython judges by the visited values alone and breaks the cycle by the type's own tp_clear.  First: a test with a C type that has tp_traverse and tp_clear and a cycle through one instance, freed under CPython and kept by pcc, and the same for a heap type and its instances, to say exactly which cycles stay.  Then the design: count a visited value as an edge inside the group, and break the group by calling tp_clear on its C members while the members are held.  To prove: a group with a C member is released only when every count from outside is zero for the visited values, tp_clear runs once for each member, and a member without tp_clear is released through the others.  What a C type hides from tp_traverse cannot be collected by any collector and stays a premise."
+    milestone: M34
+    depends_on: []
+    rank: 3490
+    exit_criteria:
+      - "The test's cycles through C objects are freed by pcc as by CPython, the gc proof modules are checked against the changed source with the new theorems, and the cycles that still stay are named with a test for each."
+    required_gates:
+      - "python3 scripts/goal_state.py validate"
+      - "in ~/my/pcc: .venv/bin/python -m pcc.proof check on the changed modules"
+      - "in ~/my/pcc: the C API and gc test suites with a verified runtime archive"
