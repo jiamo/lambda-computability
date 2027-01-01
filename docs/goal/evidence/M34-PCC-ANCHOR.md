@@ -882,3 +882,54 @@ The scope of `M34-PCC-RECORD-DECLARATION` is qualification and projection
 typing at a chosen level instance. Ordinary inductive header and strict
 positivity checks remain the responsibility of the running kernel.
 `M34-PCC-RECORD-VALUES` records the constructor comparison separately.
+
+## 2027-01-01 — constructor values at a general record declaration
+
+pcc `d0afa20ad0` (`M34-PCC-RECORD-VALUES`) connects an admitted family
+application to its fresh record and to explicit constructor values in
+the same context. The declaration provides the fresh observations.
+The constructor checker verifies each argument at the domain determined
+by the parameters and preceding arguments. Reassembling all projections
+recovers any checked row. `rules_record_values.decide` returns agreement
+or a refutation at the height computed for the two rows.
+
+At the four-field, two-parameter family, both the native record syntax
+of the running kernel and the proved interpretation accept reconstruction.
+Swapping or duplicating same-typed fields or replacing the second field
+by zero leaves a well-typed constructor but comparison fails. Missing,
+extra or dependently mistyped fields fail constructor checking. Replacing
+the type field by Num makes the final projection a number.
+
+### Checks for the declaration series
+
+On macOS arm64 CPython 3.15.3, `python -m pcc.proof check` and
+`python -m pcc.proof export` on `pcc/proof/rules_record_values.py`,
+`pcc/proof/rules_record_application.py` and
+`pcc/proof/rules_record_decl_gap.py` covered 1,394 declarations across
+36 modules. `python -m pcc.proof.recheck` accepted 1,626 declarations
+without importing the kernel implementation.
+
+Guarded pytest with `-x`, `PCC_NO_AUTO_PCC1=1` and
+`PCC_TEST_NO_NATIVE_PROVISIONING=1` passed 260 distinct cases.
+The nine new files under `tests/proof/` account for 49 cases in
+`test_rules_record_decl_gap.py` (2), `test_rules_record_eligible.py` (9),
+`test_rules_record_prefix.py` (5), `test_rules_record_projection.py` (3),
+`test_rules_record_open.py` (3), `test_rules_record_specialize.py` (3),
+`test_rules_record_occurrence.py` (11), `test_rules_record_declaration.py`
+(6) and `test_rules_record_values.py` (7).
+The regression report confirms 211 passes in `test_records.py`,
+`test_kernel.py`, `test_levels.py`, `test_elaborate.py`,
+`test_rules_record_scan.py`, `test_rules_record_check.py`,
+`test_rules_record_decide.py`, `test_rules_record_application.py` and
+the single independence test `test_the_second_checker_shares_no_code`
+in `test_recheck.py`. The library-wide export parametrization was not run.
+
+The proofs cover declaration qualification, the ordered traversal and
+typed interpretation at a chosen level instance. The live kernel still
+supplies checked inductive headers, positivity, symbolic level
+instantiation, normalized occurrence facts and closure operations.
+The independent reader and the kernel were compared on actual
+declarations. No theorem equating all Python source to the core model
+is claimed. `git diff --check` and task-board validation passed. No GC
+work, runtime build, native executable test, bootstrap, full suite, CI
+or local lake build ran. The proofs use pcc alone.

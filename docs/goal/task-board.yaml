@@ -10314,11 +10314,11 @@ tasks:
 
   - id: M34-PCC-RECORD-VALUES
     priority: P1
-    status: TODO_READY
+    status: DONE_STRONG
     track: support/pcc-proof
     title: "pcc proof: check constructed values and record comparison at an admitted declaration"
     latest_evidence: "docs/goal/evidence/M34-PCC-ANCHOR.md"
-    open_boundary: "Connect a legal parameter application to constructor checking and equality with the fresh record in its open context. Derive reconstruction for any checked argument row and reject reordered, missing and changed fields."
+    open_boundary: ""
     milestone: M34
     depends_on:
       - M34-PCC-RECORD-DECLARATION
