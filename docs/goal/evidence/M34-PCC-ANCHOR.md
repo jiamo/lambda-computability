@@ -1522,3 +1522,52 @@ records closed diagnostic computations in the proof language itself.
 The primitive and live observation rows cover the operations and
 acceptance conditions above. Both required verification gates passed
 on these precise claims. The concrete example row remains open.
+
+## 2027-01-02 — Closed computations and combined replay
+
+pcc `main` at `dc3c4ef9bb`. The two applications of `advance` in
+`rules_raw_examples.py` supply the two requested towers of height
+three, one for the header and one for the result. Both declarations
+compute to successful formation by reflexivity. The old zero- and
+three-fuel attempts respectively compute to Nothing. The same file
+computes acceptance for the live compact zero and refusal for a
+changed digit. Both example tests passed. The public example in
+`docs/research/agda-class-proof-checker-exploration.md` also ran
+successfully. The public entry is `inspection.inspect_auto(previous,
+group)` or `inspect_auto(previous, group, live=kernel)` for comparison.
+
+Combined verification on macOS arm64 with CPython 3.15.3, in the
+pcc checkout, using the local pcc checker and the independent reader.
+
+```sh
+set -- pcc/proof/rules_raw_examples.py pcc/proof/rules_live_request.py \
+       pcc/proof/rules_correspondence.py pcc/proof/rules_field_example.py
+cert="$(mktemp -d)/core-inspection-final.cert"
+.venv/bin/python -m pcc.proof check "$@"
+.venv/bin/python -m pcc.proof export "$cert" "$@"
+.venv/bin/python -m pcc.proof.recheck "$cert"
+```
+
+Check and export each covered **2286 declarations in 70 modules**.
+Independent replay covered **2676 declarations**. The local
+`church-turing-scratch/total/core-inspection-final.cert` has 2063356
+bytes and SHA-256
+`f03253dc8d7347514e9312ed6b30d1a9fbfb9e1727b6ce74dd0a0b8d20c9cc96`.
+The serialized file contains the recovery, correct and changed digit,
+certificate, descent, raw termination and table simulation theorems.
+An initial command wrapper failed before launching the combined check.
+The direct command above completed successfully.
+
+**201 targeted tests passed** with
+`PCC_NO_AUTO_PCC1=1 PCC_TEST_NO_NATIVE_PROVISIONING=1` and pytest
+`-x`. Per-commit runs covered 53 tests in eight new files for raw
+query, result, formation, machine, machine quote, machine certificate,
+live request and closed examples. The separate regression run covered
+148 tests at `c6e63a305c` before the closed examples and documentation
+commit. Its recorded node IDs cover kernel, typed group, plan progress,
+correspondence, locations, extraction, mutual, decide total, spine,
+schedule and the second checker's import independence. No pending
+or failed nodes. The board validated and the generated summary was
+refreshed. No GC changes or tests, native runtime build, bootstrap,
+full pytest run, CI, full lake build or release archive. The proof
+does not use Lean. The repository hook performed its offline gates.
